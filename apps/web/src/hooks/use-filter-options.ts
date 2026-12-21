@@ -8,5 +8,6 @@ export function useFilterOptions() {
     return useQuery({
         queryKey: queryKeys.analytics.filters(),
         queryFn: fetchFilterOptions,
+        staleTime: 5 * 60_000,
     });
 }

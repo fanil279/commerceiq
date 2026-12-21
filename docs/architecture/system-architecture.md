@@ -66,7 +66,7 @@ Responsibilities:
 - REST calls through `NEXT_PUBLIC_API_URL`
 - Presentation of KPI labels, exclusion counts, empty states and import errors
 
-Current foundation already includes App Router pages, shared-package imports, TanStack Query and a browser API helper. Business screens are planned, not yet implemented.
+The analytical screens call the NestJS REST API through `NEXT_PUBLIC_API_URL`. TanStack Query owns caching, loading, error and empty states. KPI calculations remain on the backend.
 
 The frontend never opens a PostgreSQL connection and never reads `DATABASE_URL`.
 

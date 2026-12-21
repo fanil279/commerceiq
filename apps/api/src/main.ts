@@ -10,7 +10,13 @@ async function bootstrap(): Promise<void> {
 
     app.enableShutdownHooks();
     app.enableCors({
-        origin: configService.getOrThrow<string>('CORS_ORIGIN'),
+        origin: configService
+            .getOrThrow<string>('CORS_ORIGIN')
+            .split(',')
+            .map((origin) => origin.trim())
+            .filter(Boolean),
+        methods: ['GET', 'POST', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Accept'],
     });
 
     const swaggerConfig = new DocumentBuilder()

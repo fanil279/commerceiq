@@ -2,19 +2,29 @@
 
 import { useMemo, useState } from 'react';
 import { DEFAULT_ANALYTICS_FILTERS, type AnalyticsFilterState } from '@/lib/analytics-api';
+import { useDebouncedValue } from '@/hooks/use-debounced-value';
 
 export function useAnalyticsFilters(initial?: Partial<AnalyticsFilterState>) {
     const [filters, setFilters] = useState<AnalyticsFilterState>({
         ...DEFAULT_ANALYTICS_FILTERS,
         ...initial,
     });
+    const debouncedSearch = useDebouncedValue(filters.search);
+    const debouncedSellerId = useDebouncedValue(filters.sellerId);
 
     const dateError =
         filters.startDate && filters.endDate && filters.endDate < filters.startDate
             ? 'End date must be on or after the start date.'
             : undefined;
 
-    const queryFilters = useMemo(() => filters, [filters]);
+    const queryFilters = useMemo(
+        () => ({
+            ...filters,
+            search: filters.search === '' ? '' : debouncedSearch,
+            sellerId: filters.sellerId === '' ? '' : debouncedSellerId,
+        }),
+        [debouncedSearch, debouncedSellerId, filters],
+    );
 
     const update = (patch: Partial<AnalyticsFilterState>) => {
         setFilters((current) => ({

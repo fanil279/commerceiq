@@ -1,6 +1,5 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { SellerRow } from '@commerceiq/shared';
 import { DataTable, createDataColumnHelper } from '@/components/shared/data-table';
 import { PageHeader } from '@/components/shared/page-header';
@@ -12,9 +11,7 @@ import { AnalyticsBarChart } from '@/features/analytics/charts';
 import { formatCurrency, formatInteger, formatScore } from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import { fetchSellers } from '@/lib/analytics-api';
-import { queryKeys } from '@/lib/query-keys';
+import { useSellersQuery } from '@/hooks/use-analytics-queries';
 
 const helper = createDataColumnHelper<SellerRow>();
 const columns = helper.columns([
@@ -43,13 +40,7 @@ export function SellersPage() {
     const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters({
         sortBy: 'merchandiseValue',
     });
-    const options = useFilterOptions();
-    const sellers = useQuery({
-        queryKey: queryKeys.analytics.sellers(queryFilters),
-        queryFn: () => fetchSellers(queryFilters),
-        enabled: !dateError,
-        placeholderData: keepPreviousData,
-    });
+    const sellers = useSellersQuery(queryFilters, dateError);
 
     return (
         <div className="space-y-6">
@@ -61,7 +52,6 @@ export function SellersPage() {
             <AnalyticsFilters
                 filters={filters}
                 dateError={dateError}
-                sellerStates={options.data?.sellerStates}
                 showSellerState
                 showSellerId
                 onChange={update}
@@ -71,6 +61,7 @@ export function SellersPage() {
             {dateError ? null : (
                 <AnalyticsQueryState
                     isLoading={sellers.isLoading}
+                    isUpdating={sellers.isFetching && sellers.isPlaceholderData}
                     isError={sellers.isError}
                     error={sellers.error}
                     isEmpty={sellers.data?.pagination.totalRows === 0}

@@ -12,6 +12,18 @@ export class ApiError extends Error {
 
 export function getErrorMessage(error: unknown): string {
     if (error instanceof ApiError) {
+        if (error.status === 0) {
+            return error.message;
+        }
+        if (error.status === 400) {
+            return error.message || 'The analytical filters are invalid.';
+        }
+        if (error.status === 404) {
+            return error.message || 'The requested analytical resource was not found.';
+        }
+        if (error.status >= 500) {
+            return 'The analytical API returned an unexpected server error.';
+        }
         return error.message;
     }
 

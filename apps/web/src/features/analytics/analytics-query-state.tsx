@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 
 type AnalyticsQueryStateProps = {
     isLoading: boolean;
+    isUpdating?: boolean;
     isError: boolean;
     error: unknown;
     isEmpty?: boolean;
@@ -22,6 +23,7 @@ type AnalyticsQueryStateProps = {
 
 export function AnalyticsQueryState({
     isLoading,
+    isUpdating = false,
     isError,
     error,
     isEmpty = false,
@@ -56,5 +58,18 @@ export function AnalyticsQueryState({
         return <EmptyState title={emptyTitle} description={emptyDescription} />;
     }
 
-    return children;
+    return (
+        <div className="space-y-4" aria-busy={isUpdating}>
+            {isUpdating ? (
+                <p
+                    className="rounded-md border border-border bg-surface px-4 py-3 text-sm text-muted-foreground"
+                    role="status"
+                >
+                    Updating results for the current filters. Previous results stay visible until
+                    the new response arrives.
+                </p>
+            ) : null}
+            {children}
+        </div>
+    );
 }

@@ -1,6 +1,5 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { OrderRow } from '@commerceiq/shared';
 import { DataTable, createDataColumnHelper } from '@/components/shared/data-table';
 import { PageHeader } from '@/components/shared/page-header';
@@ -12,9 +11,7 @@ import { AnalyticsBarChart, AnalyticsLineChart } from '@/features/analytics/char
 import { formatCurrency, formatInteger, formatTimestamp } from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import { fetchOrders } from '@/lib/analytics-api';
-import { queryKeys } from '@/lib/query-keys';
+import { useOrdersQuery } from '@/hooks/use-analytics-queries';
 
 const helper = createDataColumnHelper<OrderRow>();
 const columns = helper.columns([
@@ -45,13 +42,7 @@ export function OrdersPage() {
     const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters({
         sortBy: 'purchaseTimestamp',
     });
-    const options = useFilterOptions();
-    const orders = useQuery({
-        queryKey: queryKeys.analytics.orders(queryFilters),
-        queryFn: () => fetchOrders(queryFilters),
-        enabled: !dateError,
-        placeholderData: keepPreviousData,
-    });
+    const orders = useOrdersQuery(queryFilters, dateError);
 
     return (
         <div className="space-y-6">
@@ -63,7 +54,6 @@ export function OrdersPage() {
             <AnalyticsFilters
                 filters={filters}
                 dateError={dateError}
-                customerStates={options.data?.customerStates}
                 showCustomerState
                 showSearch
                 searchLabel="Order search"
@@ -75,6 +65,7 @@ export function OrdersPage() {
             {dateError ? null : (
                 <AnalyticsQueryState
                     isLoading={orders.isLoading}
+                    isUpdating={orders.isFetching && orders.isPlaceholderData}
                     isError={orders.isError}
                     error={orders.error}
                     isEmpty={orders.data?.summaries.totalOrders === 0}

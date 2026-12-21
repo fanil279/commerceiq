@@ -1,6 +1,5 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { DeliveryResponse } from '@commerceiq/shared';
 import { DataTable, createDataColumnHelper } from '@/components/shared/data-table';
 import { PageHeader } from '@/components/shared/page-header';
@@ -11,9 +10,7 @@ import { AnalyticsBarChart, AnalyticsLineChart } from '@/features/analytics/char
 import { formatDays, formatInteger, formatPercent } from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import { fetchDelivery } from '@/lib/analytics-api';
-import { queryKeys } from '@/lib/query-keys';
+import { useDeliveryQuery } from '@/hooks/use-analytics-queries';
 
 type StateRow = DeliveryResponse['byCustomerState'][number];
 const helper = createDataColumnHelper<StateRow>();
@@ -34,13 +31,7 @@ const EMPTY_ROWS: StateRow[] = [];
 
 export function DeliveryPage() {
     const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters();
-    const options = useFilterOptions();
-    const delivery = useQuery({
-        queryKey: queryKeys.analytics.delivery(queryFilters),
-        queryFn: () => fetchDelivery(queryFilters),
-        enabled: !dateError,
-        placeholderData: keepPreviousData,
-    });
+    const delivery = useDeliveryQuery(queryFilters, dateError);
 
     return (
         <div className="space-y-6">
@@ -52,7 +43,6 @@ export function DeliveryPage() {
             <AnalyticsFilters
                 filters={filters}
                 dateError={dateError}
-                customerStates={options.data?.customerStates}
                 showCustomerState
                 showStatus={false}
                 onChange={update}
@@ -62,6 +52,7 @@ export function DeliveryPage() {
             {dateError ? null : (
                 <AnalyticsQueryState
                     isLoading={delivery.isLoading}
+                    isUpdating={delivery.isFetching && delivery.isPlaceholderData}
                     isError={delivery.isError}
                     error={delivery.error}
                     isEmpty={delivery.data?.kpis.eligibleOrders === 0}

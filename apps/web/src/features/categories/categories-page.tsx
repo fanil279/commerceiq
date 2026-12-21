@@ -1,20 +1,18 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { CategoryRow, ProductRow } from '@commerceiq/shared';
 import { useMemo, useState } from 'react';
 import { DataTable, createDataColumnHelper } from '@/components/shared/data-table';
 import { PageHeader } from '@/components/shared/page-header';
+import { PaginationBar } from '@/components/shared/pagination-bar';
 import { AnalyticsFilters } from '@/features/analytics/analytics-filters';
 import { AnalyticsQueryState } from '@/features/analytics/analytics-query-state';
 import { InvalidDateState } from '@/features/analytics/invalid-date-state';
 import { AnalyticsBarChart } from '@/features/analytics/charts';
-import { formatCurrency, formatInteger } from '@/features/analytics/format';
+import { formatCurrency, formatInteger, formatScore } from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import { fetchCategories } from '@/lib/analytics-api';
-import { queryKeys } from '@/lib/query-keys';
+import { useCategoriesQuery } from '@/hooks/use-analytics-queries';
 
 const categoryHelper = createDataColumnHelper<CategoryRow>();
 const categoryColumns = categoryHelper.columns([
@@ -29,6 +27,11 @@ const categoryColumns = categoryHelper.columns([
         header: 'Freight',
         cell: (info) => formatCurrency(info.getValue()),
     }),
+    categoryHelper.accessor('reviewScore', {
+        header: 'Review score',
+        cell: (info) => formatScore(info.getValue()),
+    }),
+    categoryHelper.accessor('scoredOrders', { header: 'Scored orders' }),
 ]);
 
 const productHelper = createDataColumnHelper<ProductRow>();
@@ -41,6 +44,11 @@ const productColumns = productHelper.columns([
         header: 'Merchandise',
         cell: (info) => formatCurrency(info.getValue()),
     }),
+    productHelper.accessor('reviewScore', {
+        header: 'Review score',
+        cell: (info) => formatScore(info.getValue()),
+    }),
+    productHelper.accessor('scoredOrders', { header: 'Scored orders' }),
 ]);
 
 const EMPTY_CATEGORIES: CategoryRow[] = [];
@@ -61,20 +69,20 @@ function compareCategory(
     if (typeof leftValue === 'number' && typeof rightValue === 'number') {
         return (leftValue - rightValue) * direction;
     }
+    if (leftValue === null) {
+        return 1;
+    }
+    if (rightValue === null) {
+        return -1;
+    }
     return 0;
 }
 
 export function CategoriesPage() {
     const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters();
-    const options = useFilterOptions();
     const [sortBy, setSortBy] = useState('merchandiseValue');
     const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
-    const categories = useQuery({
-        queryKey: queryKeys.analytics.categories(queryFilters),
-        queryFn: () => fetchCategories(queryFilters),
-        enabled: !dateError,
-        placeholderData: keepPreviousData,
-    });
+    const categories = useCategoriesQuery(queryFilters, dateError);
 
     const sortedRows = useMemo(() => {
         const rows = categories.data?.rows ?? EMPTY_CATEGORIES;
@@ -91,7 +99,6 @@ export function CategoriesPage() {
             <AnalyticsFilters
                 filters={filters}
                 dateError={dateError}
-                categories={options.data?.categories}
                 showCategory
                 showSearch
                 searchLabel="Product search"
@@ -103,6 +110,7 @@ export function CategoriesPage() {
             {dateError ? null : (
                 <AnalyticsQueryState
                     isLoading={categories.isLoading}
+                    isUpdating={categories.isFetching && categories.isPlaceholderData}
                     isError={categories.isError}
                     error={categories.error}
                     isEmpty={
@@ -119,9 +127,9 @@ export function CategoriesPage() {
                                     note="Item-level totals for the sales population"
                                 />
                                 <KpiCard
-                                    label="Products in summary"
-                                    value={formatInteger(categories.data.products.length)}
-                                    note="Top products by merchandise value, limited by the API"
+                                    label="Products in result"
+                                    value={formatInteger(categories.data.pagination.totalRows)}
+                                    note={categories.data.reviewRule}
                                 />
                             </div>
                             <div className="grid gap-4 xl:grid-cols-2">
@@ -164,6 +172,7 @@ export function CategoriesPage() {
                                     'orderCount',
                                     'merchandiseValue',
                                     'freightValue',
+                                    'reviewScore',
                                 ]}
                                 onSortChange={(columnId) => {
                                     setSortDir((current) =>
@@ -181,6 +190,12 @@ export function CategoriesPage() {
                                 }
                                 caption="Product performance summary"
                                 emptyMessage="No products match the current filters."
+                            />
+                            <PaginationBar
+                                page={categories.data.pagination.page}
+                                totalPages={categories.data.pagination.totalPages}
+                                totalRows={categories.data.pagination.totalRows}
+                                onPageChange={(page) => update({ page })}
                             />
                         </div>
                     ) : null}

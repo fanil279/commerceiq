@@ -1,6 +1,5 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { reportKeySchema, type ReportKey } from '@commerceiq/shared';
 import { useMemo, useState } from 'react';
 import { DataTable, createDataColumnHelper } from '@/components/shared/data-table';
@@ -21,9 +20,7 @@ import {
 import { InvalidDateState } from '@/features/analytics/invalid-date-state';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import { fetchReport } from '@/lib/analytics-api';
-import { queryKeys } from '@/lib/query-keys';
+import { useReportQuery } from '@/hooks/use-analytics-queries';
 
 type ReportRow = Record<string, string | number | null>;
 
@@ -104,13 +101,7 @@ export function ReportsPage() {
     const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters({
         sortBy: 'purchaseTimestamp',
     });
-    const options = useFilterOptions();
-    const report = useQuery({
-        queryKey: queryKeys.analytics.report(reportKey, queryFilters),
-        queryFn: () => fetchReport(reportKey, queryFilters),
-        enabled: !dateError,
-        placeholderData: keepPreviousData,
-    });
+    const report = useReportQuery(reportKey, queryFilters, dateError);
 
     const helper = useMemo(() => createDataColumnHelper<ReportRow>(), []);
     const columns = useMemo(() => {
@@ -156,9 +147,6 @@ export function ReportsPage() {
             <AnalyticsFilters
                 filters={filters}
                 dateError={dateError}
-                customerStates={options.data?.customerStates}
-                sellerStates={options.data?.sellerStates}
-                categories={options.data?.categories}
                 showStatus={reportKey !== 'delivery'}
                 showCustomerState={
                     reportKey === 'orders' || reportKey === 'delivery' || reportKey === 'reviews'
@@ -178,6 +166,7 @@ export function ReportsPage() {
             {dateError ? null : (
                 <AnalyticsQueryState
                     isLoading={report.isLoading}
+                    isUpdating={report.isFetching && report.isPlaceholderData}
                     isError={report.isError}
                     error={report.error}
                     isEmpty={report.data?.pagination.totalRows === 0}

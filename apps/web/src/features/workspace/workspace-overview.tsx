@@ -20,7 +20,7 @@ export function WorkspaceOverview() {
         <div className="space-y-6">
             <PageHeader
                 title="Workspace"
-                description="CommerceIQ organises historical e-commerce transactions into operational analysis. This foundation exposes navigation, dataset status and the shared interface components."
+                description="CommerceIQ organises historical e-commerce transactions into operational analysis from the loaded Olist dataset."
             />
 
             <Card>

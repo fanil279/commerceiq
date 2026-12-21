@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { OLIST_FILE_NAMES, type ImportSummary } from '@commerceiq/shared';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -62,6 +62,15 @@ export function ImportWorkspace() {
         defaultValues: { confirmReplace: false },
     });
     const confirmReplace = useWatch({ control: form.control, name: 'confirmReplace' });
+    const previousImportStatus = useRef<string | undefined>(undefined);
+
+    useEffect(() => {
+        const status = latestImport.data?.status;
+        if (previousImportStatus.current === 'running' && status === 'succeeded') {
+            void queryClient.invalidateQueries({ queryKey: queryKeys.analytics.all });
+        }
+        previousImportStatus.current = status;
+    }, [latestImport.data?.status, queryClient]);
 
     const startImport = useMutation({
         mutationFn: async (payload: { mode: ImportMode; confirmReplace: boolean }) => {

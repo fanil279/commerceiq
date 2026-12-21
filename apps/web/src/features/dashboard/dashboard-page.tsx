@@ -1,6 +1,5 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionHeader } from '@/components/shared/section-header';
 import { AnalyticsFilters } from '@/features/analytics/analytics-filters';
@@ -16,19 +15,11 @@ import {
 } from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import { fetchDashboard } from '@/lib/analytics-api';
-import { queryKeys } from '@/lib/query-keys';
+import { useDashboardQuery } from '@/hooks/use-analytics-queries';
 
 export function DashboardPage() {
     const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters();
-    const options = useFilterOptions();
-    const dashboard = useQuery({
-        queryKey: queryKeys.analytics.dashboard(queryFilters),
-        queryFn: () => fetchDashboard(queryFilters),
-        enabled: !dateError,
-        placeholderData: keepPreviousData,
-    });
+    const dashboard = useDashboardQuery(queryFilters, dateError);
 
     const periodLabel = dashboard.data
         ? `Loaded period ${dashboard.data.period.minPurchaseDate ?? 'unavailable'} to ${dashboard.data.period.maxPurchaseDate ?? 'unavailable'}`
@@ -44,7 +35,6 @@ export function DashboardPage() {
             <AnalyticsFilters
                 filters={filters}
                 dateError={dateError}
-                customerStates={options.data?.customerStates}
                 showCustomerState
                 periodLabel={periodLabel}
                 onChange={update}
@@ -54,6 +44,7 @@ export function DashboardPage() {
             {dateError ? null : (
                 <AnalyticsQueryState
                     isLoading={dashboard.isLoading}
+                    isUpdating={dashboard.isFetching && dashboard.isPlaceholderData}
                     isError={dashboard.isError}
                     error={dashboard.error}
                     isEmpty={dashboard.data?.kpis.totalOrders === 0}

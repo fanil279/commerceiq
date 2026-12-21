@@ -44,6 +44,10 @@ async function parseError(response: Response): Promise<ApiError> {
         details = undefined;
     }
 
+    if (response.status >= 500) {
+        message = 'The analytical API returned an unexpected server error.';
+    }
+
     return new ApiError(message, response.status, details);
 }
 
@@ -57,10 +61,19 @@ export async function apiFetch<T>(
         headers.set('Accept', 'application/json');
     }
 
-    const response = await fetch(buildApiUrl(path, query), {
-        ...init,
-        headers,
-    });
+    let response: Response;
+    try {
+        response = await fetch(buildApiUrl(path, query), {
+            ...init,
+            headers,
+        });
+    } catch (error) {
+        throw new ApiError(
+            'The analytical API is unavailable. Confirm the backend is running and NEXT_PUBLIC_API_URL is correct.',
+            0,
+            error,
+        );
+    }
 
     if (!response.ok) {
         throw await parseError(response);

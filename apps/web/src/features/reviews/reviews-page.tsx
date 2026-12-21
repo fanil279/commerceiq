@@ -1,6 +1,5 @@
 'use client';
 
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import type { ReviewsResponse } from '@commerceiq/shared';
 import { DataTable, createDataColumnHelper } from '@/components/shared/data-table';
 import { PageHeader } from '@/components/shared/page-header';
@@ -11,9 +10,7 @@ import { AnalyticsBarChart } from '@/features/analytics/charts';
 import { formatInteger, formatPercent, formatScore } from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
-import { useFilterOptions } from '@/hooks/use-filter-options';
-import { fetchReviews } from '@/lib/analytics-api';
-import { queryKeys } from '@/lib/query-keys';
+import { useReviewsQuery } from '@/hooks/use-analytics-queries';
 
 type ReviewRow = ReviewsResponse['distribution'][number];
 const helper = createDataColumnHelper<ReviewRow>();
@@ -29,13 +26,7 @@ const EMPTY_ROWS: ReviewRow[] = [];
 
 export function ReviewsPage() {
     const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters();
-    const options = useFilterOptions();
-    const reviews = useQuery({
-        queryKey: queryKeys.analytics.reviews(queryFilters),
-        queryFn: () => fetchReviews(queryFilters),
-        enabled: !dateError,
-        placeholderData: keepPreviousData,
-    });
+    const reviews = useReviewsQuery(queryFilters, dateError);
 
     return (
         <div className="space-y-6">
@@ -47,7 +38,6 @@ export function ReviewsPage() {
             <AnalyticsFilters
                 filters={filters}
                 dateError={dateError}
-                customerStates={options.data?.customerStates}
                 showCustomerState
                 onChange={update}
                 onReset={reset}
@@ -56,6 +46,7 @@ export function ReviewsPage() {
             {dateError ? null : (
                 <AnalyticsQueryState
                     isLoading={reviews.isLoading}
+                    isUpdating={reviews.isFetching && reviews.isPlaceholderData}
                     isError={reviews.isError}
                     error={reviews.error}
                     isEmpty={
