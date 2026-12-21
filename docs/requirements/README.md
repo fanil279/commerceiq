@@ -22,4 +22,10 @@ Intended capabilities:
 - Customer review analysis
 - Interactive operational reporting and decision support
 
-Detailed functional requirements will be refined after dataset profiling.
+The prioritised specification is:
+
+- `docs/requirements/functional-requirements.md`
+- `docs/requirements/non-functional-requirements.md`
+- `docs/requirements/traceability-matrix.md`
+
+These requirements are research-informed requirements for the defined target scenario. They are not confirmed requirements from a real organisation.

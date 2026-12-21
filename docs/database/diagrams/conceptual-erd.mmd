@@ -1,0 +1,10 @@
+erDiagram
+    CUSTOMER_RECORD ||--|| ORDER : places
+    ORDER ||--o{ ORDER_ITEM : contains
+    ORDER ||--o{ PAYMENT : receives
+    ORDER ||--o{ REVIEW : receives
+    PRODUCT ||--o{ ORDER_ITEM : sold_as
+    SELLER ||--o{ ORDER_ITEM : fulfils
+    CATEGORY_TRANSLATION |o--o{ PRODUCT : translates
+    GEOLOCATION_OBSERVATION }o--o{ CUSTOMER_RECORD : zip_prefix_lookup
+    GEOLOCATION_OBSERVATION }o--o{ SELLER : zip_prefix_lookup

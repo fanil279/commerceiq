@@ -20,3 +20,5 @@ pnpm test:e2e:web
 ```
 
 Place future browser tests in `e2e/`. No end-to-end specs are included yet.
+
+Planned test cases for the designed requirements are listed in `docs/requirements/traceability-matrix.md`.

@@ -12,7 +12,13 @@ Prisma is configured, but the schema contains no business models. The Olist file
 - `docs/database/kpi-definitions.md`
 - `docs/database/profiling-summary.json`
 
-The final tables and relationships will be designed from this audit. The temporary `olist_audit` schema used during profiling is not the production model.
+The production design is:
+
+- `docs/database/erd.md`
+- `docs/database/kpi-analytical-design.md`
+- Diagram sources in `docs/database/diagrams/`
+
+The temporary `olist_audit` schema used during profiling is not the production model. Prisma business models will be added from the ERD during implementation.
 
 ## Local connection
 

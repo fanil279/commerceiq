@@ -21,6 +21,13 @@ CommerceIQ is a pnpm monorepo with independently deployable applications.
 - The API is the only application that uses Prisma and `DATABASE_URL`.
 - Shared package code must remain free of framework-specific runtime dependencies.
 
+## Design documents
+
+- `docs/architecture/system-architecture.md`
+- `docs/architecture/business-process.md`
+- `docs/architecture/use-cases.md`
+- Diagram sources in `docs/architecture/diagrams/`
+
 ## Current stage
 
-This repository currently contains the technical foundation only. Business modules, the final schema, ingestion and dashboards are intentionally deferred until the dataset has been inspected.
+The technical foundation, dataset audit and system design are documented. Business modules, the production schema, ingestion and dashboards will be implemented from this design.

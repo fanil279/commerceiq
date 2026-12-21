@@ -1,0 +1,30 @@
+flowchart TD
+    start([Start]) --> actor[Operations manager or marketplace seller selects Olist CSV files]
+    actor --> upload[Upload files or request local-directory import]
+    upload --> present{All nine expected CSV files present?}
+    present -->|No| errFiles[Report missing or invalid files]
+    errFiles --> keepPrev1[Keep previous successful dataset]
+    keepPrev1 --> stopFail([Import stopped])
+
+    present -->|Yes| parse[Parse CSV rows with csv-parse]
+    parse --> validate[Validate headers, types, keys and required relationships]
+    validate --> blocking{Blocking errors found?}
+    blocking -->|Yes| errVal[Write error report and import summary]
+    errVal --> keepPrev2[Keep previous successful dataset]
+    keepPrev2 --> stopFail
+
+    blocking -->|No| transform[Transform types and preserve source values]
+    transform --> load[Load PostgreSQL in foreign-key order inside one transaction]
+    load --> integrity{Referential integrity holds?}
+    integrity -->|No| rollback[Roll back transaction and report integrity errors]
+    rollback --> keepPrev3[Keep previous successful dataset]
+    keepPrev3 --> stopFail
+
+    integrity -->|Yes| commit[Commit dataset and record warnings]
+    commit --> summary[Present import summary]
+    summary --> kpi[Calculate KPIs at documented grains]
+    kpi --> dash[Serve dashboard and reports through the API]
+    dash --> analyse[User filters views and investigates operational patterns]
+    analyse --> decide{Further investigation needed?}
+    decide -->|Yes| analyse
+    decide -->|No| finish([End analytical session])

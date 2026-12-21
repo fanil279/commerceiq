@@ -1,0 +1,21 @@
+flowchart LR
+    user[Operations manager or marketplace seller]
+    browser[Browser]
+    web[apps/web Next.js App Router]
+    shared[packages/shared types and Zod schemas]
+    api[apps/api NestJS REST API]
+    prisma[Prisma ORM]
+    db[(PostgreSQL)]
+    raw[data/raw/olist CSV files]
+    processed[data/processed derived files]
+
+    user --> browser
+    browser --> web
+    web -->|HTTPS JSON and multipart upload| api
+    web --> shared
+    api --> shared
+    api --> prisma
+    prisma --> db
+    api -->|read only| raw
+    api -->|optional derived output| processed
+    api -->|import summary and KPI JSON| web

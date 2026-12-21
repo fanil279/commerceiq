@@ -1,0 +1,58 @@
+@startuml commerceiq-use-cases
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Operations manager" as Manager
+actor "Marketplace seller" as Seller
+
+rectangle "CommerceIQ" {
+  usecase "UC-01 Import Olist dataset" as UC01
+  usecase "UC-02 Review import summary and errors" as UC02
+  usecase "UC-03 View operational dashboard" as UC03
+  usecase "UC-04 Analyse orders" as UC04
+  usecase "UC-05 Analyse delivery performance" as UC05
+  usecase "UC-06 Compare sellers" as UC06
+  usecase "UC-07 Analyse product categories" as UC07
+  usecase "UC-08 Analyse customer reviews" as UC08
+  usecase "UC-09 Apply interactive filters" as UC09
+  usecase "UC-10 Review decision-support reports" as UC10
+  usecase "UC-11 Restrict analysis to one seller" as UC11
+  usecase "UC-12 Inspect data-quality exceptions" as UC12
+}
+
+Manager --> UC01
+Manager --> UC02
+Manager --> UC03
+Manager --> UC04
+Manager --> UC05
+Manager --> UC06
+Manager --> UC07
+Manager --> UC08
+Manager --> UC09
+Manager --> UC10
+Manager --> UC12
+
+Seller --> UC01
+Seller --> UC02
+Seller --> UC03
+Seller --> UC04
+Seller --> UC05
+Seller --> UC06
+Seller --> UC07
+Seller --> UC08
+Seller --> UC09
+Seller --> UC10
+Seller --> UC11
+Seller --> UC12
+
+UC03 ..> UC09 : <<include>>
+UC04 ..> UC09 : <<include>>
+UC05 ..> UC09 : <<include>>
+UC06 ..> UC09 : <<include>>
+UC07 ..> UC09 : <<include>>
+UC08 ..> UC09 : <<include>>
+UC10 ..> UC09 : <<include>>
+UC11 ..> UC06 : <<extend>>
+UC02 ..> UC01 : <<include>>
+@enduml

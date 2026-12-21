@@ -12,7 +12,7 @@ The application is intended for e-commerce operations managers and marketplace s
 
 ## Current stage
 
-This repository contains the technical foundation only:
+This repository contains the technical foundation, the Olist dataset audit and the system design documents:
 
 - Next.js frontend
 - NestJS REST API
@@ -20,8 +20,9 @@ This repository contains the technical foundation only:
 - Prisma configuration without business models
 - Shared TypeScript package
 - Dataset directories and project documentation
+- Requirements, architecture, process, use-case and ERD design
 
-Dashboards, KPI calculations, CSV ingestion, authentication and the final database schema are not part of this stage.
+Dashboards, KPI calculations, CSV ingestion and the production database schema are specified in the design documents and will be implemented in later stages. Authentication remains outside the agreed prototype scope.
 
 ## Architecture
 
