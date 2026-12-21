@@ -2,12 +2,14 @@ import {
     categoriesResponseSchema,
     dashboardResponseSchema,
     deliveryResponseSchema,
+    exceptionRecordsResponseSchema,
     exceptionsResponseSchema,
     filterOptionsResponseSchema,
     ordersResponseSchema,
     reportResponseSchema,
     reviewsResponseSchema,
     sellersResponseSchema,
+    type ExceptionType,
     type ReportKey,
 } from '@commerceiq/shared';
 import { apiFetch, type QueryValue } from '@/lib/api';
@@ -107,4 +109,16 @@ export async function fetchReport(reportKey: ReportKey, filters: AnalyticsFilter
 
 export async function fetchExceptions() {
     return exceptionsResponseSchema.parse(await apiFetch<unknown>('/exceptions'));
+}
+
+export async function fetchExceptionRecords(
+    filters: AnalyticsFilterState,
+    exceptionType: ExceptionType,
+) {
+    return exceptionRecordsResponseSchema.parse(
+        await apiFetch<unknown>('/exceptions/records', undefined, {
+            ...toAnalyticsQuery(filters),
+            exceptionType,
+        }),
+    );
 }

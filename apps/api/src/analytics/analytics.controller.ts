@@ -6,7 +6,13 @@ import {
     ApiOperation,
     ApiTags,
 } from '@nestjs/swagger';
-import { analyticsQuerySchema, reportKeySchema, type AnalyticsQuery } from '@commerceiq/shared';
+import {
+    analyticsQuerySchema,
+    exceptionRecordsQuerySchema,
+    reportKeySchema,
+    type AnalyticsQuery,
+    type ExceptionRecordsQuery,
+} from '@commerceiq/shared';
 import { ApiAnalyticsQueries } from './analytics-query.dto';
 import { AnalyticsService } from './analytics.service';
 
@@ -141,6 +147,16 @@ export class AnalyticsController {
         return this.analyticsService.getExceptions();
     }
 
+    @Get('exceptions/records')
+    @ApiOperation({ summary: 'Return paginated data-quality exception records' })
+    @ApiAnalyticsQueries()
+    @ApiOkResponse({ description: 'Exception records and the KPI exclusion that applies to them' })
+    @ApiBadRequestResponse({ description: 'Exception filters are invalid.' })
+    @ApiNotFoundResponse({ description: 'No analytical dataset is loaded.' })
+    exceptionRecords(@Query() query: Record<string, string>) {
+        return this.analyticsService.getExceptionRecords(parseExceptionQuery(query));
+    }
+
     @Get('reports/:reportKey')
     @ApiOperation({ summary: 'Return a named decision-support report' })
     @ApiAnalyticsQueries()
@@ -161,6 +177,16 @@ function parseQuery(query: Record<string, string>): AnalyticsQuery {
     if (!parsed.success) {
         throw new BadRequestException(
             parsed.error.issues[0]?.message ?? 'Analytical filters are invalid.',
+        );
+    }
+    return parsed.data;
+}
+
+function parseExceptionQuery(query: Record<string, string>): ExceptionRecordsQuery {
+    const parsed = exceptionRecordsQuerySchema.safeParse(query);
+    if (!parsed.success) {
+        throw new BadRequestException(
+            parsed.error.issues[0]?.message ?? 'Exception filters are invalid.',
         );
     }
     return parsed.data;

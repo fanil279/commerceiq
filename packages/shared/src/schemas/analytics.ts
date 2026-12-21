@@ -110,6 +110,8 @@ export const productRowSchema = z.object({
     scoredOrders: z.number().int().nonnegative(),
 });
 
+export const deliveryOutcomeSchema = z.enum(['on_time', 'late', 'excluded', 'not_applicable']);
+
 export const orderRowSchema = z.object({
     orderId: z.string(),
     orderStatus: z.enum(ORDER_STATUSES),
@@ -118,8 +120,23 @@ export const orderRowSchema = z.object({
     merchandiseValue: kpiNumberSchema,
     freightValue: kpiNumberSchema,
     paymentValue: kpiNumberSchema,
+    deliveredCarrierDate: z.string().nullable(),
     deliveredCustomerDate: z.string().nullable(),
     estimatedDeliveryDate: z.string(),
+    deliveryDelayDays: kpiNumberSchema,
+    deliveryOutcome: deliveryOutcomeSchema,
+});
+
+export const deliveryOrderRowSchema = z.object({
+    orderId: z.string(),
+    orderStatus: z.enum(ORDER_STATUSES),
+    purchaseTimestamp: z.string(),
+    customerState: z.string(),
+    deliveredCarrierDate: z.string().nullable(),
+    deliveredCustomerDate: z.string().nullable(),
+    estimatedDeliveryDate: z.string(),
+    deliveryDelayDays: kpiNumberSchema,
+    deliveryOutcome: deliveryOutcomeSchema,
 });
 
 export const paginationSchema = z.object({
@@ -205,6 +222,8 @@ export const deliveryResponseSchema = z.object({
     estimateComparison: z.array(namedCountSchema),
     deliveryTrend: z.array(deliveryMonthPointSchema),
     byCustomerState: z.array(deliveryStateRowSchema),
+    orders: z.array(deliveryOrderRowSchema),
+    pagination: paginationSchema,
 });
 
 export const sellersResponseSchema = z.object({
@@ -275,6 +294,59 @@ export const exceptionsResponseSchema = z.object({
     multiSellerOrders: z.number().int().nonnegative(),
 });
 
+export const exceptionTypeSchema = z.enum([
+    'missing_customer_delivery_date',
+    'orders_without_items',
+    'orders_without_payments',
+    'orders_without_reviews',
+    'uncategorised_products',
+    'untranslated_categories',
+]);
+
+export const exceptionRecordsQuerySchema = z
+    .object({
+        startDate: z.preprocess(emptyToUndefined, dateStringSchema.optional()),
+        endDate: z.preprocess(emptyToUndefined, dateStringSchema.optional()),
+        status: z.preprocess(emptyToUndefined, z.enum(ORDER_STATUSES).optional()),
+        customerState: z.preprocess(emptyToUndefined, z.string().min(1).max(8).optional()),
+        search: z.preprocess(emptyToUndefined, z.string().min(1).max(80).optional()),
+        page: z.coerce.number().int().min(1).default(1),
+        pageSize: z.coerce.number().int().min(1).max(100).default(25),
+        sortBy: z.preprocess(emptyToUndefined, z.string().min(1).max(40).optional()),
+        sortDir: z.preprocess(emptyToUndefined, z.enum(['asc', 'desc']).default('desc')),
+        exceptionType: z.preprocess(
+            emptyToUndefined,
+            exceptionTypeSchema.default('missing_customer_delivery_date'),
+        ),
+    })
+    .refine((value) => !value.startDate || !value.endDate || value.endDate >= value.startDate, {
+        message: 'End date must be on or after the start date.',
+        path: ['endDate'],
+    });
+
+export const exceptionRecordSchema = z.object({
+    recordId: z.string(),
+    orderId: z.string().nullable(),
+    productId: z.string().nullable(),
+    orderStatus: z.enum(ORDER_STATUSES).nullable(),
+    purchaseTimestamp: z.string().nullable(),
+    customerState: z.string().nullable(),
+    estimatedDeliveryDate: z.string().nullable(),
+    deliveredCarrierDate: z.string().nullable(),
+    deliveredCustomerDate: z.string().nullable(),
+    categoryName: z.string().nullable(),
+    exclusion: z.string(),
+});
+
+export const exceptionRecordsResponseSchema = z.object({
+    filters: analyticsFiltersEchoSchema,
+    exceptionType: exceptionTypeSchema,
+    title: z.string(),
+    exclusion: z.string(),
+    rows: z.array(exceptionRecordSchema),
+    pagination: paginationSchema,
+});
+
 export const filterOptionsResponseSchema = z.object({
     customerStates: z.array(z.string()),
     sellerStates: z.array(z.string()),
@@ -292,8 +364,13 @@ export type CategoriesResponse = z.infer<typeof categoriesResponseSchema>;
 export type ReviewsResponse = z.infer<typeof reviewsResponseSchema>;
 export type ReportResponse = z.infer<typeof reportResponseSchema>;
 export type ExceptionsResponse = z.infer<typeof exceptionsResponseSchema>;
+export type ExceptionType = z.infer<typeof exceptionTypeSchema>;
+export type ExceptionRecordsQuery = z.infer<typeof exceptionRecordsQuerySchema>;
+export type ExceptionRecordsResponse = z.infer<typeof exceptionRecordsResponseSchema>;
 export type FilterOptionsResponse = z.infer<typeof filterOptionsResponseSchema>;
 export type OrderRow = z.infer<typeof orderRowSchema>;
+export type DeliveryOrderRow = z.infer<typeof deliveryOrderRowSchema>;
+export type DeliveryOutcome = z.infer<typeof deliveryOutcomeSchema>;
 export type SellerRow = z.infer<typeof sellerRowSchema>;
 export type CategoryRow = z.infer<typeof categoryRowSchema>;
 export type ProductRow = z.infer<typeof productRowSchema>;

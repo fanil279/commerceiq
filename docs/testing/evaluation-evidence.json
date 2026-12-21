@@ -1,0 +1,913 @@
+{
+  "startedAt": "2026-12-21T07:53:06.183Z",
+  "database": {
+    "counts": {
+      "product_category_translations": 71,
+      "sellers": 3095,
+      "products": 32951,
+      "order_reviews": 99224,
+      "orders": 99441,
+      "customers": 99441,
+      "order_payments": 103886,
+      "order_items": 112650,
+      "geolocation_observations": 1000163
+    },
+    "integrity": {
+      "unmatchedOrderCustomers": 0,
+      "unmatchedItems": 0,
+      "unmatchedPayments": 0,
+      "unmatchedReviews": 0,
+      "duplicateOrderCustomers": 0,
+      "duplicateReviewKeys": 0,
+      "ordersWithoutItems": 775,
+      "ordersWithoutPayments": 1,
+      "ordersWithoutReviews": 768,
+      "zip01037": "01037",
+      "canceledSpelling": 625,
+      "cancelledSpelling": 0,
+      "primaryKeys": 13,
+      "foreignKeys": 8,
+      "checkConstraints": [
+        "import_batches_source_mode_check",
+        "import_batches_status_check",
+        "import_issues_severity_check",
+        "order_items_freight_value_check",
+        "order_items_price_check",
+        "order_payments_payment_value_check",
+        "order_reviews_review_score_check",
+        "orders_order_status_check"
+      ]
+    }
+  },
+  "kpis": {
+    "sql": {
+      "totalOrders": 99441,
+      "deliveredOrders": 96478,
+      "cancelledOrders": 625,
+      "unavailableOrders": 609,
+      "merchandiseAll": "13591643.70",
+      "merchandiseDelivered": "13221498.11",
+      "freightDelivered": "2198275.64",
+      "paymentValue": "16008872.12",
+      "avgDeliveryDays": "12.55821709805197547514",
+      "eligibleDelivery": 96470,
+      "lateOrders": 6534,
+      "onTimeOrders": 89936,
+      "excludedDelivered": 8,
+      "avgReview": "4.0863863468223324",
+      "scoredOrders": 98673,
+      "unreviewedOrders": 768,
+      "multiSellerOrders": 1278,
+      "naiveDeliveredMerchandise": "13813828.71",
+      "dateFilteredOrders": 21208,
+      "categoryMerchandise": "13221498.11",
+      "topSeller": {
+        "sellerId": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "itemCount": 1148,
+        "merchandiseValue": "226987.93"
+      }
+    },
+    "dashboard": {
+      "totalOrders": 99441,
+      "deliveredOrders": 96478,
+      "cancelledOrders": 625,
+      "unavailableOrders": 609,
+      "merchandiseValue": 13221498.11,
+      "freightValue": 2198275.64,
+      "paymentValue": 16008872.12,
+      "merchandiseAverageOrderValue": 137.0415857501192,
+      "averageDeliveryDays": 12.558217098051976,
+      "lateDeliveryRate": 0.06773090079817559,
+      "onTimeDeliveryRate": 0.9322690992018244,
+      "averageReviewScore": 4.086386346822333
+    },
+    "delivery": {
+      "averageDeliveryDays": 12.558217098051976,
+      "lateDeliveryRate": 0.06773090079817559,
+      "onTimeDeliveryRate": 0.9322690992018244,
+      "lateOrders": 6534,
+      "onTimeOrders": 89936,
+      "eligibleOrders": 96470,
+      "excludedDeliveredOrders": 8
+    },
+    "reviews": {},
+    "sellers": {
+      "multiSellerOrders": 1278,
+      "topRow": {
+        "sellerId": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "sellerCity": "guariba",
+        "sellerState": "SP",
+        "itemCount": 1148,
+        "orderCount": 1124,
+        "merchandiseValue": 226987.93,
+        "freightValue": 20019.13,
+        "reviewScore": 4.1776971894832275,
+        "scoredOrders": 1103
+      }
+    },
+    "categories": {
+      "missingPresent": true,
+      "untranslated": [
+        {
+          "name": "pc_gamer",
+          "present": true
+        },
+        {
+          "name": "portateis_cozinha_e_preparadores_de_alimentos",
+          "present": true
+        }
+      ],
+      "merchandiseSum": 13221498.110000001
+    },
+    "exceptions": {
+      "deliveredMissingCustomerDate": 8,
+      "ordersWithoutItems": 775,
+      "ordersWithoutPayments": 1,
+      "ordersWithoutReviews": 768,
+      "uncategorisedProducts": 610,
+      "untranslatedCategories": [
+        "pc_gamer",
+        "portateis_cozinha_e_preparadores_de_alimentos"
+      ],
+      "multiSellerOrders": 1278
+    },
+    "filteredOrders": 21208,
+    "comparison": {
+      "totalOrders": true,
+      "deliveredOrders": true,
+      "cancelledOrders": true,
+      "merchandiseValue": true,
+      "freightValue": true,
+      "paymentValue": true,
+      "averageDeliveryDays": true,
+      "lateDeliveryRate": true,
+      "averageReviewScore": true,
+      "naiveJoinDiffers": true,
+      "dateFilter": true,
+      "sellerTop": true,
+      "categoryMerchandise": true,
+      "repeatStable": true
+    }
+  },
+  "api": {
+    "invalidRange": {
+      "status": 400,
+      "body": {
+        "message": "End date must be on or after the start date.",
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    "invalidStatus": {
+      "status": 400,
+      "body": {
+        "message": "Invalid option: expected one of \"delivered\"|\"shipped\"|\"canceled\"|\"unavailable\"|\"invoiced\"|\"processing\"|\"created\"|\"approved\"",
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+    },
+    "emptySearch": {
+      "status": 200,
+      "totalOrders": 0,
+      "rows": 0
+    },
+    "ordersPage2": {
+      "status": 200,
+      "page": 2,
+      "firstOrderId": "8d4c637f1accf7a88a4555f02741e606"
+    },
+    "ordersSortedAsc": {
+      "status": 200,
+      "values": [
+        0.85,
+        0.85,
+        2.2,
+        2.29,
+        2.9
+      ]
+    },
+    "sellerFilter": {
+      "status": 200,
+      "totalRows": 1,
+      "sellerId": "4869f7a5dfa277a7dca6462dcf3b52b2"
+    },
+    "reports": {
+      "orders": {
+        "status": 200,
+        "title": "Order summary",
+        "definitions": 2
+      },
+      "delivery": {
+        "status": 200,
+        "title": "Delivery summary",
+        "definitions": 2
+      },
+      "sellers": {
+        "status": 200,
+        "title": "Seller comparison",
+        "definitions": 2
+      },
+      "categories": {
+        "status": 200,
+        "title": "Category summary",
+        "definitions": 2
+      },
+      "reviews": {
+        "status": 200,
+        "title": "Review summary",
+        "definitions": 2
+      }
+    },
+    "healthDocs": 200
+  },
+  "imports": {
+    "latestBefore": {
+      "importBatchId": "736025f9-e174-444d-b073-b609232c6fcc",
+      "status": "succeeded",
+      "elapsedMs": 198553,
+      "sourceMode": "local_directory",
+      "warningCount": 262851,
+      "errorCount": 0,
+      "files": [
+        {
+          "fileName": "olist_customers_dataset.csv",
+          "rowsRead": 99441,
+          "rowsStored": 99441,
+          "rowsRejected": 0,
+          "warningCount": 0
+        },
+        {
+          "fileName": "olist_geolocation_dataset.csv",
+          "rowsRead": 1000163,
+          "rowsStored": 1000163,
+          "rowsRejected": 0,
+          "warningCount": 261831
+        },
+        {
+          "fileName": "olist_order_items_dataset.csv",
+          "rowsRead": 112650,
+          "rowsStored": 112650,
+          "rowsRejected": 0,
+          "warningCount": 383
+        },
+        {
+          "fileName": "olist_order_payments_dataset.csv",
+          "rowsRead": 103886,
+          "rowsStored": 103886,
+          "rowsRejected": 0,
+          "warningCount": 12
+        },
+        {
+          "fileName": "olist_order_reviews_dataset.csv",
+          "rowsRead": 99224,
+          "rowsStored": 99224,
+          "rowsRejected": 0,
+          "warningCount": 1
+        },
+        {
+          "fileName": "olist_orders_dataset.csv",
+          "rowsRead": 99441,
+          "rowsStored": 99441,
+          "rowsRejected": 0,
+          "warningCount": 1
+        },
+        {
+          "fileName": "olist_products_dataset.csv",
+          "rowsRead": 32951,
+          "rowsStored": 32951,
+          "rowsRejected": 0,
+          "warningCount": 623
+        },
+        {
+          "fileName": "olist_sellers_dataset.csv",
+          "rowsRead": 3095,
+          "rowsStored": 3095,
+          "rowsRejected": 0,
+          "warningCount": 0
+        },
+        {
+          "fileName": "product_category_name_translation.csv",
+          "rowsRead": 71,
+          "rowsStored": 71,
+          "rowsRejected": 0,
+          "warningCount": 0
+        }
+      ]
+    },
+    "baselineOrders": 99441,
+    "cheapCases": [
+      {
+        "id": "TC-IMP-REPLACE-CONFIRM",
+        "expected": "409 when a dataset is loaded and confirmReplace is omitted",
+        "status": 409,
+        "body": {
+          "message": "A dataset is already loaded. Repeat the request with confirmReplace=true to replace it.",
+          "error": "Conflict",
+          "statusCode": 409
+        }
+      },
+      {
+        "id": "TC-IMP-MISSING-FILE",
+        "expected": "409 listing the missing Olist file",
+        "status": 409,
+        "body": {
+          "message": "Missing required files: olist_geolocation_dataset.csv.",
+          "error": "Conflict",
+          "statusCode": 409
+        }
+      },
+      {
+        "id": "TC-IMP-NON-CSV",
+        "expected": "409 because a non-CSV upload is present or a required CSV is missing",
+        "status": 409,
+        "body": {
+          "message": "olist_customers_dataset.csv.txt is not a CSV file.",
+          "error": "Conflict",
+          "statusCode": 409
+        }
+      }
+    ],
+    "failedUploads": [
+      {
+        "id": "TC-IMP-INVALID-HEADER",
+        "expected": "failed import with HEADER_MISMATCH",
+        "startStatus": 201,
+        "summary": {
+          "status": "failed",
+          "errorCount": 9,
+          "previousDatasetRetained": true,
+          "issues": [
+            {
+              "fileName": "olist_customers_dataset.csv",
+              "sourceRowNumber": 1,
+              "fieldName": null,
+              "severity": "error",
+              "ruleCode": "HEADER_MISMATCH",
+              "message": "olist_customers_dataset.csv headers do not match the expected Olist columns."
+            },
+            {
+              "fileName": "olist_customers_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "customer_unique_id",
+              "severity": "error",
+              "ruleCode": "REQUIRED_FIELD",
+              "message": "customer_unique_id is required."
+            },
+            {
+              "fileName": "olist_customers_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "customer_zip_code_prefix",
+              "severity": "error",
+              "ruleCode": "REQUIRED_FIELD",
+              "message": "customer_zip_code_prefix is required."
+            },
+            {
+              "fileName": "olist_customers_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "customer_city",
+              "severity": "error",
+              "ruleCode": "REQUIRED_FIELD",
+              "message": "customer_city is required."
+            },
+            {
+              "fileName": "olist_customers_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "customer_state",
+              "severity": "error",
+              "ruleCode": "REQUIRED_FIELD",
+              "message": "customer_state is required."
+            }
+          ]
+        },
+        "errorIssues": [
+          {
+            "fileName": "olist_customers_dataset.csv",
+            "sourceRowNumber": 1,
+            "fieldName": null,
+            "severity": "error",
+            "ruleCode": "HEADER_MISMATCH",
+            "message": "olist_customers_dataset.csv headers do not match the expected Olist columns."
+          },
+          {
+            "fileName": "olist_customers_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "customer_unique_id",
+            "severity": "error",
+            "ruleCode": "REQUIRED_FIELD",
+            "message": "customer_unique_id is required."
+          },
+          {
+            "fileName": "olist_customers_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "customer_zip_code_prefix",
+            "severity": "error",
+            "ruleCode": "REQUIRED_FIELD",
+            "message": "customer_zip_code_prefix is required."
+          },
+          {
+            "fileName": "olist_customers_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "customer_city",
+            "severity": "error",
+            "ruleCode": "REQUIRED_FIELD",
+            "message": "customer_city is required."
+          },
+          {
+            "fileName": "olist_customers_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "customer_state",
+            "severity": "error",
+            "ruleCode": "REQUIRED_FIELD",
+            "message": "customer_state is required."
+          },
+          {
+            "fileName": "olist_order_items_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_order_payments_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_order_reviews_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_orders_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "customer_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "customer_id c1 is not present in the customers file."
+          }
+        ],
+        "retainedOrders": 99441,
+        "dashboardOrders": 99441,
+        "activeLatest": "failed"
+      },
+      {
+        "id": "TC-IMP-MISSING-FIELD",
+        "expected": "failed import with REQUIRED_FIELD",
+        "startStatus": 201,
+        "summary": {
+          "status": "failed",
+          "errorCount": 5,
+          "previousDatasetRetained": true,
+          "issues": [
+            {
+              "fileName": "olist_customers_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "customer_id",
+              "severity": "error",
+              "ruleCode": "REQUIRED_FIELD",
+              "message": "customer_id is required."
+            },
+            {
+              "fileName": "olist_order_items_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "order_id o1 is not present in the orders file."
+            },
+            {
+              "fileName": "olist_order_payments_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "order_id o1 is not present in the orders file."
+            },
+            {
+              "fileName": "olist_order_reviews_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "order_id o1 is not present in the orders file."
+            },
+            {
+              "fileName": "olist_orders_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "customer_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "customer_id c1 is not present in the customers file."
+            }
+          ]
+        },
+        "errorIssues": [
+          {
+            "fileName": "olist_customers_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "customer_id",
+            "severity": "error",
+            "ruleCode": "REQUIRED_FIELD",
+            "message": "customer_id is required."
+          },
+          {
+            "fileName": "olist_order_items_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_order_payments_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_order_reviews_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_orders_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "customer_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "customer_id c1 is not present in the customers file."
+          }
+        ],
+        "retainedOrders": 99441,
+        "dashboardOrders": 99441,
+        "activeLatest": "failed"
+      },
+      {
+        "id": "TC-IMP-INVALID-VALUE",
+        "expected": "failed import for review score and negative price",
+        "startStatus": 201,
+        "summary": {
+          "status": "failed",
+          "errorCount": 2,
+          "previousDatasetRetained": true,
+          "issues": [
+            {
+              "fileName": "olist_order_items_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "price",
+              "severity": "error",
+              "ruleCode": "NEGATIVE_AMOUNT",
+              "message": "price cannot be negative."
+            },
+            {
+              "fileName": "olist_order_reviews_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "review_score",
+              "severity": "error",
+              "ruleCode": "INVALID_REVIEW_SCORE",
+              "message": "review_score must be an integer from 1 to 5."
+            }
+          ]
+        },
+        "errorIssues": [
+          {
+            "fileName": "olist_order_items_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "price",
+            "severity": "error",
+            "ruleCode": "NEGATIVE_AMOUNT",
+            "message": "price cannot be negative."
+          },
+          {
+            "fileName": "olist_order_reviews_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "review_score",
+            "severity": "error",
+            "ruleCode": "INVALID_REVIEW_SCORE",
+            "message": "review_score must be an integer from 1 to 5."
+          }
+        ],
+        "retainedOrders": 99441,
+        "dashboardOrders": 99441,
+        "activeLatest": "failed"
+      },
+      {
+        "id": "TC-IMP-DUPLICATE",
+        "expected": "failed import with DUPLICATE_KEY",
+        "startStatus": 201,
+        "summary": {
+          "status": "failed",
+          "errorCount": 2,
+          "previousDatasetRetained": true,
+          "issues": [
+            {
+              "fileName": "olist_orders_dataset.csv",
+              "sourceRowNumber": 3,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "DUPLICATE_KEY",
+              "message": "Duplicate order_id o1."
+            },
+            {
+              "fileName": "olist_orders_dataset.csv",
+              "sourceRowNumber": 3,
+              "fieldName": "customer_id",
+              "severity": "error",
+              "ruleCode": "CUSTOMER_ORDER_NOT_ONE_TO_ONE",
+              "message": "customer_id c1 is used by more than one order."
+            }
+          ]
+        },
+        "errorIssues": [
+          {
+            "fileName": "olist_orders_dataset.csv",
+            "sourceRowNumber": 3,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "DUPLICATE_KEY",
+            "message": "Duplicate order_id o1."
+          },
+          {
+            "fileName": "olist_orders_dataset.csv",
+            "sourceRowNumber": 3,
+            "fieldName": "customer_id",
+            "severity": "error",
+            "ruleCode": "CUSTOMER_ORDER_NOT_ONE_TO_ONE",
+            "message": "customer_id c1 is used by more than one order."
+          }
+        ],
+        "retainedOrders": 99441,
+        "dashboardOrders": 99441,
+        "activeLatest": "failed"
+      },
+      {
+        "id": "TC-IMP-INCOMPLETE",
+        "expected": "failed import for missing timestamp and status",
+        "startStatus": 201,
+        "summary": {
+          "status": "failed",
+          "errorCount": 6,
+          "previousDatasetRetained": true,
+          "issues": [
+            {
+              "fileName": "olist_customers_dataset.csv",
+              "sourceRowNumber": null,
+              "fieldName": "customer_id",
+              "severity": "error",
+              "ruleCode": "CUSTOMER_ORDER_NOT_ONE_TO_ONE",
+              "message": "customer_id c1 has no matching order."
+            },
+            {
+              "fileName": "olist_order_items_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "order_id o1 is not present in the orders file."
+            },
+            {
+              "fileName": "olist_order_payments_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "order_id o1 is not present in the orders file."
+            },
+            {
+              "fileName": "olist_order_reviews_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "order_id o1 is not present in the orders file."
+            },
+            {
+              "fileName": "olist_orders_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_status",
+              "severity": "error",
+              "ruleCode": "INVALID_STATUS",
+              "message": "order_status is missing or not a recognised source status."
+            }
+          ]
+        },
+        "errorIssues": [
+          {
+            "fileName": "olist_customers_dataset.csv",
+            "sourceRowNumber": null,
+            "fieldName": "customer_id",
+            "severity": "error",
+            "ruleCode": "CUSTOMER_ORDER_NOT_ONE_TO_ONE",
+            "message": "customer_id c1 has no matching order."
+          },
+          {
+            "fileName": "olist_order_items_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_order_payments_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_order_reviews_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id o1 is not present in the orders file."
+          },
+          {
+            "fileName": "olist_orders_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_status",
+            "severity": "error",
+            "ruleCode": "INVALID_STATUS",
+            "message": "order_status is missing or not a recognised source status."
+          },
+          {
+            "fileName": "olist_orders_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_estimated_delivery_date",
+            "severity": "error",
+            "ruleCode": "INVALID_TIMESTAMP",
+            "message": "order_estimated_delivery_date must use YYYY-MM-DD HH:MM:SS."
+          }
+        ],
+        "retainedOrders": 99441,
+        "dashboardOrders": 99441,
+        "activeLatest": "failed"
+      },
+      {
+        "id": "TC-IMP-REFERENTIAL",
+        "expected": "failed import for unknown order on an item",
+        "startStatus": 201,
+        "summary": {
+          "status": "failed",
+          "errorCount": 1,
+          "previousDatasetRetained": true,
+          "issues": [
+            {
+              "fileName": "olist_order_items_dataset.csv",
+              "sourceRowNumber": 2,
+              "fieldName": "order_id",
+              "severity": "error",
+              "ruleCode": "MISSING_PARENT",
+              "message": "order_id missing-order is not present in the orders file."
+            }
+          ]
+        },
+        "errorIssues": [
+          {
+            "fileName": "olist_order_items_dataset.csv",
+            "sourceRowNumber": 2,
+            "fieldName": "order_id",
+            "severity": "error",
+            "ruleCode": "MISSING_PARENT",
+            "message": "order_id missing-order is not present in the orders file."
+          }
+        ],
+        "retainedOrders": 99441,
+        "dashboardOrders": 99441,
+        "activeLatest": "failed"
+      }
+    ],
+    "after": {
+      "latestStatus": "failed",
+      "previousDatasetRetained": true,
+      "dashboardOrders": 99441,
+      "orders": 99441
+    }
+  },
+  "performance": {
+    "timings": {
+      "dashboard": [
+        1414,
+        1329,
+        1443,
+        1298,
+        1294,
+        1393,
+        1287,
+        1287,
+        1365,
+        1415
+      ],
+      "dashboardFiltered": [
+        838,
+        755,
+        736,
+        743,
+        771,
+        806,
+        861,
+        721,
+        726,
+        713
+      ],
+      "sellers": [
+        1324,
+        1297,
+        1324,
+        1348,
+        1474,
+        1320,
+        1253,
+        1320,
+        1274,
+        1319
+      ],
+      "categories": [
+        949,
+        879,
+        890,
+        1031,
+        1037,
+        1152,
+        903,
+        863,
+        902,
+        921
+      ]
+    },
+    "explain": {
+      "dashboardCounts": "Aggregate  (cost=2376.51..2376.52 rows=1 width=8) (actual time=8.892..8.893 rows=1 loops=1)\n  ->  Index Only Scan using orders_order_status_idx on orders  (cost=0.29..2127.91 rows=99441 width=0) (actual time=0.075..5.515 rows=99441 loops=1)\n        Heap Fetches: 0\nPlanning Time: 2.564 ms\nExecution Time: 8.975 ms",
+      "deliveredMerchandise": "Finalize Aggregate  (cost=10941.92..10941.93 rows=1 width=32) (actual time=42.937..47.029 rows=1 loops=1)\n  ->  Gather  (cost=10941.69..10941.90 rows=2 width=32) (actual time=41.134..47.005 rows=3 loops=1)\n        Workers Planned: 2\n        Workers Launched: 2\n        ->  Partial Aggregate  (cost=9941.69..9941.70 rows=1 width=32) (actual time=36.026..36.028 rows=1 loops=3)\n              ->  Parallel Hash Join  (cost=4637.28..9827.87 rows=45528 width=6) (actual time=16.953..33.777 rows=36732 loops=3)\n                    Hash Cond: (i.order_id = o.order_id)\n                    ->  Parallel Seq Scan on order_items i  (cost=0.00..5067.38 rows=46938 width=39) (actual time=0.040..4.878 rows=37550 loops=3)\n                    ->  Parallel Hash  (cost=4134.92..4134.92 rows=40189 width=33) (actual time=15.607..15.608 rows=32159 loops=3)\n                          Buckets: 131072  Batches: 1  Memory Usage: 7872kB\n                          ->  Parallel Seq Scan on orders o  (cost=0.00..4134.92 rows=40189 width=33) (actual time=0.651..5.108 rows=32159 loops=3)\n                                Filter: (order_status = 'delivered'::text)\n                                Rows Removed by Filter: 988\nPlanning Time: 4.490 ms\nExecution Time: 47.207 ms"
+    }
+  },
+  "hashes": {
+    "olist_customers_dataset.csv": {
+      "expected": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "actual": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "match": true
+    },
+    "olist_geolocation_dataset.csv": {
+      "expected": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "actual": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "match": true
+    },
+    "olist_order_items_dataset.csv": {
+      "expected": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "actual": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "match": true
+    },
+    "olist_order_payments_dataset.csv": {
+      "expected": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "actual": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "match": true
+    },
+    "olist_order_reviews_dataset.csv": {
+      "expected": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "actual": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "match": true
+    },
+    "olist_orders_dataset.csv": {
+      "expected": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "actual": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "match": true
+    },
+    "olist_products_dataset.csv": {
+      "expected": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "actual": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "match": true
+    },
+    "olist_sellers_dataset.csv": {
+      "expected": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "actual": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "match": true
+    },
+    "product_category_name_translation.csv": {
+      "expected": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+      "actual": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+      "match": true
+    }
+  },
+  "constraints": {
+    "duplicateOrderRejected": true,
+    "duplicateCustomerRejected": true,
+    "unknownItemOrderRejected": true,
+    "invalidStatusRejected": true,
+    "negativePriceRejected": true,
+    "ordersAfterAttempts": 99441
+  },
+  "finishedAt": "2026-12-21T07:54:26.056Z"
+}

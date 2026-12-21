@@ -21,6 +21,7 @@ export type ValidationOutcome = {
     issues: ImportIssueInput[];
     errorCount: number;
     warningCount: number;
+    warningCountsByType: Record<string, number>;
     catalog: ValidationCatalog;
 };
 
@@ -58,6 +59,7 @@ export class ImportValidationService {
         const files: FileImportStats[] = [];
         const storedIssues: ImportIssueInput[] = [];
         const warningSamples = new Map<string, number>();
+        const warningCountsByType = new Map<string, number>();
         const keys = {
             itemKeys: new Set<string>(),
             paymentKeys: new Set<string>(),
@@ -65,6 +67,22 @@ export class ImportValidationService {
         };
         let errorCount = 0;
         let warningCount = 0;
+
+        const recordWarning = (issue: ImportIssueInput, stats: FileImportStats | undefined) => {
+            warningCount += 1;
+            if (stats) {
+                stats.warningCount += 1;
+            }
+            warningCountsByType.set(
+                issue.ruleCode,
+                (warningCountsByType.get(issue.ruleCode) ?? 0) + 1,
+            );
+            const sampleCount = warningSamples.get(issue.ruleCode) ?? 0;
+            if (sampleCount < MAX_WARNING_SAMPLES_PER_RULE) {
+                storedIssues.push(issue);
+                warningSamples.set(issue.ruleCode, sampleCount + 1);
+            }
+        };
 
         const recordIssues = (issues: ImportIssueInput[], stats: FileImportStats) => {
             for (const issue of issues) {
@@ -77,13 +95,7 @@ export class ImportValidationService {
                         storedIssues.push(issue);
                     }
                 } else {
-                    warningCount += 1;
-                    stats.warningCount += 1;
-                    const sampleCount = warningSamples.get(issue.ruleCode) ?? 0;
-                    if (sampleCount < MAX_WARNING_SAMPLES_PER_RULE) {
-                        storedIssues.push(issue);
-                        warningSamples.set(issue.ruleCode, sampleCount + 1);
-                    }
+                    recordWarning(issue, stats);
                 }
             }
         };
@@ -171,16 +183,10 @@ export class ImportValidationService {
                 errorCount += 1;
                 storedIssues.push(issue);
             } else {
-                warningCount += 1;
-                const fileStats = files.find((file) => file.fileName === issue.fileName);
-                if (fileStats) {
-                    fileStats.warningCount += 1;
-                }
-                const sampleCount = warningSamples.get(issue.ruleCode) ?? 0;
-                if (sampleCount < MAX_WARNING_SAMPLES_PER_RULE) {
-                    storedIssues.push(issue);
-                    warningSamples.set(issue.ruleCode, sampleCount + 1);
-                }
+                recordWarning(
+                    issue,
+                    files.find((file) => file.fileName === issue.fileName),
+                );
             }
         }
 
@@ -190,6 +196,7 @@ export class ImportValidationService {
             issues: storedIssues,
             errorCount,
             warningCount,
+            warningCountsByType: Object.fromEntries(warningCountsByType.entries()),
             catalog,
         };
     }

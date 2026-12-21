@@ -5,6 +5,7 @@ import {
     FileBarChart,
     LayoutDashboard,
     PackageSearch,
+    ShieldAlert,
     ShoppingCart,
     Store,
     Truck,
@@ -72,6 +73,12 @@ export const NAV_ITEMS: NavItem[] = [
         label: 'Reports',
         description: 'Decision-support summaries',
         icon: PackageSearch,
+    },
+    {
+        href: '/exceptions',
+        label: 'Exceptions',
+        description: 'Data-quality records that affect KPI interpretation',
+        icon: ShieldAlert,
     },
 ];
 

@@ -1,6 +1,11 @@
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { dashboardResponseSchema } from '@commerceiq/shared';
+import {
+    dashboardResponseSchema,
+    deliveryResponseSchema,
+    exceptionRecordsResponseSchema,
+    ordersResponseSchema,
+} from '@commerceiq/shared';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/database/prisma.service';
@@ -106,6 +111,82 @@ describe('Analytics API', () => {
                 expect.objectContaining({ key: 'late' }),
             ]),
         );
+    });
+
+    it('returns order and delivery dates without changing late-delivery KPIs', async () => {
+        const orders = await request(app.getHttpServer())
+            .get('/orders')
+            .query({ pageSize: 1 })
+            .expect(200);
+        const orderBody = ordersResponseSchema.parse(orders.body);
+        expect(orderBody.rows[0]?.estimatedDeliveryDate).toEqual(expect.any(String));
+        expect(orderBody.rows[0]).toHaveProperty('deliveredCarrierDate');
+        expect(orderBody.rows[0]).toHaveProperty('deliveredCustomerDate');
+        expect(orderBody.rows[0]?.deliveryOutcome).toEqual(expect.any(String));
+
+        const delivery = await request(app.getHttpServer())
+            .get('/delivery')
+            .query({ pageSize: 1 })
+            .expect(200);
+        const deliveryBody = deliveryResponseSchema.parse(delivery.body);
+        expect(deliveryBody.kpis.lateOrders).toBe(6534);
+        expect(deliveryBody.kpis.onTimeOrders).toBe(89936);
+        expect(deliveryBody.kpis.eligibleOrders).toBe(96470);
+        expect(deliveryBody.kpis.excludedDeliveredOrders).toBe(8);
+        expect(deliveryBody.pagination.totalRows).toBe(96478);
+        expect(deliveryBody.orders[0]?.estimatedDeliveryDate).toEqual(expect.any(String));
+        expect(deliveryBody.orders[0]).toHaveProperty('deliveredCarrierDate');
+        expect(deliveryBody.orders[0]).toHaveProperty('deliveredCustomerDate');
+
+        const [sample] = await prisma.$queryRaw<
+            Array<{ order_id: string; delay_days: number; outcome: string }>
+        >`
+            SELECT
+                order_id,
+                (order_delivered_customer_date::date - order_estimated_delivery_date::date) AS delay_days,
+                CASE
+                    WHEN order_delivered_customer_date::date > order_estimated_delivery_date::date
+                        THEN 'late'
+                    ELSE 'on_time'
+                END AS outcome
+            FROM orders
+            WHERE order_status = 'delivered'
+              AND order_delivered_customer_date IS NOT NULL
+            ORDER BY order_id
+            LIMIT 1
+        `;
+        const matching = await request(app.getHttpServer())
+            .get('/delivery')
+            .query({ search: sample.order_id, pageSize: 1 })
+            .expect(200);
+        expect(matching.body.orders[0].orderId).toBe(sample.order_id);
+        expect(matching.body.orders[0].deliveryDelayDays).toBe(Number(sample.delay_days));
+        expect(matching.body.orders[0].deliveryOutcome).toBe(sample.outcome);
+    });
+
+    it('returns exception counts and paginated exception records', async () => {
+        const counts = await request(app.getHttpServer()).get('/exceptions').expect(200);
+        expect(counts.body.deliveredMissingCustomerDate).toBe(8);
+        expect(counts.body.ordersWithoutItems).toBe(775);
+        expect(counts.body.ordersWithoutPayments).toBe(1);
+        expect(counts.body.ordersWithoutReviews).toBe(768);
+        expect(counts.body.uncategorisedProducts).toBe(610);
+
+        const missingDates = await request(app.getHttpServer())
+            .get('/exceptions/records')
+            .query({ exceptionType: 'missing_customer_delivery_date', pageSize: 8 })
+            .expect(200);
+        const missingBody = exceptionRecordsResponseSchema.parse(missingDates.body);
+        expect(missingBody.pagination.totalRows).toBe(8);
+        expect(missingBody.exclusion).toMatch(/Excluded from average delivery duration/);
+        expect(missingBody.rows[0]?.deliveredCustomerDate).toBeNull();
+
+        const uncategorised = await request(app.getHttpServer())
+            .get('/exceptions/records')
+            .query({ exceptionType: 'uncategorised_products', pageSize: 1 })
+            .expect(200);
+        expect(uncategorised.body.pagination.totalRows).toBe(610);
+        expect(uncategorised.body.rows[0].productId).toEqual(expect.any(String));
     });
 
     it('returns grain-safe seller and product review fields', async () => {

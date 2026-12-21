@@ -31,6 +31,19 @@ export const importIssueSummarySchema = z.object({
     message: z.string(),
 });
 
+export const importIssuesResponseSchema = z.object({
+    importBatchId: z.string().uuid(),
+    total: z.number().int().nonnegative(),
+    limit: z.number().int().positive(),
+    offset: z.number().int().nonnegative(),
+    issues: z.array(importIssueSummarySchema),
+});
+
+export const importWarningCountSchema = z.object({
+    ruleCode: z.string(),
+    count: z.number().int().nonnegative(),
+});
+
 export const importSummarySchema = z.object({
     importBatchId: z.string().uuid(),
     status: importStatusSchema,
@@ -43,6 +56,7 @@ export const importSummarySchema = z.object({
     progressPercent: z.number().int().min(0).max(100),
     errorCount: z.number().int().nonnegative(),
     warningCount: z.number().int().nonnegative(),
+    warningCountsByType: z.array(importWarningCountSchema),
     previousDatasetRetained: z.boolean(),
     files: z.array(importFileSummarySchema),
     issues: z.array(importIssueSummarySchema),
@@ -51,3 +65,4 @@ export const importSummarySchema = z.object({
 
 export type LocalImportRequest = z.infer<typeof localImportRequestSchema>;
 export type ImportIssueQuery = z.infer<typeof importIssueQuerySchema>;
+export type ImportIssuesResponse = z.infer<typeof importIssuesResponseSchema>;

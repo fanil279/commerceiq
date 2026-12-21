@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This matrix links each requirement to design components, planned implementation and planned test cases.
+This matrix links each requirement to implementation, test cases and evaluation results.
 
 Design documents:
 
@@ -12,100 +12,111 @@ Design documents:
 - `docs/database/erd.md`
 - `docs/database/kpi-analytical-design.md`
 
-Implementation has not started. Paths below are planned locations in the current repository.
+Evaluation documents:
+
+- `docs/testing/test-plan.md`
+- `docs/testing/test-results.md`
+- `docs/testing/kpi-verification.md`
+- `docs/testing/defect-register.md`
+- `docs/testing/evaluation-evidence.json`
+
+Stage 9 evaluation was completed on 21 December 2026. The same day, a requirements gap analysis closed the interface defects that blocked Must or Should criteria, except DEF-06. A later pre-demo verification closed DEF-06 and DEF-09. Could requirements remain reduced. NFR-PER-02 criterion 1 was not met in the repeated timing samples.
 
 ## 2. Functional requirements
 
-| Requirement                               | Design components                                           | Planned implementation                                                        | Planned tests                                                                                                      |
-| ----------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| FR-IMP-01 Upload CSV files                | UC-01; process A1-A3; architecture `/imports` and `/import` | `apps/web` import screen; `apps/api` imports controller; shared upload schema | TC-IMP-01 valid nine-file upload; TC-IMP-02 non-CSV rejection                                                      |
-| FR-IMP-02 Import records                  | Process A4-A8; ERD load order; UC-01                        | `apps/api` import service using csv-parse and Prisma transaction              | TC-IMP-03 audited row counts; TC-IMP-04 zip prefixes keep leading zeros; TC-IMP-05 raw file hashes unchanged       |
-| FR-IMP-03 Replace dataset                 | Process D3 and E1-E3; ERD `import_batches.is_active`        | Import service replacement confirmation                                       | TC-IMP-06 failed replacement keeps previous totals                                                                 |
-| FR-IMP-04 Local directory import          | Architecture local import path; UC-01                       | API local-directory import reading `data/raw/olist/`                          | TC-IMP-07 local import matches upload counts                                                                       |
-| FR-IMP-05 Configurable mapping            | Scope decision: Could                                       | Deferred mapping module if schedule allows                                    | TC-IMP-08 mapping sample, only if implemented                                                                      |
-| FR-VAL-01 Field and format validation     | Process A5; data dictionary; shared Zod schemas             | Import validator in `apps/api`                                                | TC-VAL-01 header mismatch; TC-VAL-02 invalid timestamp; TC-VAL-03 invalid review score                             |
-| FR-VAL-02 Key and relationship validation | ERD keys and cardinalities; process A5                      | Import validator and database constraints                                     | TC-VAL-04 duplicate order id; TC-VAL-05 item with unknown order; TC-VAL-06 reused review_id across orders accepted |
-| FR-VAL-03 Warning classification          | Process A6; audit genuine issues                            | Import issue writer with `error` and `warning`                                | TC-VAL-07 missing category stored as warning; TC-VAL-08 missing review comment accepted                            |
-| FR-IMP-06 Import summary                  | UC-02; ERD import tables                                    | `/imports/latest`; import summary screen                                      | TC-IMP-09 summary counts for audited files                                                                         |
-| FR-IMP-07 Error reporting                 | Process E2; UC-02                                           | Import issues API and error list                                              | TC-IMP-10 error shows file, row and rule                                                                           |
-| FR-DAT-01 Relational storage              | ERD entities and keys                                       | Prisma models and migrations in `apps/api/prisma`                             | TC-DAT-01 schema contains source entities and derived import tables                                                |
-| FR-DAT-02 Preserve relationships          | ERD integrity rules                                         | Prisma relations and foreign keys                                             | TC-DAT-02 unmatched required keys = 0 after load                                                                   |
-| FR-DAT-03 Grain-safe aggregation          | ERD section 8; KPI design section 3                         | SQL views or equivalent order-level aggregates                                | TC-DAT-03 naive join is not used by dashboard queries                                                              |
-| FR-DSH-01 Dashboard KPIs                  | UC-03; KPI design section 4                                 | `/dashboard`; dashboard page                                                  | TC-DSH-01 unfiltered totals 99441 / 96478 / 625; TC-DSH-02 empty state before import                               |
-| FR-DSH-02 Dashboard date filter           | UC-09; KPI common filter pattern                            | Dashboard date-range query parameters                                         | TC-DSH-03 date range changes totals; TC-DSH-04 invalid range rejected                                              |
-| FR-ORD-01 Order analysis                  | UC-04                                                       | `/orders`; orders page                                                        | TC-ORD-01 eight status counts; TC-ORD-02 orders with no items remain countable                                     |
-| FR-DEL-01 Delivery analysis               | UC-05; KPI 4.8-4.10                                         | `/delivery`; delivery page                                                    | TC-DEL-01 eight missing dates excluded; TC-DEL-02 calendar-date late rule; TC-DEL-03 on-time plus late = eligible  |
-| FR-SEL-01 Seller comparison               | UC-06; KPI 4.11                                             | `/sellers`; sellers page                                                      | TC-SEL-01 item grain totals; TC-SEL-02 multi-seller reviews unattributed                                           |
-| FR-SEL-02 Seller restriction              | UC-11                                                       | Seller identifier filter                                                      | TC-SEL-03 selected seller totals differ from marketplace totals                                                    |
-| FR-CAT-01 Category analysis               | UC-07; KPI 4.12                                             | `/categories`; categories page                                                | TC-CAT-01 missing group present; TC-CAT-02 untranslated categories visible                                         |
-| FR-REV-01 Review analysis                 | UC-08; KPI 4.13-4.14                                        | `/reviews`; reviews page                                                      | TC-REV-01 latest-review average; TC-REV-02 unreviewed orders excluded                                              |
-| FR-FLT-01 Interactive filters             | UC-09; NFR-USA-03                                           | Shared filter query contract                                                  | TC-FLT-01 status and state filters; TC-FLT-02 empty result state                                                   |
-| FR-RPT-01 Decision-support reports        | UC-10                                                       | `/reports`; reports page                                                      | TC-RPT-01 report definitions match dashboard; TC-RPT-02 delivery report shows exclusions                           |
-| FR-RPT-02 Exception lists                 | UC-12                                                       | `/exceptions`                                                                 | TC-RPT-03 audit exception counts                                                                                   |
-| FR-RPT-03 CSV export                      | Scope decision: Could                                       | Optional report export                                                        | TC-RPT-04 export matches table, only if implemented                                                                |
+| Requirement ID | Implementation status | Test case | Expected result | Actual result | Evidence | Outstanding defects |
+| -------------- | --------------------- | --------- | --------------- | ------------- | -------- | ------------------- |
+| FR-IMP-01 | Implemented | TC-IMP-01, TC-IMP-02, TC-IMP-03 | Nine CSV files accepted; non-CSV rejected | Browser upload of the nine original Olist files succeeded. Missing-file upload returned 409 in earlier testing. | Upload batch `a403b586-1679-460a-a95d-cbc2830edead` | None |
+| FR-IMP-02 | Implemented | TC-IMP-01, TC-DAT-01, TC-DAT-04, TC-IMP-11 | Audited counts stored; zip prefixes and hashes preserved | Counts matched; `01037` retained; hashes unchanged after the browser upload and later restore | Hash recheck; database `01037` and 99,441 orders | None |
+| FR-IMP-03 | Implemented | TC-IMP-04, TC-IMP-05 | Confirmation required; failed replacement keeps previous data | Failed header upload left 99,441 orders, merchandise 13,221,498.11 and the successful warning totals | Pre-demo failed import `50a80a8a-16cb-4658-8383-1f1253fe1fac` | None |
+| FR-IMP-04 | Implemented | TC-IMP-01 | Local directory import uses the same rules | Restore batch `9e923ad6-1ac1-41b2-96b3-3d10c73c55b6` stored the audited counts and warning type totals | Import summary `local_directory` | None |
+| FR-IMP-05 | Reduced Could | Mapping assessment | Implement only if schedule allows | Not implemented. Fixed Olist assumptions and future mapping needs documented. | Defect register section 7 | DEF-10 |
+| FR-VAL-01 | Implemented | TC-IMP-05, TC-IMP-06, TC-IMP-07, TC-IMP-09 | Header, required field, type and range errors block import | Stage 9 negative uploads failed the import. Gap-closure header mismatch failed and retained the dataset. | Stage 9 evidence; gap-closure failed import | None |
+| FR-VAL-02 | Implemented | TC-IMP-08, TC-IMP-10, TC-INT-01 to TC-INT-03 | Duplicate keys and missing parents rejected | Stage 9 duplicate and missing-parent uploads failed; constraints rejected illegal writes | Evaluation evidence | None |
+| FR-VAL-03 | Implemented | TC-IMP-01 | Warnings stored and reported by type; source values unchanged | 262,851 warnings stored; type totals sum to 262,851; `ZERO_FREIGHT` 383 and `MISSING_CATEGORY` 610 exceed the 20-row sample; source hashes unchanged | Import summary; `import_warning_counts`; unit and e2e warning-count tests | None |
+| FR-IMP-06 | Implemented | TC-IMP-01, Playwright import summary | Summary shows status, times, files, row counts and warnings | Status, start, finish, duration, file counts, overall warning total and warning counts by type displayed | Import page | None |
+| FR-IMP-07 | Implemented | TC-IMP-05 to TC-IMP-10 | Errors show file, row, field and rule; failed import states dataset retention | Issue table shows those fields. Failed import retained 99,441 orders. Import-level 409 messages remain readable. | Failed upload issues; import workspace | None |
+| FR-DAT-01 | Implemented | TC-DAT-01, TC-DAT-02 | Source entities, keys and derived import tables present | Counts and key checks passed in Stage 9; 99,441 orders after restore | Evaluation evidence; restore check | None |
+| FR-DAT-02 | Implemented | TC-DAT-02, TC-DAT-03 | Required relationships preserved; optional children allowed | Unmatched required keys 0; 775 / 1 / 768 orders without items / payments / reviews | Evaluation evidence; exception counts | None |
+| FR-DAT-03 | Implemented | TC-KPI-05, TC-KPI-09 | Child grains stored separately; naive join rejected as KPI method | Dashboard merchandise 13,221,498.11; naive join 13,813,828.71 | KPI verification | None |
+| FR-DSH-01 | Implemented | TC-FUN-01, TC-KPI-01 to TC-KPI-08 | Dashboard shows documented KPIs and exclusions | Playwright and API showed 99,441 / 96,478 / 13,221,498.11 after restore | Dashboard page; KPI SQL | None |
+| FR-DSH-02 | Implemented | TC-FUN-03, TC-FUN-04, TC-KPI-10 | Date range recalculates KPIs; invalid range rejected | 21,208 orders for Q1 2018; invalid range showed a readable message | Playwright dashboard specs | None |
+| FR-ORD-01 | Implemented | TC-FUN-05, TC-FUN-06 | Status counts, monetary summaries and order list | Order list includes delivery dates. The status chart shows the eight source statuses. A numeric table is not required by FR-ORD-01.1. | Orders page; API `/orders` status counts | None |
+| FR-DEL-01 | Implemented | TC-KPI-03, TC-KPI-04 | Duration, late rule, exclusions and carrier date display | Duration, late and on-time figures matched SQL; 8 orders excluded. Estimated, customer and carrier dates, delay and outcome are displayed. | Delivery API and page; DEF-01 closed | None |
+| FR-SEL-01 | Implemented | TC-KPI-06 | Item-grain seller totals; multi-seller reviews unattributed | 1,278 multi-seller orders reported; review rule shown | Sellers API and page | None |
+| FR-SEL-02 | Implemented | TC-FUN-10 | Seller identifier restricts seller totals | Seller filter returned one matching row in Stage 9 | Evaluation evidence API | None |
+| FR-CAT-01 | Implemented | TC-KPI-07 | Category totals, missing group, untranslated names | Missing and untranslated labels returned; product exception lists available | `/categories`; `/exceptions/records` | None |
+| FR-REV-01 | Implemented | TC-KPI-08 | Latest-review average; unreviewed excluded | Average 4.09 / 5 displayed; 768 unreviewed orders listed as exceptions | `/reviews`; exceptions page | None |
+| FR-FLT-01 | Implemented | TC-FUN-03, TC-FUN-07 | Filters refresh views; empty results are not errors | Date filter, search and empty state passed, including exception search | Playwright | None |
+| FR-RPT-01 | Implemented | TC-FUN-11 | Five reports with definitions and exclusions | Orders, delivery, sellers, categories and reviews reports rendered | Reports page | None |
+| FR-RPT-02 | Implemented | Exception counts and records | User can open exception counts matching the audit, with exclusion statements | Counts 8, 775, 1, 768, 610 and two untranslated names. Record lists state the KPI exclusion. | Exceptions page; `GET /exceptions` and `/exceptions/records` | None |
+| FR-RPT-03 | Reduced Could | Export assessment | Implement only if schedule allows | Not implemented | Defect register section 8 | DEF-11 |
 
 ## 3. Non-functional requirements
 
-| Requirement                            | Design components                    | Planned implementation                         | Planned tests                                                    |
-| -------------------------------------- | ------------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------- |
-| NFR-USA-01 Navigation                  | Use cases; planned frontend routes   | App Router layout and navigation               | TC-USA-01 each core view reachable                               |
-| NFR-USA-02 Empty states and exclusions | Process E4-E5; KPI exclusion outputs | Shared empty-state and KPI footnote components | TC-USA-02 empty import state; TC-USA-03 exclusion counts visible |
-| NFR-USA-03 Consistent filters          | UC-09                                | Shared filter controls                         | TC-USA-04 clear filters restores full period                     |
-| NFR-PER-01 Import duration             | Process streaming parse; NFR target  | Streaming csv-parse import                     | TC-PER-01 full import duration recorded                          |
-| NFR-PER-02 Analytical response time    | Architecture KPI endpoints           | Indexed order date and status columns          | TC-PER-02 dashboard timing sample                                |
-| NFR-PER-03 Query grain control         | KPI design; ERD section 8            | SQL aggregations in API services               | TC-PER-03 dashboard SQL review                                   |
-| NFR-REL-01 Failed import protection    | Process E1-E3                        | Transactional load and active-batch flag       | TC-REL-01 failed import leaves previous KPIs                     |
-| NFR-REL-02 Repeatable startup          | Architecture deployment separation   | Existing root scripts and env validation       | TC-REL-02 documented startup checks                              |
-| NFR-REL-03 Stable results              | KPI definitions                      | Deterministic SQL                              | TC-REL-03 repeated dashboard request                             |
-| NFR-INT-01 Key integrity               | ERD constraints                      | Prisma schema constraints                      | TC-INT-01 constraint rejection tests                             |
-| NFR-INT-02 KPI integrity               | KPI verification anchors             | Independent SQL checks                         | TC-INT-02 unfiltered audit anchors                               |
-| NFR-INT-03 Source preservation         | Import rules                         | Read-only raw files; text zip prefixes         | TC-INT-03 hash and zip checks                                    |
-| NFR-MNT-01 Layered structure           | Architecture layers                  | Existing monorepo boundaries                   | TC-MNT-01 frontend has no DATABASE_URL                           |
-| NFR-MNT-02 Documented calculations     | KPI analytical design                | Code comments linking to KPI ids               | TC-MNT-02 each dashboard KPI has a definition                    |
-| NFR-MNT-03 Independent builds          | Architecture section 10              | Existing `build:web` and `build:api` scripts   | TC-MNT-03 independent build commands                             |
-| NFR-SEC-01 Database isolation          | Architecture section 7               | API-only Prisma access                         | TC-SEC-01 browser calls only the API                             |
-| NFR-SEC-02 Input protection            | Validation boundaries                | Zod pipes, upload limits, parameterised SQL    | TC-SEC-02 oversized or invalid query rejected                    |
-| NFR-SEC-03 Prototype constraints       | Architecture section 11              | CORS, env files, generic 500 messages          | TC-SEC-03 error body omits secrets                               |
-| NFR-RSP-01 Layout widths               | Planned routes                       | Responsive Tailwind layout                     | TC-RSP-01 1280 px and 768 px checks                              |
-| NFR-RSP-02 Loading states              | Frontend data fetching               | TanStack Query loading and error states        | TC-RSP-02 filter change shows loading                            |
+| Requirement ID | Implementation status | Test case | Expected result | Actual result | Evidence | Outstanding defects |
+| -------------- | --------------------- | --------- | --------------- | ------------- | -------- | ------------------- |
+| NFR-USA-01 | Implemented | TC-FUN-02 | Core views reachable; headings identify the view | Playwright reached import, dashboard, orders, delivery, sellers, categories, reviews, reports and exceptions | `e2e/workspace.spec.ts` | None |
+| NFR-USA-02 | Implemented | TC-FUN-04, TC-FUN-07 | Empty states and exclusions explained | Empty search, exception empty state and failed-import retention statement are present | Playwright; import summary | None |
+| NFR-USA-03 | Implemented | TC-FUN-03 | Shared date controls; clear restores full period | Dashboard date filter and Clear filters passed | `e2e/dashboard.spec.ts` | None |
+| NFR-PER-01 | Implemented | TC-PER-01 | Full import finishes and records duration | Browser upload `a403b586-1679-460a-a95d-cbc2830edead` succeeded in 413,701 ms. Restore `9e923ad6-1ac1-41b2-96b3-3d10c73c55b6` succeeded in 401,304 ms. | Import summary | None |
+| NFR-PER-02 | Partial | TC-PER-02 to TC-PER-04 | Dashboard 3 s; sellers and categories 5 s | Two repeated samples each had 1 of 10 unfiltered dashboard calls at or under 3 seconds. Filtered dashboard, sellers and categories stayed within target. | Pre-demo timing samples in test results section 11.4 | DEF-08 |
+| NFR-PER-03 | Implemented | TC-PER-05, TC-KPI-09 | Grain-safe queries; no geolocation KPI joins | Merchandise SQL joins items to delivered orders | KPI verification | None |
+| NFR-REL-01 | Implemented | TC-IMP-05 to TC-IMP-10 | Failed import leaves previous dataset | Header-mismatch failure left 99,441 orders, merchandise 13,221,498.11 and the successful warning totals | Pre-demo failed import | None |
+| NFR-REL-02 | Implemented | Local startup | Documented commands start the stack | Frontend, API and database queries succeeded during gap closure | Local stack | None |
+| NFR-REL-03 | Implemented | Repeat dashboard | Same request returns same KPIs | Dashboard totals after restore matched the verified figures | Dashboard API | None |
+| NFR-INT-01 | Implemented | TC-INT-01 to TC-INT-04 | Keys and constraints reject illegal writes | Stage 9 constraint checks passed | Evaluation evidence | None |
+| NFR-INT-02 | Implemented | TC-KPI-01 to TC-KPI-08 | Displayed KPIs match independent SQL | After the browser upload: 99,441 orders, 96,478 delivered, merchandise 13,221,498.11, late orders 6,534 | SQL and API | None |
+| NFR-INT-03 | Implemented | TC-IMP-11, TC-DAT-04 | Hashes, zip prefixes and `canceled` preserved | All nine hashes matched after the browser upload and restore; `01037` stored | Hash recheck | None |
+| NFR-MNT-01 | Implemented | Repository review | Layers remain separated | Frontend, API and shared package boundaries held | Source layout | None |
+| NFR-MNT-02 | Implemented | KPI documentation | Dashboard KPIs have documented definitions | KPI design and verification documents record formulas. Late rule unchanged. | KPI design; KPI verification | None |
+| NFR-MNT-03 | Implemented | Existing build scripts | API and web remain independently buildable | Shared build and API/web typecheck passed in this stage | `pnpm` scripts | None |
+| NFR-SEC-01 | Implemented | TC-FUN-08 | Only the API holds database credentials | Frontend still uses `NEXT_PUBLIC_API_URL` | Stage 9 search | None |
+| NFR-SEC-02 | Implemented | TC-IMP-02, TC-FUN-09 | Uploads and query parameters validated | Missing-file upload 409; invalid analytical filters 400 | Gap-closure and Stage 9 checks | None |
+| NFR-SEC-03 | Implemented | Error responses | CORS configured; errors omit secrets | User-facing import and analytical errors show API messages, not stack traces | Import error state; API 400/409 bodies | None |
+| NFR-RSP-01 | Implemented | TC-FUN-12 | Usable at 1280 px and 768 px | Desktop Playwright passed; 768 px navigation reached Orders | `e2e/workspace.spec.ts` | None |
+| NFR-RSP-02 | Implemented | Filter change | Loading or updating state shown | Analytical pages show loading and updating states | Analytics query state; Playwright waits | None |
 
 ## 4. PID functional scope
 
-| PID scope item                | Requirements                                   | Design                                            |
-| ----------------------------- | ---------------------------------------------- | ------------------------------------------------- |
-| Data import and validation    | FR-IMP-01 to FR-IMP-07, FR-VAL-01 to FR-VAL-03 | Business process, import use cases, import tables |
-| Data processing and storage   | FR-DAT-01 to FR-DAT-03                         | ERD, architecture data flow                       |
-| Operational dashboard         | FR-DSH-01, FR-DSH-02, FR-ORD-01                | Dashboard use case, KPI design                    |
-| Delivery performance analysis | FR-DEL-01                                      | Delivery use case, KPI 4.8-4.10                   |
-| Seller and product analysis   | FR-SEL-01, FR-SEL-02, FR-CAT-01                | Seller and category use cases                     |
-| Decision-support reporting    | FR-FLT-01, FR-RPT-01, FR-RPT-02, FR-REV-01     | Reports, filters and review analysis              |
+| PID scope item | Requirements | Evaluation result |
+| -------------- | ------------ | ----------------- |
+| Data import and validation | FR-IMP-01 to FR-IMP-07, FR-VAL-01 to FR-VAL-03 | Implemented, including warning counts by type and a successful original-file browser upload |
+| Data processing and storage | FR-DAT-01 to FR-DAT-03 | Implemented and verified |
+| Operational dashboard | FR-DSH-01, FR-DSH-02, FR-ORD-01 | Implemented; order status counts are charted |
+| Delivery performance analysis | FR-DEL-01 | KPI rules verified; dates, delay, outcome and carrier handover displayed |
+| Seller and product analysis | FR-SEL-01, FR-SEL-02, FR-CAT-01 | Implemented and verified |
+| Decision-support reporting | FR-FLT-01, FR-RPT-01, FR-RPT-02, FR-REV-01 | Reports, reviews and exception lists implemented |
 
 ## 5. PID objectives
 
-| Objective                         | Design evidence                                              |
-| --------------------------------- | ------------------------------------------------------------ |
-| O2 dataset audit and requirements | Audit documents plus this requirements set                   |
-| O3 analysis and design            | Process model, use cases, ERD, architecture and this matrix  |
-| O4 implementation                 | Planned modules and routes; implementation is the next stage |
-| O5 testing and evaluation         | Planned test cases and KPI verification anchors              |
+| Objective | Evaluation evidence |
+| --------- | ------------------- |
+| O2 dataset audit and requirements | Audit documents plus this requirements set |
+| O3 analysis and design | Process model, use cases, ERD and architecture |
+| O4 implementation | Working import, storage, API and analytical interface, including delivery dates and exception lists |
+| O5 testing and evaluation | Test plan, test results, KPI verification, defect register and this matrix |
 
-## 6. Design verification
+## 6. Evaluation verification
 
-| Check                                                  | Result                                                                                                                                  |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Every major feature traces to the PID functional scope | Pass. Import, storage, dashboard, delivery, seller, category, reviews, filters and reports each have Must requirements.                 |
-| Requirements are measurable                            | Pass. Each Must requirement has acceptance criteria with observable results or audit anchors.                                           |
-| Diagrams are consistent                                | Pass. Actors, process stages, use cases and architecture layers use the same names and sequence.                                        |
-| ERD relationships match the dataset audit              | Pass. Customer-order is 1:1; items, payments and reviews are 1:N; review key is composite; geolocation has no enforced zip foreign key. |
-| Architecture matches the actual repository             | Pass. `apps/web`, `apps/api`, `packages/shared`, Prisma, PostgreSQL on 5433, and REST through `NEXT_PUBLIC_API_URL`.                    |
-| Scope limitations are respected                        | Pass. No transaction processing, no organisation-specific claims, no machine learning, and no authentication module.                    |
+| Check | Result |
+| ----- | ------ |
+| Selected KPIs match independent SQL | Pass after the original-file browser upload |
+| Audited record counts and keys | Pass, 99,441 orders and `01037` |
+| Negative import cases retain the previous dataset | Pass, including retained warning totals |
+| Playwright workflows use the running application | Pass, 10/10 |
+| Unfiltered dashboard response time | Not met in the repeated samples. See DEF-08. |
+| User satisfaction measured | Not done. No user research was conducted. |
+| Live organisational benefit measured | Not done. Results remain technical. |
 
-## 7. Known design decisions carried into implementation
+## 7. Known design decisions carried into evaluation
 
 - Default sales measure is merchandise value on delivered orders with items.
 - `unavailable` stays separate from `canceled`.
-- Late delivery uses calendar dates.
+- Late delivery uses calendar dates. Delivery on the estimate date is on time.
+- Order-level delay displayed in the interface is the calendar-day difference between customer delivery and the estimated date.
+- Carrier handover is displayed and is not used to decide lateness.
 - Order-level review score uses the latest review.
 - Seller review scores use single-seller orders only.
 - Authentication remains out of scope for this prototype.
-- Configurable import and CSV export remain Could requirements.
+- Configurable import and CSV export remain unimplemented Could requirements.

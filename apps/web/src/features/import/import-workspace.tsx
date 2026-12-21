@@ -1,7 +1,7 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { OLIST_FILE_NAMES, type ImportSummary } from '@commerceiq/shared';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { OLIST_FILE_NAMES, type ImportIssueSeverity, type ImportSummary } from '@commerceiq/shared';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -12,7 +12,9 @@ import { ErrorState } from '@/components/shared/error-state';
 import { FormField } from '@/components/shared/form-field';
 import { LoadingState } from '@/components/shared/loading-state';
 import { PageHeader } from '@/components/shared/page-header';
+import { PaginationBar } from '@/components/shared/pagination-bar';
 import { SectionHeader } from '@/components/shared/section-header';
+import { SelectFilter } from '@/components/shared/select-filter';
 import { StatusBadge } from '@/components/shared/status-badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,8 +28,15 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { startLocalImport, startUploadImport } from '@/features/import/import-api';
+import { formatInteger, formatTimestamp } from '@/features/analytics/format';
+import {
+    fetchImportIssues,
+    startLocalImport,
+    startUploadImport,
+} from '@/features/import/import-api';
 import { importFileColumns } from '@/features/import/import-file-columns';
+import { importIssueColumns } from '@/features/import/import-issue-columns';
+import { importWarningCountColumns } from '@/features/import/import-warning-count-columns';
 import { useLatestImport } from '@/hooks/use-latest-import';
 import { getErrorMessage } from '@/lib/api-error';
 import { queryKeys } from '@/lib/query-keys';
@@ -197,8 +206,8 @@ export function ImportWorkspace() {
 
             {startImport.isError ? (
                 <ErrorState
-                    title="Import request failed"
-                    message={getErrorMessage(startImport.error)}
+                    title="Import-level error"
+                    message={`${getErrorMessage(startImport.error)} The request stopped before a new dataset was stored.`}
                     onRetry={() => startImport.reset()}
                 />
             ) : null}
@@ -258,7 +267,19 @@ export function ImportWorkspace() {
     );
 }
 
+function datasetRetentionMessage(summary: ImportSummary): string | null {
+    if (summary.status !== 'failed') {
+        return null;
+    }
+    if (summary.previousDatasetRetained) {
+        return 'This import failed. Analysis continues to use the previous successful dataset.';
+    }
+    return 'This import failed. No analytical dataset is loaded.';
+}
+
 function ImportSummaryPanel({ summary }: { summary: ImportSummary }) {
+    const retentionMessage = datasetRetentionMessage(summary);
+
     return (
         <div className="space-y-4">
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -267,12 +288,36 @@ function ImportSummaryPanel({ summary }: { summary: ImportSummary }) {
                 <SummaryStat label="Duration" value={formatDuration(summary.elapsedMs)} />
                 <SummaryStat
                     label="Errors / warnings"
-                    value={`${summary.errorCount} / ${summary.warningCount}`}
+                    value={`${formatInteger(summary.errorCount)} / ${formatInteger(summary.warningCount)}`}
+                />
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+                <SummaryStat label="Started" value={formatTimestamp(summary.startedAt)} />
+                <SummaryStat
+                    label="Finished"
+                    value={summary.finishedAt ? formatTimestamp(summary.finishedAt) : 'In progress'}
                 />
             </div>
             {summary.currentStep ? (
                 <p className="text-sm text-muted-foreground">{summary.currentStep}</p>
             ) : null}
+            {retentionMessage ? (
+                <p className="rounded-md border border-border bg-surface px-4 py-3 text-sm text-foreground">
+                    {retentionMessage}
+                </p>
+            ) : null}
+            {summary.status === 'succeeded' ? (
+                <p className="text-sm text-muted-foreground">
+                    This successful import is the active analytical dataset. File results show
+                    records read, records imported and records rejected.
+                </p>
+            ) : null}
+            <p className="text-sm text-muted-foreground">
+                Import-level errors stop the load before records are stored. Record-level validation
+                errors identify the file, source row, field and rule. Blocking errors prevent the
+                new files from replacing the active dataset. Warnings are stored without rewriting
+                source values.
+            </p>
             {summary.files.length > 0 ? (
                 <DataTable
                     columns={importFileColumns}
@@ -285,24 +330,103 @@ function ImportSummaryPanel({ summary }: { summary: ImportSummary }) {
                     description="The import is still checking or validating source files."
                 />
             )}
-            {summary.issues.length > 0 ? (
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Issue sample</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                        {summary.issues.slice(0, 8).map((issue, index) => (
-                            <p
-                                key={`${issue.ruleCode}-${index}`}
-                                className="text-sm text-muted-foreground"
-                            >
-                                {issue.fileName}: {issue.message}
-                            </p>
-                        ))}
-                    </CardContent>
-                </Card>
-            ) : null}
+            {(summary.warningCountsByType ?? []).length > 0 ? (
+                <DataTable
+                    columns={importWarningCountColumns}
+                    data={summary.warningCountsByType}
+                    caption="Warning counts by type"
+                />
+            ) : summary.warningCount > 0 ? (
+                <EmptyState
+                    title="Warning type totals are not stored for this import"
+                    description="The overall warning count is available. Type totals are recorded for imports run after warning-count persistence was added."
+                />
+            ) : (
+                <EmptyState
+                    title="No warnings were recorded"
+                    description="This import did not detect data-quality warnings."
+                />
+            )}
+            <ImportIssuesPanel summary={summary} />
         </div>
+    );
+}
+
+function ImportIssuesPanel({ summary }: { summary: ImportSummary }) {
+    const [severity, setSeverity] = useState<'all' | ImportIssueSeverity>('all');
+    const [page, setPage] = useState(1);
+    const pageSize = 25;
+    const issues = useQuery({
+        queryKey: queryKeys.imports.issues(summary.importBatchId, { severity, page }),
+        queryFn: () =>
+            fetchImportIssues(summary.importBatchId, {
+                severity: severity === 'all' ? undefined : severity,
+                limit: pageSize,
+                offset: (page - 1) * pageSize,
+            }),
+        enabled: summary.status !== 'running',
+    });
+
+    useEffect(() => {
+        setPage(1);
+    }, [severity, summary.importBatchId]);
+
+    const totalPages =
+        issues.data && issues.data.total > 0 ? Math.ceil(issues.data.total / pageSize) : 0;
+
+    return (
+        <section className="space-y-4">
+            <SectionHeader
+                title="Import issues"
+                description="Each row shows the file, source row, field, rule and a plain-language reason. Warning rows are a bounded stored sample; the warning count above is the full total."
+            />
+            <SelectFilter
+                id="issue-severity"
+                label="Issue severity"
+                value={severity}
+                onValueChange={(value) => setSeverity(value as 'all' | ImportIssueSeverity)}
+                options={[
+                    { value: 'all', label: 'All stored issues' },
+                    { value: 'error', label: 'Record-level errors' },
+                    { value: 'warning', label: 'Warnings' },
+                ]}
+            />
+            {issues.isLoading ? <LoadingState label="Loading import issues" /> : null}
+            {issues.isError ? (
+                <ErrorState
+                    message={getErrorMessage(issues.error)}
+                    onRetry={() => issues.refetch()}
+                />
+            ) : null}
+            {issues.data && issues.data.issues.length === 0 ? (
+                <EmptyState
+                    title="No stored issues for this filter"
+                    description="A successful audited load can still record warnings. If the total warning count is zero and this list is empty, no stored issues were kept."
+                />
+            ) : null}
+            {issues.data && issues.data.issues.length > 0 ? (
+                <>
+                    <p className="text-sm text-muted-foreground">
+                        Showing stored issues {formatInteger(issues.data.offset + 1)}–
+                        {formatInteger(issues.data.offset + issues.data.issues.length)} of{' '}
+                        {formatInteger(issues.data.total)}. Blocking-error total:{' '}
+                        {formatInteger(summary.errorCount)}. Warning total:{' '}
+                        {formatInteger(summary.warningCount)}.
+                    </p>
+                    <DataTable
+                        columns={importIssueColumns}
+                        data={issues.data.issues}
+                        caption="Import issue records"
+                    />
+                    <PaginationBar
+                        page={page}
+                        totalPages={totalPages}
+                        totalRows={issues.data.total}
+                        onPageChange={setPage}
+                    />
+                </>
+            ) : null}
+        </section>
     );
 }
 

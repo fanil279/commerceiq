@@ -184,6 +184,7 @@ export class ImportsService implements OnModuleInit {
                 })),
             });
             await this.storeIssues(importBatchId, validation.issues);
+            await this.storeWarningCounts(importBatchId, validation.warningCountsByType);
 
             if (validation.blocking) {
                 await this.failBatch(
@@ -222,6 +223,11 @@ export class ImportsService implements OnModuleInit {
                         where: { importBatchId, fileName: warning.fileName },
                         data: { warningCount: { increment: warning.count } },
                     });
+                    await this.incrementWarningCount(
+                        importBatchId,
+                        warning.ruleCode,
+                        warning.count,
+                    );
                 }
             }
 
@@ -329,6 +335,49 @@ export class ImportsService implements OnModuleInit {
         });
     }
 
+    private async storeWarningCounts(
+        importBatchId: string,
+        counts: Record<string, number>,
+    ): Promise<void> {
+        const rows = Object.entries(counts)
+            .filter(([, count]) => count > 0)
+            .map(([ruleCode, warningCount]) => ({
+                importBatchId,
+                ruleCode,
+                warningCount,
+            }));
+        if (rows.length === 0) {
+            return;
+        }
+        await this.prisma.importWarningCount.createMany({ data: rows });
+    }
+
+    private async incrementWarningCount(
+        importBatchId: string,
+        ruleCode: string,
+        count: number,
+    ): Promise<void> {
+        if (count <= 0) {
+            return;
+        }
+        await this.prisma.importWarningCount.upsert({
+            where: {
+                importBatchId_ruleCode: {
+                    importBatchId,
+                    ruleCode,
+                },
+            },
+            create: {
+                importBatchId,
+                ruleCode,
+                warningCount: count,
+            },
+            update: {
+                warningCount: { increment: count },
+            },
+        });
+    }
+
     private async storeIssues(importBatchId: string, issues: ImportIssueInput[]): Promise<void> {
         if (issues.length === 0) {
             return;
@@ -372,6 +421,11 @@ export class ImportsService implements OnModuleInit {
             orderBy: [{ severity: 'asc' }, { fileName: 'asc' }],
             take: ISSUE_SAMPLE_LIMIT,
         });
+        const warningCounts = await this.prisma.importWarningCount.findMany({
+            where: { importBatchId },
+            orderBy: { ruleCode: 'asc' },
+        });
+
         const active = await this.prisma.importBatch.findFirst({ where: { isActive: true } });
 
         return {
@@ -386,6 +440,10 @@ export class ImportsService implements OnModuleInit {
             progressPercent: batch.progressPercent,
             errorCount: batch.errorCount,
             warningCount: batch.warningCount,
+            warningCountsByType: warningCounts.map((row) => ({
+                ruleCode: row.ruleCode,
+                count: row.warningCount,
+            })),
             previousDatasetRetained: batch.status === 'failed' && Boolean(active),
             files: files.map((file) => ({
                 fileName: file.fileName,

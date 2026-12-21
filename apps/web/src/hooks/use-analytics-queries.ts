@@ -1,11 +1,13 @@
 'use client';
 
 import { keepPreviousData, useQuery, type QueryKey } from '@tanstack/react-query';
-import type { ReportKey } from '@commerceiq/shared';
+import type { ExceptionType, ReportKey } from '@commerceiq/shared';
 import {
     fetchCategories,
     fetchDashboard,
     fetchDelivery,
+    fetchExceptionRecords,
+    fetchExceptions,
     fetchOrders,
     fetchReport,
     fetchReviews,
@@ -65,6 +67,25 @@ export function useReviewsQuery(filters: AnalyticsFilterState, dateError?: strin
     return useQuery({
         queryKey: queryKeys.analytics.reviews(filters),
         queryFn: () => fetchReviews(filters),
+        ...analyticsQueryOptions(dateError),
+    });
+}
+
+export function useExceptionsQuery() {
+    return useQuery({
+        queryKey: queryKeys.analytics.exceptions(),
+        queryFn: fetchExceptions,
+    });
+}
+
+export function useExceptionRecordsQuery(
+    filters: AnalyticsFilterState,
+    exceptionType: ExceptionType,
+    dateError?: string,
+) {
+    return useQuery({
+        queryKey: queryKeys.analytics.exceptionRecords(exceptionType, filters),
+        queryFn: () => fetchExceptionRecords(filters, exceptionType),
         ...analyticsQueryOptions(dateError),
     });
 }

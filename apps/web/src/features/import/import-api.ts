@@ -1,4 +1,10 @@
-import { importSummarySchema, type ImportIssueQuery, type ImportSummary } from '@commerceiq/shared';
+import {
+    importIssuesResponseSchema,
+    importSummarySchema,
+    type ImportIssueQuery,
+    type ImportIssuesResponse,
+    type ImportSummary,
+} from '@commerceiq/shared';
 import { apiFetch, apiUpload } from '@/lib/api';
 import { isNotFoundError } from '@/lib/api-error';
 
@@ -22,12 +28,14 @@ export async function fetchImportSummary(importBatchId: string): Promise<ImportS
 export async function fetchImportIssues(
     importBatchId: string,
     query?: ImportIssueQuery,
-): Promise<unknown> {
-    return apiFetch<unknown>(`/imports/${importBatchId}/issues`, undefined, {
-        severity: query?.severity,
-        limit: query?.limit,
-        offset: query?.offset,
-    });
+): Promise<ImportIssuesResponse> {
+    return importIssuesResponseSchema.parse(
+        await apiFetch<unknown>(`/imports/${importBatchId}/issues`, undefined, {
+            severity: query?.severity,
+            limit: query?.limit,
+            offset: query?.offset,
+        }),
+    );
 }
 
 export async function startLocalImport(confirmReplace: boolean): Promise<ImportSummary> {

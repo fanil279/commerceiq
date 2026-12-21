@@ -4,8 +4,8 @@ export const queryKeys = {
         latest: () => [...queryKeys.imports.all, 'latest'] as const,
         detail: (importBatchId: string) =>
             [...queryKeys.imports.all, 'detail', importBatchId] as const,
-        issues: (importBatchId: string) =>
-            [...queryKeys.imports.all, 'issues', importBatchId] as const,
+        issues: (importBatchId: string, query: unknown) =>
+            [...queryKeys.imports.all, 'issues', importBatchId, query] as const,
     },
     analytics: {
         all: ['analytics'] as const,
@@ -21,5 +21,7 @@ export const queryKeys = {
         report: (reportKey: string, filters: unknown) =>
             [...queryKeys.analytics.all, 'report', reportKey, filters] as const,
         exceptions: () => [...queryKeys.analytics.all, 'exceptions'] as const,
+        exceptionRecords: (exceptionType: string, filters: unknown) =>
+            [...queryKeys.analytics.all, 'exception-records', exceptionType, filters] as const,
     },
 };

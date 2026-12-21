@@ -19,6 +19,11 @@ export type ImportIssueSummary = {
     message: string;
 };
 
+export type ImportWarningCount = {
+    ruleCode: string;
+    count: number;
+};
+
 export type ImportSummary = {
     importBatchId: string;
     status: ImportStatus;
@@ -31,6 +36,7 @@ export type ImportSummary = {
     progressPercent: number;
     errorCount: number;
     warningCount: number;
+    warningCountsByType: ImportWarningCount[];
     previousDatasetRetained: boolean;
     files: ImportFileSummary[];
     issues: ImportIssueSummary[];

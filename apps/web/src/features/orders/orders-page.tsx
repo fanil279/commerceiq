@@ -8,7 +8,13 @@ import { AnalyticsFilters } from '@/features/analytics/analytics-filters';
 import { AnalyticsQueryState } from '@/features/analytics/analytics-query-state';
 import { InvalidDateState } from '@/features/analytics/invalid-date-state';
 import { AnalyticsBarChart, AnalyticsLineChart } from '@/features/analytics/charts';
-import { formatCurrency, formatInteger, formatTimestamp } from '@/features/analytics/format';
+import {
+    formatCurrency,
+    formatDelayDays,
+    formatDeliveryOutcome,
+    formatInteger,
+    formatTimestamp,
+} from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
 import { useOrdersQuery } from '@/hooks/use-analytics-queries';
@@ -33,6 +39,26 @@ const columns = helper.columns([
     helper.accessor('paymentValue', {
         header: 'Payment',
         cell: (info) => formatCurrency(info.getValue()),
+    }),
+    helper.accessor('estimatedDeliveryDate', {
+        header: 'Estimated delivery',
+        cell: (info) => formatTimestamp(info.getValue()),
+    }),
+    helper.accessor('deliveredCustomerDate', {
+        header: 'Customer delivery',
+        cell: (info) => formatTimestamp(info.getValue()),
+    }),
+    helper.accessor('deliveredCarrierDate', {
+        header: 'Carrier handover',
+        cell: (info) => formatTimestamp(info.getValue()),
+    }),
+    helper.accessor('deliveryDelayDays', {
+        header: 'Delivery delay',
+        cell: (info) => formatDelayDays(info.getValue()),
+    }),
+    helper.accessor('deliveryOutcome', {
+        header: 'Delivery status',
+        cell: (info) => formatDeliveryOutcome(info.getValue()),
     }),
 ]);
 
@@ -124,6 +150,10 @@ export function OrdersPage() {
                                     'customerState',
                                     'merchandiseValue',
                                     'paymentValue',
+                                    'estimatedDeliveryDate',
+                                    'deliveredCustomerDate',
+                                    'deliveredCarrierDate',
+                                    'deliveryDelayDays',
                                 ]}
                                 onSortChange={(columnId) =>
                                     update({

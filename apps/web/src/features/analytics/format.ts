@@ -45,3 +45,28 @@ export function formatTimestamp(value: string | null): string {
     }
     return value.replace('T', ' ').slice(0, 19);
 }
+
+export function formatDelayDays(value: number | null): string {
+    if (value === null) {
+        return 'Unavailable';
+    }
+    if (value === 0) {
+        return '0 days';
+    }
+    return `${value > 0 ? '+' : ''}${integerFormatter.format(value)} days`;
+}
+
+export function formatDeliveryOutcome(
+    value: 'on_time' | 'late' | 'excluded' | 'not_applicable',
+): string {
+    if (value === 'on_time') {
+        return 'On time';
+    }
+    if (value === 'late') {
+        return 'Late';
+    }
+    if (value === 'excluded') {
+        return 'Excluded';
+    }
+    return 'Not delivered';
+}

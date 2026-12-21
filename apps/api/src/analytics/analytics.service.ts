@@ -4,9 +4,14 @@ import {
     type AnalyticsQuery,
     type CategoriesResponse,
     type DashboardResponse,
+    type DeliveryOrderRow,
+    type DeliveryOutcome,
     type DeliveryResponse,
+    type ExceptionRecordsQuery,
+    type ExceptionRecordsResponse,
     type ExceptionsResponse,
     type FilterOptionsResponse,
+    type OrderRow,
     type OrdersResponse,
     type ReportKey,
     type ReportResponse,
@@ -37,7 +42,38 @@ const ORDER_SORT: Record<string, string> = {
     paymentValue: 'p.payment_value',
     customerState: 'c.customer_state',
     orderId: 'o.order_id',
+    deliveredCarrierDate: 'o.order_delivered_carrier_date',
+    deliveredCustomerDate: 'o.order_delivered_customer_date',
+    estimatedDeliveryDate: 'o.order_estimated_delivery_date',
+    deliveryDelayDays: 'delivery_delay_days',
 };
+
+const DELIVERY_ORDER_SORT: Record<string, string> = {
+    purchaseTimestamp: 'o.order_purchase_timestamp',
+    customerState: 'c.customer_state',
+    orderId: 'o.order_id',
+    deliveredCarrierDate: 'o.order_delivered_carrier_date',
+    deliveredCustomerDate: 'o.order_delivered_customer_date',
+    estimatedDeliveryDate: 'o.order_estimated_delivery_date',
+    deliveryDelayDays: 'delivery_delay_days',
+    deliveryOutcome: 'delivery_outcome',
+};
+
+const DELIVERY_DELAY_SQL = Prisma.sql`
+    CASE
+        WHEN o.order_delivered_customer_date IS NULL THEN NULL
+        ELSE (o.order_delivered_customer_date::date - o.order_estimated_delivery_date::date)
+    END
+`;
+
+const DELIVERY_OUTCOME_SQL = Prisma.sql`
+    CASE
+        WHEN o.order_status <> 'delivered' THEN 'not_applicable'
+        WHEN o.order_delivered_customer_date IS NULL THEN 'excluded'
+        WHEN o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date THEN 'late'
+        ELSE 'on_time'
+    END
+`;
 
 const SELLER_SORT: Record<string, string> = {
     itemCount: 'item_count',
@@ -283,8 +319,11 @@ export class AnalyticsService {
                     m.merchandise_value,
                     m.freight_value,
                     p.payment_value,
+                    o.order_delivered_carrier_date,
                     o.order_delivered_customer_date,
-                    o.order_estimated_delivery_date
+                    o.order_estimated_delivery_date,
+                    ${DELIVERY_DELAY_SQL} AS delivery_delay_days,
+                    ${DELIVERY_OUTCOME_SQL} AS delivery_outcome
                 FROM orders o
                 JOIN customers c ON c.customer_id = o.customer_id
                 LEFT JOIN order_merchandise m ON m.order_id = o.order_id
@@ -309,17 +348,7 @@ export class AnalyticsService {
             },
             statusCounts,
             orderTrend,
-            rows: rows.map((row) => ({
-                orderId: String(row.order_id),
-                orderStatus: row.order_status as OrdersResponse['rows'][number]['orderStatus'],
-                purchaseTimestamp: asIso(row.order_purchase_timestamp) ?? '',
-                customerState: String(row.customer_state),
-                merchandiseValue: asNullableNumber(row.merchandise_value),
-                freightValue: asNullableNumber(row.freight_value),
-                paymentValue: asNullableNumber(row.payment_value),
-                deliveredCustomerDate: asIso(row.order_delivered_customer_date),
-                estimatedDeliveryDate: asIso(row.order_estimated_delivery_date) ?? '',
-            })),
+            rows: rows.map((row) => mapOrderRow(row)),
             pagination: paginate(asNumber(total[0]?.total), query),
         };
     }
@@ -327,7 +356,13 @@ export class AnalyticsService {
     async getDelivery(query: AnalyticsQuery): Promise<DeliveryResponse> {
         await this.assertDataset();
         const filters = orderFilterSql(query);
-        const [kpis, comparison, trend, states, period] = await Promise.all([
+        const searchSql = query.search
+            ? Prisma.sql`AND o.order_id ILIKE ${`%${query.search}%`}`
+            : Prisma.empty;
+        const sortColumn = Prisma.raw(
+            DELIVERY_ORDER_SORT[query.sortBy ?? ''] ?? 'o.order_purchase_timestamp',
+        );
+        const [kpis, comparison, trend, states, period, orderTotal, orderRows] = await Promise.all([
             this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
                 SELECT
                     AVG(EXTRACT(EPOCH FROM (o.order_delivered_customer_date - o.order_purchase_timestamp)) / 86400.0) AS avg_days,
@@ -381,6 +416,32 @@ export class AnalyticsService {
                 ORDER BY late_orders DESC, c.customer_state ASC
             `),
             this.getPeriod(),
+            this.prisma.$queryRaw<Array<{ total: unknown }>>(Prisma.sql`
+                SELECT COUNT(*) AS total
+                FROM orders o
+                WHERE ${filters}
+                  AND o.order_status = 'delivered'
+                  ${searchSql}
+            `),
+            this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
+                SELECT
+                    o.order_id,
+                    o.order_status,
+                    o.order_purchase_timestamp,
+                    c.customer_state,
+                    o.order_delivered_carrier_date,
+                    o.order_delivered_customer_date,
+                    o.order_estimated_delivery_date,
+                    ${DELIVERY_DELAY_SQL} AS delivery_delay_days,
+                    ${DELIVERY_OUTCOME_SQL} AS delivery_outcome
+                FROM orders o
+                JOIN customers c ON c.customer_id = o.customer_id
+                WHERE ${filters}
+                  AND o.order_status = 'delivered'
+                  ${searchSql}
+                ORDER BY ${sortColumn} ${sortDirSql(query)} NULLS LAST, o.order_id ASC
+                ${paginationSql(query)}
+            `),
         ]);
 
         const kpiRow = kpis[0] ?? {};
@@ -430,6 +491,8 @@ export class AnalyticsService {
                     averageDeliveryDays: asNullableNumber(row.avg_days),
                 };
             }),
+            orders: orderRows.map((row) => mapDeliveryOrderRow(row)),
+            pagination: paginate(asNumber(orderTotal[0]?.total), query),
         };
     }
 
@@ -564,6 +627,127 @@ export class AnalyticsService {
             uncategorisedProducts: asNumber(row?.uncategorised_products),
             untranslatedCategories: untranslated.map((item) => item.name),
             multiSellerOrders: asNumber(row?.multi_seller_orders),
+        };
+    }
+
+    async getExceptionRecords(query: ExceptionRecordsQuery): Promise<ExceptionRecordsResponse> {
+        await this.assertDataset();
+        const analyticsQuery = toAnalyticsQuery(query);
+        const filters = orderFilterSql(analyticsQuery);
+        const search = query.search;
+        const definition = EXCEPTION_DEFINITIONS[query.exceptionType];
+
+        if (
+            query.exceptionType === 'uncategorised_products' ||
+            query.exceptionType === 'untranslated_categories'
+        ) {
+            const searchSql = search
+                ? Prisma.sql`AND (p.product_id ILIKE ${`%${search}%`} OR COALESCE(p.product_category_name, '') ILIKE ${`%${search}%`})`
+                : Prisma.empty;
+            const categorySql =
+                query.exceptionType === 'uncategorised_products'
+                    ? Prisma.sql`p.product_category_name IS NULL`
+                    : Prisma.sql`p.product_category_name IS NOT NULL AND t.product_category_name IS NULL`;
+            const [total, rows] = await Promise.all([
+                this.prisma.$queryRaw<Array<{ total: unknown }>>(Prisma.sql`
+                    SELECT COUNT(*) AS total
+                    FROM products p
+                    LEFT JOIN product_category_translations t
+                      ON t.product_category_name = p.product_category_name
+                    WHERE ${categorySql} ${searchSql}
+                `),
+                this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
+                    SELECT p.product_id, p.product_category_name
+                    FROM products p
+                    LEFT JOIN product_category_translations t
+                      ON t.product_category_name = p.product_category_name
+                    WHERE ${categorySql} ${searchSql}
+                    ORDER BY p.product_id ASC
+                    ${paginationSql(analyticsQuery)}
+                `),
+            ]);
+
+            return {
+                filters: echoFilters(analyticsQuery),
+                exceptionType: query.exceptionType,
+                title: definition.title,
+                exclusion: definition.exclusion,
+                rows: rows.map((row) => ({
+                    recordId: String(row.product_id),
+                    orderId: null,
+                    productId: String(row.product_id),
+                    orderStatus: null,
+                    purchaseTimestamp: null,
+                    customerState: null,
+                    estimatedDeliveryDate: null,
+                    deliveredCarrierDate: null,
+                    deliveredCustomerDate: null,
+                    categoryName:
+                        row.product_category_name === null ||
+                        row.product_category_name === undefined
+                            ? 'missing'
+                            : String(row.product_category_name),
+                    exclusion: definition.exclusion,
+                })),
+                pagination: paginate(asNumber(total[0]?.total), analyticsQuery),
+            };
+        }
+
+        const searchSql = search ? Prisma.sql`AND o.order_id ILIKE ${`%${search}%`}` : Prisma.empty;
+        const typeSql =
+            EXCEPTION_ORDER_SQL[query.exceptionType as keyof typeof EXCEPTION_ORDER_SQL];
+        const sortColumn = Prisma.raw(
+            EXCEPTION_ORDER_SORT[query.sortBy ?? ''] ?? 'o.order_purchase_timestamp',
+        );
+        const [total, rows] = await Promise.all([
+            this.prisma.$queryRaw<Array<{ total: unknown }>>(Prisma.sql`
+                SELECT COUNT(*) AS total
+                FROM orders o
+                LEFT JOIN order_merchandise m ON m.order_id = o.order_id
+                LEFT JOIN order_payment_totals p ON p.order_id = o.order_id
+                LEFT JOIN order_review_scores r ON r.order_id = o.order_id
+                WHERE ${filters} ${typeSql} ${searchSql}
+            `),
+            this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
+                SELECT
+                    o.order_id,
+                    o.order_status,
+                    o.order_purchase_timestamp,
+                    c.customer_state,
+                    o.order_estimated_delivery_date,
+                    o.order_delivered_carrier_date,
+                    o.order_delivered_customer_date
+                FROM orders o
+                JOIN customers c ON c.customer_id = o.customer_id
+                LEFT JOIN order_merchandise m ON m.order_id = o.order_id
+                LEFT JOIN order_payment_totals p ON p.order_id = o.order_id
+                LEFT JOIN order_review_scores r ON r.order_id = o.order_id
+                WHERE ${filters} ${typeSql} ${searchSql}
+                ORDER BY ${sortColumn} ${sortDirSql(analyticsQuery)} NULLS LAST, o.order_id ASC
+                ${paginationSql(analyticsQuery)}
+            `),
+        ]);
+
+        return {
+            filters: echoFilters(analyticsQuery),
+            exceptionType: query.exceptionType,
+            title: definition.title,
+            exclusion: definition.exclusion,
+            rows: rows.map((row) => ({
+                recordId: String(row.order_id),
+                orderId: String(row.order_id),
+                productId: null,
+                orderStatus:
+                    row.order_status as ExceptionRecordsResponse['rows'][number]['orderStatus'],
+                purchaseTimestamp: asIso(row.order_purchase_timestamp),
+                customerState: String(row.customer_state),
+                estimatedDeliveryDate: asIso(row.order_estimated_delivery_date),
+                deliveredCarrierDate: asIso(row.order_delivered_carrier_date),
+                deliveredCustomerDate: asIso(row.order_delivered_customer_date),
+                categoryName: null,
+                exclusion: definition.exclusion,
+            })),
+            pagination: paginate(asNumber(total[0]?.total), analyticsQuery),
         };
     }
 
@@ -1095,6 +1279,119 @@ function formatRate(value: number | null): string {
 
 function formatNullable(value: number | null): string {
     return value === null ? 'Unavailable' : value.toFixed(2);
+}
+
+const EXCEPTION_DEFINITIONS: Record<
+    ExceptionRecordsQuery['exceptionType'],
+    { title: string; exclusion: string }
+> = {
+    missing_customer_delivery_date: {
+        title: 'Delivered orders missing a customer delivery date',
+        exclusion:
+            'Excluded from average delivery duration, late-delivery rate and on-time delivery rate.',
+    },
+    orders_without_items: {
+        title: 'Orders without items',
+        exclusion: 'Remain in order counts. Merchandise and freight are unavailable.',
+    },
+    orders_without_payments: {
+        title: 'Orders without payments',
+        exclusion: 'Omitted from payment-value totals.',
+    },
+    orders_without_reviews: {
+        title: 'Orders without reviews',
+        exclusion: 'Excluded from average review score.',
+    },
+    uncategorised_products: {
+        title: 'Products with no category',
+        exclusion: 'Reported in the missing category group. They remain in item totals.',
+    },
+    untranslated_categories: {
+        title: 'Products with untranslated categories',
+        exclusion: 'Shown under the source category name. They remain in category totals.',
+    },
+};
+
+const EXCEPTION_ORDER_SORT: Record<string, string> = {
+    recordId: 'o.order_id',
+    orderId: 'o.order_id',
+    orderStatus: 'o.order_status',
+    purchaseTimestamp: 'o.order_purchase_timestamp',
+    customerState: 'c.customer_state',
+    estimatedDeliveryDate: 'o.order_estimated_delivery_date',
+    deliveredCarrierDate: 'o.order_delivered_carrier_date',
+    deliveredCustomerDate: 'o.order_delivered_customer_date',
+};
+
+const EXCEPTION_ORDER_SQL: Record<
+    Exclude<
+        ExceptionRecordsQuery['exceptionType'],
+        'uncategorised_products' | 'untranslated_categories'
+    >,
+    Prisma.Sql
+> = {
+    missing_customer_delivery_date: Prisma.sql`AND o.order_status = 'delivered' AND o.order_delivered_customer_date IS NULL`,
+    orders_without_items: Prisma.sql`AND m.order_id IS NULL`,
+    orders_without_payments: Prisma.sql`AND p.order_id IS NULL`,
+    orders_without_reviews: Prisma.sql`AND r.order_id IS NULL`,
+};
+
+function toAnalyticsQuery(query: ExceptionRecordsQuery): AnalyticsQuery {
+    return {
+        startDate: query.startDate,
+        endDate: query.endDate,
+        status: query.status,
+        customerState: query.customerState,
+        search: query.search,
+        page: query.page,
+        pageSize: query.pageSize,
+        sortBy: query.sortBy,
+        sortDir: query.sortDir,
+    };
+}
+
+function mapDeliveryOutcome(value: unknown): DeliveryOutcome {
+    if (
+        value === 'on_time' ||
+        value === 'late' ||
+        value === 'excluded' ||
+        value === 'not_applicable'
+    ) {
+        return value;
+    }
+    return 'not_applicable';
+}
+
+function mapOrderRow(row: Record<string, unknown>): OrderRow {
+    return {
+        orderId: String(row.order_id),
+        orderStatus: row.order_status as OrderRow['orderStatus'],
+        purchaseTimestamp: asIso(row.order_purchase_timestamp) ?? '',
+        customerState: String(row.customer_state),
+        merchandiseValue: asNullableNumber(row.merchandise_value),
+        freightValue: asNullableNumber(row.freight_value),
+        paymentValue: asNullableNumber(row.payment_value),
+        deliveredCarrierDate: asIso(row.order_delivered_carrier_date),
+        deliveredCustomerDate: asIso(row.order_delivered_customer_date),
+        estimatedDeliveryDate: asIso(row.order_estimated_delivery_date) ?? '',
+        deliveryDelayDays: asNullableNumber(row.delivery_delay_days),
+        deliveryOutcome: mapDeliveryOutcome(row.delivery_outcome),
+    };
+}
+
+function mapDeliveryOrderRow(row: Record<string, unknown>): DeliveryOrderRow {
+    const mapped = mapOrderRow(row);
+    return {
+        orderId: mapped.orderId,
+        orderStatus: mapped.orderStatus,
+        purchaseTimestamp: mapped.purchaseTimestamp,
+        customerState: mapped.customerState,
+        deliveredCarrierDate: mapped.deliveredCarrierDate,
+        deliveredCustomerDate: mapped.deliveredCustomerDate,
+        estimatedDeliveryDate: mapped.estimatedDeliveryDate,
+        deliveryDelayDays: mapped.deliveryDelayDays,
+        deliveryOutcome: mapped.deliveryOutcome,
+    };
 }
 
 function paginateReport(input: {

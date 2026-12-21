@@ -152,6 +152,7 @@ model ImportBatch {
   progressPercent Int                @default(0) @map("progress_percent")
   fileResults     ImportFileResult[]
   issues          ImportIssue[]
+  warningCounts   ImportWarningCount[]
 
   @@index([startedAt])
   @@map("import_batches")
@@ -185,4 +186,16 @@ model ImportIssue {
   @@index([importBatchId, severity])
   @@index([importBatchId, ruleCode])
   @@map("import_issues")
+}
+
+model ImportWarningCount {
+  importWarningCountId String      @id @default(uuid()) @map("import_warning_count_id") @db.Uuid
+  importBatchId        String      @map("import_batch_id") @db.Uuid
+  ruleCode             String      @map("rule_code")
+  warningCount         Int         @map("warning_count")
+  batch                ImportBatch @relation(fields: [importBatchId], references: [importBatchId], onDelete: Cascade, onUpdate: Restrict)
+
+  @@unique([importBatchId, ruleCode])
+  @@index([importBatchId])
+  @@map("import_warning_counts")
 }

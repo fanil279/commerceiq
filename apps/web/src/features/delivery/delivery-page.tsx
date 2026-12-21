@@ -1,13 +1,21 @@
 'use client';
 
-import type { DeliveryResponse } from '@commerceiq/shared';
+import type { DeliveryOrderRow, DeliveryResponse } from '@commerceiq/shared';
 import { DataTable, createDataColumnHelper } from '@/components/shared/data-table';
 import { PageHeader } from '@/components/shared/page-header';
+import { PaginationBar } from '@/components/shared/pagination-bar';
 import { AnalyticsFilters } from '@/features/analytics/analytics-filters';
 import { AnalyticsQueryState } from '@/features/analytics/analytics-query-state';
 import { InvalidDateState } from '@/features/analytics/invalid-date-state';
 import { AnalyticsBarChart, AnalyticsLineChart } from '@/features/analytics/charts';
-import { formatDays, formatInteger, formatPercent } from '@/features/analytics/format';
+import {
+    formatDays,
+    formatDelayDays,
+    formatDeliveryOutcome,
+    formatInteger,
+    formatPercent,
+    formatTimestamp,
+} from '@/features/analytics/format';
 import { KpiCard } from '@/features/analytics/kpi-card';
 import { useAnalyticsFilters } from '@/hooks/use-analytics-filters';
 import { useDeliveryQuery } from '@/hooks/use-analytics-queries';
@@ -27,10 +35,42 @@ const columns = helper.columns([
         cell: (info) => formatDays(info.getValue()),
     }),
 ]);
+const orderHelper = createDataColumnHelper<DeliveryOrderRow>();
+const orderColumns = orderHelper.columns([
+    orderHelper.accessor('orderId', { header: 'Order' }),
+    orderHelper.accessor('customerState', { header: 'State' }),
+    orderHelper.accessor('purchaseTimestamp', {
+        header: 'Purchased',
+        cell: (info) => formatTimestamp(info.getValue()),
+    }),
+    orderHelper.accessor('estimatedDeliveryDate', {
+        header: 'Estimated delivery',
+        cell: (info) => formatTimestamp(info.getValue()),
+    }),
+    orderHelper.accessor('deliveredCustomerDate', {
+        header: 'Customer delivery',
+        cell: (info) => formatTimestamp(info.getValue()),
+    }),
+    orderHelper.accessor('deliveredCarrierDate', {
+        header: 'Carrier handover',
+        cell: (info) => formatTimestamp(info.getValue()),
+    }),
+    orderHelper.accessor('deliveryDelayDays', {
+        header: 'Delivery delay',
+        cell: (info) => formatDelayDays(info.getValue()),
+    }),
+    orderHelper.accessor('deliveryOutcome', {
+        header: 'Delivery status',
+        cell: (info) => formatDeliveryOutcome(info.getValue()),
+    }),
+]);
 const EMPTY_ROWS: StateRow[] = [];
+const EMPTY_ORDER_ROWS: DeliveryOrderRow[] = [];
 
 export function DeliveryPage() {
-    const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters();
+    const { filters, queryFilters, dateError, update, reset } = useAnalyticsFilters({
+        sortBy: 'purchaseTimestamp',
+    });
     const delivery = useDeliveryQuery(queryFilters, dateError);
 
     return (
@@ -45,6 +85,9 @@ export function DeliveryPage() {
                 dateError={dateError}
                 showCustomerState
                 showStatus={false}
+                showSearch
+                searchLabel="Order search"
+                searchPlaceholder="Search by order ID"
                 onChange={update}
                 onReset={reset}
             />
@@ -134,6 +177,48 @@ export function DeliveryPage() {
                                         : EMPTY_ROWS
                                 }
                                 caption="Delivery comparison by customer state"
+                            />
+                            <p className="text-sm text-muted-foreground">
+                                Delivery delay is the calendar-day difference between customer
+                                delivery and the estimated date. Carrier handover is shown as an
+                                order attribute and is not used to decide lateness.
+                            </p>
+                            <DataTable
+                                columns={orderColumns}
+                                data={
+                                    delivery.data.orders.length > 0
+                                        ? delivery.data.orders
+                                        : EMPTY_ORDER_ROWS
+                                }
+                                caption="Delivered order dates"
+                                sortBy={filters.sortBy}
+                                sortDir={filters.sortDir}
+                                sortableColumns={[
+                                    'orderId',
+                                    'purchaseTimestamp',
+                                    'customerState',
+                                    'estimatedDeliveryDate',
+                                    'deliveredCustomerDate',
+                                    'deliveredCarrierDate',
+                                    'deliveryDelayDays',
+                                    'deliveryOutcome',
+                                ]}
+                                onSortChange={(columnId) =>
+                                    update({
+                                        sortBy: columnId,
+                                        sortDir:
+                                            filters.sortBy === columnId &&
+                                            filters.sortDir === 'desc'
+                                                ? 'asc'
+                                                : 'desc',
+                                    })
+                                }
+                            />
+                            <PaginationBar
+                                page={delivery.data.pagination.page}
+                                totalPages={delivery.data.pagination.totalPages}
+                                totalRows={delivery.data.pagination.totalRows}
+                                onPageChange={(page) => update({ page })}
                             />
                         </div>
                     ) : null}
