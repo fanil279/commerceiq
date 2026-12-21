@@ -6,5 +6,9 @@
     "transform": {
         "^.+\\.(t|j)s$": "ts-jest"
     },
-    "passWithNoTests": true
+    "moduleNameMapper": {
+        "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "passWithNoTests": true,
+    "testTimeout": 30000
 }

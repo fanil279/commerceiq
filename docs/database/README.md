@@ -11,6 +11,7 @@ The production schema has been implemented from the approved ERD and loaded from
 - Import pipeline: `docs/database/import-pipeline.md`
 - Import verification: `docs/database/import-verification.md`
 - KPI design: `docs/database/kpi-analytical-design.md`
+- Analytical SQL: `docs/database/analytics-sql.md`
 
 Audit outputs remain available:
 

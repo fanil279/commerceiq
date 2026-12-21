@@ -82,8 +82,72 @@ export function orderFilterSql(query: AnalyticsQuery, alias = 'o'): Prisma.Sql {
               AND c.customer_state = ${query.customerState}
         )`);
     }
+    if (query.sellerId) {
+        parts.push(Prisma.sql`EXISTS (
+            SELECT 1 FROM order_items si
+            WHERE si.order_id = ${order}.order_id
+              AND si.seller_id = ${query.sellerId}
+        )`);
+    }
+    if (query.sellerState) {
+        parts.push(Prisma.sql`EXISTS (
+            SELECT 1
+            FROM order_items si
+            JOIN sellers ss ON ss.seller_id = si.seller_id
+            WHERE si.order_id = ${order}.order_id
+              AND ss.seller_state = ${query.sellerState}
+        )`);
+    }
+    if (query.category) {
+        parts.push(Prisma.sql`EXISTS (
+            SELECT 1
+            FROM order_items ci
+            JOIN products cp ON cp.product_id = ci.product_id
+            LEFT JOIN product_category_translations ct
+              ON ct.product_category_name = cp.product_category_name
+            WHERE ci.order_id = ${order}.order_id
+              AND ${reportingCategorySql('cp', 'ct')} = ${query.category}
+        )`);
+    }
 
     return Prisma.join(parts, ' AND ');
+}
+
+export function itemScopeSql(query: AnalyticsQuery, itemAlias = 'i'): Prisma.Sql {
+    const item = Prisma.raw(itemAlias);
+    const parts: Prisma.Sql[] = [Prisma.sql`TRUE`];
+
+    if (query.sellerId) {
+        parts.push(Prisma.sql`${item}.seller_id = ${query.sellerId}`);
+    }
+    if (query.sellerState) {
+        parts.push(Prisma.sql`EXISTS (
+            SELECT 1 FROM sellers scope_seller
+            WHERE scope_seller.seller_id = ${item}.seller_id
+              AND scope_seller.seller_state = ${query.sellerState}
+        )`);
+    }
+    if (query.category) {
+        parts.push(Prisma.sql`EXISTS (
+            SELECT 1
+            FROM products scope_product
+            LEFT JOIN product_category_translations scope_translation
+              ON scope_translation.product_category_name = scope_product.product_category_name
+            WHERE scope_product.product_id = ${item}.product_id
+              AND ${reportingCategorySql('scope_product', 'scope_translation')} = ${query.category}
+        )`);
+    }
+
+    return Prisma.join(parts, ' AND ');
+}
+
+export function reportingCategorySql(productAlias = 'p', translationAlias = 't'): Prisma.Sql {
+    const product = Prisma.raw(productAlias);
+    const translation = Prisma.raw(translationAlias);
+    return Prisma.sql`CASE
+        WHEN ${product}.product_category_name IS NULL THEN 'missing'
+        ELSE COALESCE(${translation}.product_category_name_english, ${product}.product_category_name)
+    END`;
 }
 
 export function salesStatusSql(query: AnalyticsQuery, alias = 'o'): Prisma.Sql {

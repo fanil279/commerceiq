@@ -41,6 +41,8 @@ model Order {
 
   @@index([orderStatus])
   @@index([orderPurchaseTimestamp])
+  @@index([orderStatus, orderPurchaseTimestamp])
+  @@index([orderDeliveredCustomerDate])
   @@map("orders")
 }
 

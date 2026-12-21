@@ -44,6 +44,13 @@ The production schema is defined in `apps/api/prisma/schema.prisma` and applied 
 
 These views keep KPI aggregation at the correct grain. They do not replace the source tables.
 
+## Analytical indexes
+
+In addition to the source-key indexes, orders have:
+
+- `(order_status, order_purchase_timestamp)` for status and purchase-date filters
+- `order_delivered_customer_date` for delivery eligibility checks
+
 ## Commands
 
 ```bash

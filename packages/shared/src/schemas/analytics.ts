@@ -96,6 +96,8 @@ export const categoryRowSchema = z.object({
     orderCount: z.number().int().nonnegative(),
     merchandiseValue: z.number(),
     freightValue: z.number(),
+    reviewScore: kpiNumberSchema,
+    scoredOrders: z.number().int().nonnegative(),
 });
 
 export const productRowSchema = z.object({
@@ -104,6 +106,8 @@ export const productRowSchema = z.object({
     itemCount: z.number().int().nonnegative(),
     orderCount: z.number().int().nonnegative(),
     merchandiseValue: z.number(),
+    reviewScore: kpiNumberSchema,
+    scoredOrders: z.number().int().nonnegative(),
 });
 
 export const orderRowSchema = z.object({
@@ -215,8 +219,10 @@ export const sellersResponseSchema = z.object({
 export const categoriesResponseSchema = z.object({
     filters: analyticsFiltersEchoSchema,
     period: analyticsPeriodSchema,
+    reviewRule: z.string(),
     rows: z.array(categoryRowSchema),
     products: z.array(productRowSchema),
+    pagination: paginationSchema,
 });
 
 export const reviewsResponseSchema = z.object({

@@ -140,19 +140,26 @@ The existing `pnpm profile:olist` scripts remain a read-only audit tool. They do
 
 The frontend communicates with the backend over REST.
 
-| Planned endpoint      | Method | Purpose                                      |
-| --------------------- | ------ | -------------------------------------------- |
-| `/imports`            | `POST` | Upload CSV files or start a local import     |
-| `/imports/latest`     | `GET`  | Return the latest import summary             |
-| `/imports/:id`        | `GET`  | Return one import summary and issue sample   |
-| `/dashboard`          | `GET`  | Return dashboard KPIs for the active filters |
-| `/orders`             | `GET`  | Return order analysis                        |
-| `/delivery`           | `GET`  | Return delivery analysis                     |
-| `/sellers`            | `GET`  | Return seller comparison                     |
-| `/categories`         | `GET`  | Return category analysis                     |
-| `/reviews`            | `GET`  | Return review analysis                       |
-| `/reports/:reportKey` | `GET`  | Return a named decision-support report       |
-| `/exceptions`         | `GET`  | Return data-quality exception counts         |
+| Planned endpoint          | Method | Purpose                                      |
+| ------------------------- | ------ | -------------------------------------------- |
+| `/imports`                | `POST` | Upload CSV files or start a local import     |
+| `/imports/latest`         | `GET`  | Return the latest import summary             |
+| `/imports/:id`            | `GET`  | Return one import summary and issue sample   |
+| `/filters`                | `GET`  | Return analytical filter options             |
+| `/dashboard`              | `GET`  | Return dashboard KPIs for the active filters |
+| `/dashboard/overview`     | `GET`  | Return dashboard overview KPIs               |
+| `/dashboard/order-trends` | `GET`  | Return monthly order activity                |
+| `/orders`                 | `GET`  | Return order analysis                        |
+| `/analytics/orders`       | `GET`  | Alias for order analysis                     |
+| `/delivery`               | `GET`  | Return delivery analysis                     |
+| `/analytics/delivery`     | `GET`  | Alias for delivery analysis                  |
+| `/sellers`                | `GET`  | Return seller comparison                     |
+| `/analytics/sellers`      | `GET`  | Alias for seller comparison                  |
+| `/categories`             | `GET`  | Return category analysis                     |
+| `/analytics/products`     | `GET`  | Return product and category analysis         |
+| `/reviews`                | `GET`  | Return review analysis                       |
+| `/reports/:reportKey`     | `GET`  | Return a named decision-support report       |
+| `/exceptions`             | `GET`  | Return data-quality exception counts         |
 
 Analytical `GET` requests accept query parameters for purchase-date range, status, customer state, seller identifier, seller state and category, according to the view.
 

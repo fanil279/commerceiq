@@ -21,9 +21,11 @@ import {
     asNullableNumber,
     asNumber,
     echoFilters,
+    itemScopeSql,
     orderFilterSql,
     paginate,
     paginationSql,
+    reportingCategorySql,
     salesStatusSql,
     sortDirSql,
 } from './analytics-sql';
@@ -80,6 +82,30 @@ export class AnalyticsService {
         };
     }
 
+    async getDashboardOverview(query: AnalyticsQuery) {
+        const dashboard = await this.getDashboard(query);
+        return {
+            filters: dashboard.filters,
+            period: dashboard.period,
+            kpis: dashboard.kpis,
+            populations: dashboard.populations,
+            exclusions: dashboard.exclusions,
+        };
+    }
+
+    async getOrderTrends(query: AnalyticsQuery) {
+        await this.assertDataset();
+        const [orderTrend, period] = await Promise.all([
+            this.getOrderTrend(query),
+            this.getPeriod(),
+        ]);
+        return {
+            filters: echoFilters(query),
+            period,
+            orderTrend,
+        };
+    }
+
     async getDashboard(query: AnalyticsQuery): Promise<DashboardResponse> {
         await this.assertDataset();
         const filters = orderFilterSql(query);
@@ -126,7 +152,7 @@ export class AnalyticsService {
                     COUNT(DISTINCT o.order_id) AS delivered_sales_orders
                 FROM orders o
                 JOIN order_items i ON i.order_id = o.order_id
-                WHERE ${salesStatus} AND ${filters}
+                WHERE ${salesStatus} AND ${filters} AND ${itemScopeSql(query)}
             `),
             this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
                 SELECT
@@ -441,8 +467,11 @@ export class AnalyticsService {
         return {
             filters: echoFilters(query),
             period,
+            reviewRule:
+                'Category and product review scores use the latest order review. An order contributes once to each category or product it contains.',
             rows,
-            products,
+            products: products.rows,
+            pagination: paginate(products.totalRows, query),
         };
     }
 
@@ -676,7 +705,10 @@ export class AnalyticsService {
                     'Category merchandise value is summed from item rows joined to products.',
                     'Missing categories are labelled missing. Untranslated categories keep their source names.',
                 ],
-                exclusions: ['Payments and reviews are not joined into category totals.'],
+                exclusions: [
+                    'Payments are not joined into category totals.',
+                    'Category review scores use latest order reviews and count each order once per category.',
+                ],
                 summaries: [{ label: 'Categories', value: String(data.rows.length) }],
                 columns: [
                     { key: 'category', label: 'Category' },
@@ -873,6 +905,7 @@ export class AnalyticsService {
             ) reviews ON reviews.seller_id = i.seller_id
             WHERE ${salesStatus}
               AND ${orderFilterSql(query)}
+              AND ${itemScopeSql(query)}
               ${searchSql}
               ${sellerSql}
               ${stateSql}
@@ -908,32 +941,59 @@ export class AnalyticsService {
 
     private async getCategoryRows(query: AnalyticsQuery, limit?: number) {
         const categorySql = query.category
-            ? Prisma.sql`AND CASE
-                    WHEN p.product_category_name IS NULL THEN 'missing'
-                    ELSE COALESCE(t.product_category_name_english, p.product_category_name)
-                END = ${query.category}`
+            ? Prisma.sql`AND ${reportingCategorySql()} = ${query.category}`
             : Prisma.empty;
         const limitSql = limit ? Prisma.sql`LIMIT ${limit}` : Prisma.empty;
         const rows = await this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
             SELECT
-                CASE
-                    WHEN p.product_category_name IS NULL THEN 'missing'
-                    ELSE COALESCE(t.product_category_name_english, p.product_category_name)
-                END AS category,
-                COUNT(*) AS item_count,
-                COUNT(DISTINCT i.order_id) AS order_count,
-                SUM(i.price) AS merchandise_value,
-                SUM(i.freight_value) AS freight_value
-            FROM order_items i
-            JOIN orders o ON o.order_id = i.order_id
-            JOIN products p ON p.product_id = i.product_id
-            LEFT JOIN product_category_translations t
-              ON t.product_category_name = p.product_category_name
-            WHERE ${salesStatusSql(query)}
-              AND ${orderFilterSql(query)}
-              ${categorySql}
-            GROUP BY 1
-            ORDER BY merchandise_value DESC, category ASC
+                sales.category,
+                sales.item_count,
+                sales.order_count,
+                sales.merchandise_value,
+                sales.freight_value,
+                reviews.review_score,
+                COALESCE(reviews.scored_orders, 0) AS scored_orders
+            FROM (
+                SELECT
+                    ${reportingCategorySql()} AS category,
+                    COUNT(*) AS item_count,
+                    COUNT(DISTINCT i.order_id) AS order_count,
+                    SUM(i.price) AS merchandise_value,
+                    SUM(i.freight_value) AS freight_value
+                FROM order_items i
+                JOIN orders o ON o.order_id = i.order_id
+                JOIN products p ON p.product_id = i.product_id
+                LEFT JOIN product_category_translations t
+                  ON t.product_category_name = p.product_category_name
+                WHERE ${salesStatusSql(query)}
+                  AND ${orderFilterSql(query)}
+                  AND ${itemScopeSql(query)}
+                  ${categorySql}
+                GROUP BY 1
+            ) sales
+            LEFT JOIN (
+                SELECT
+                    category_orders.category,
+                    AVG(r.review_score) AS review_score,
+                    COUNT(*) AS scored_orders
+                FROM (
+                    SELECT DISTINCT
+                        ${reportingCategorySql()} AS category,
+                        i.order_id
+                    FROM order_items i
+                    JOIN orders o ON o.order_id = i.order_id
+                    JOIN products p ON p.product_id = i.product_id
+                    LEFT JOIN product_category_translations t
+                      ON t.product_category_name = p.product_category_name
+                    WHERE ${salesStatusSql(query)}
+                      AND ${orderFilterSql(query)}
+                      AND ${itemScopeSql(query)}
+                      ${categorySql}
+                ) category_orders
+                JOIN order_review_scores r ON r.order_id = category_orders.order_id
+                GROUP BY category_orders.category
+            ) reviews ON reviews.category = sales.category
+            ORDER BY sales.merchandise_value DESC, sales.category ASC
             ${limitSql}
         `);
         return rows.map((row) => ({
@@ -942,49 +1002,90 @@ export class AnalyticsService {
             orderCount: asNumber(row.order_count),
             merchandiseValue: asNumber(row.merchandise_value),
             freightValue: asNumber(row.freight_value),
+            reviewScore: asNullableNumber(row.review_score),
+            scoredOrders: asNumber(row.scored_orders),
         }));
     }
 
     private async getProductRows(query: AnalyticsQuery) {
         const categorySql = query.category
-            ? Prisma.sql`AND CASE
-                    WHEN p.product_category_name IS NULL THEN 'missing'
-                    ELSE COALESCE(t.product_category_name_english, p.product_category_name)
-                END = ${query.category}`
+            ? Prisma.sql`AND ${reportingCategorySql()} = ${query.category}`
             : Prisma.empty;
         const searchSql = query.search
             ? Prisma.sql`AND i.product_id ILIKE ${`%${query.search}%`}`
             : Prisma.empty;
-        const rows = await this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
+        const grouped = Prisma.sql`
             SELECT
-                i.product_id,
-                CASE
-                    WHEN p.product_category_name IS NULL THEN 'missing'
-                    ELSE COALESCE(t.product_category_name_english, p.product_category_name)
-                END AS category,
-                COUNT(*) AS item_count,
-                COUNT(DISTINCT i.order_id) AS order_count,
-                SUM(i.price) AS merchandise_value
-            FROM order_items i
-            JOIN orders o ON o.order_id = i.order_id
-            JOIN products p ON p.product_id = i.product_id
-            LEFT JOIN product_category_translations t
-              ON t.product_category_name = p.product_category_name
-            WHERE ${salesStatusSql(query)}
-              AND ${orderFilterSql(query)}
-              ${categorySql}
-              ${searchSql}
-            GROUP BY i.product_id, 2
-            ORDER BY merchandise_value DESC, i.product_id ASC
-            LIMIT 25
-        `);
-        return rows.map((row) => ({
-            productId: String(row.product_id),
-            category: String(row.category),
-            itemCount: asNumber(row.item_count),
-            orderCount: asNumber(row.order_count),
-            merchandiseValue: asNumber(row.merchandise_value),
-        }));
+                sales.product_id,
+                sales.category,
+                sales.item_count,
+                sales.order_count,
+                sales.merchandise_value,
+                reviews.review_score,
+                COALESCE(reviews.scored_orders, 0) AS scored_orders
+            FROM (
+                SELECT
+                    i.product_id,
+                    ${reportingCategorySql()} AS category,
+                    COUNT(*) AS item_count,
+                    COUNT(DISTINCT i.order_id) AS order_count,
+                    SUM(i.price) AS merchandise_value
+                FROM order_items i
+                JOIN orders o ON o.order_id = i.order_id
+                JOIN products p ON p.product_id = i.product_id
+                LEFT JOIN product_category_translations t
+                  ON t.product_category_name = p.product_category_name
+                WHERE ${salesStatusSql(query)}
+                  AND ${orderFilterSql(query)}
+                  AND ${itemScopeSql(query)}
+                  ${categorySql}
+                  ${searchSql}
+                GROUP BY i.product_id, 2
+            ) sales
+            LEFT JOIN (
+                SELECT
+                    product_orders.product_id,
+                    AVG(r.review_score) AS review_score,
+                    COUNT(*) AS scored_orders
+                FROM (
+                    SELECT DISTINCT i.product_id, i.order_id
+                    FROM order_items i
+                    JOIN orders o ON o.order_id = i.order_id
+                    JOIN products p ON p.product_id = i.product_id
+                    LEFT JOIN product_category_translations t
+                      ON t.product_category_name = p.product_category_name
+                    WHERE ${salesStatusSql(query)}
+                      AND ${orderFilterSql(query)}
+                      AND ${itemScopeSql(query)}
+                      ${categorySql}
+                      ${searchSql}
+                ) product_orders
+                JOIN order_review_scores r ON r.order_id = product_orders.order_id
+                GROUP BY product_orders.product_id
+            ) reviews ON reviews.product_id = sales.product_id
+        `;
+        const [total, rows] = await Promise.all([
+            this.prisma.$queryRaw<Array<{ total: unknown }>>(
+                Prisma.sql`SELECT COUNT(*) AS total FROM (${grouped}) product_rows`,
+            ),
+            this.prisma.$queryRaw<Array<Record<string, unknown>>>(Prisma.sql`
+                SELECT * FROM (${grouped}) product_rows
+                ORDER BY merchandise_value DESC, product_id ASC
+                ${paginationSql(query)}
+            `),
+        ]);
+        return {
+            totalRows: asNumber(total[0]?.total),
+            rows: rows.map((row) => ({
+                productId: String(row.product_id),
+                category: String(row.category),
+                itemCount: asNumber(row.item_count),
+                orderCount: asNumber(row.order_count),
+                merchandiseValue: asNumber(row.merchandise_value),
+                reviewScore: asNullableNumber(row.review_score),
+                scoredOrders: asNumber(row.scored_orders),
+            })),
+        };
     }
 }
 
