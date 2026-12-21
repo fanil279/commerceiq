@@ -1,0 +1,3368 @@
+{
+    "generatedAt": "2026-12-21T06:03:22.703Z",
+    "rawDirectory": "data/raw/olist",
+    "fileCount": 9,
+    "files": [
+        {
+            "fileName": "olist_customers_dataset.csv",
+            "recordCount": 99441,
+            "columnCount": 5,
+            "columns": [
+                "customer_id",
+                "customer_unique_id",
+                "customer_zip_code_prefix",
+                "customer_city",
+                "customer_state"
+            ],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "customer_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 99441,
+                    "unique": true,
+                    "min": "00012a2ce6f8dcda20d059ce98491703",
+                    "max": "ffffe8b65bbe3087b653a978c870db99",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "06b8999e2fba1a1fbc88172c00ba8bc7",
+                        "18955e83d337fd6b2def6b18a428ac77",
+                        "4e7b3e00288586ebd08712fdd0374a03",
+                        "b2b6027bc5c5109e529d4dc6358b12c3",
+                        "4f2d8ab171c80ec8364f7c12e35b23ad"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "06b8999e2fba1a1fbc88172c00ba8bc7",
+                            "count": 1
+                        },
+                        {
+                            "value": "18955e83d337fd6b2def6b18a428ac77",
+                            "count": 1
+                        },
+                        {
+                            "value": "4e7b3e00288586ebd08712fdd0374a03",
+                            "count": 1
+                        },
+                        {
+                            "value": "b2b6027bc5c5109e529d4dc6358b12c3",
+                            "count": 1
+                        },
+                        {
+                            "value": "4f2d8ab171c80ec8364f7c12e35b23ad",
+                            "count": 1
+                        },
+                        {
+                            "value": "879864dab9bc3047522c92c82e1212b8",
+                            "count": 1
+                        },
+                        {
+                            "value": "fd826e7cf63160e536e0908c76c3f441",
+                            "count": 1
+                        },
+                        {
+                            "value": "5e274e7a0c3809e14aba7ad5aae0d407",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "customer_unique_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 96096,
+                    "unique": false,
+                    "min": "0000366f3b9a7992bf8c76cfdf3221e2",
+                    "max": "ffffd2657e2aad2907e67c3e9daecbeb",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "8d50f5eadf50201ccdcedfb9e2ac8455",
+                        "3e43e6105506432c953e165fb2acf44c",
+                        "1b6c7548a2a1f9037c1fd3ddfed95f33",
+                        "6469f99c1f9dfae7733b25662e7f1782",
+                        "ca77025e7201e3b30c44b472ff346268"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "8d50f5eadf50201ccdcedfb9e2ac8455",
+                            "count": 17
+                        },
+                        {
+                            "value": "3e43e6105506432c953e165fb2acf44c",
+                            "count": 9
+                        },
+                        {
+                            "value": "1b6c7548a2a1f9037c1fd3ddfed95f33",
+                            "count": 7
+                        },
+                        {
+                            "value": "6469f99c1f9dfae7733b25662e7f1782",
+                            "count": 7
+                        },
+                        {
+                            "value": "ca77025e7201e3b30c44b472ff346268",
+                            "count": 7
+                        },
+                        {
+                            "value": "47c1a3033b8b77b3ab6e109eb4d5fdf3",
+                            "count": 6
+                        },
+                        {
+                            "value": "dc813062e0fc23409cd255f7f53c7074",
+                            "count": 6
+                        },
+                        {
+                            "value": "63cfc61cee11cbe306bff5857d00bfe4",
+                            "count": 6
+                        }
+                    ]
+                },
+                {
+                    "name": "customer_zip_code_prefix",
+                    "inferredType": "integer",
+                    "missingCount": 0,
+                    "distinctCount": 14994,
+                    "unique": false,
+                    "min": "01003",
+                    "max": "99990",
+                    "numericMin": 1003,
+                    "numericMax": 99990,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["22790", "24220", "22793", "24230", "22775"],
+                    "topValues": [
+                        {
+                            "value": "22790",
+                            "count": 142
+                        },
+                        {
+                            "value": "24220",
+                            "count": 124
+                        },
+                        {
+                            "value": "22793",
+                            "count": 121
+                        },
+                        {
+                            "value": "24230",
+                            "count": 117
+                        },
+                        {
+                            "value": "22775",
+                            "count": 110
+                        },
+                        {
+                            "value": "29101",
+                            "count": 101
+                        },
+                        {
+                            "value": "13212",
+                            "count": 95
+                        },
+                        {
+                            "value": "35162",
+                            "count": 93
+                        }
+                    ]
+                },
+                {
+                    "name": "customer_city",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 4119,
+                    "unique": false,
+                    "min": "abadia dos dourados",
+                    "max": "zortea",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "sao paulo",
+                        "rio de janeiro",
+                        "belo horizonte",
+                        "brasilia",
+                        "curitiba"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "sao paulo",
+                            "count": 15540
+                        },
+                        {
+                            "value": "rio de janeiro",
+                            "count": 6882
+                        },
+                        {
+                            "value": "belo horizonte",
+                            "count": 2773
+                        },
+                        {
+                            "value": "brasilia",
+                            "count": 2131
+                        },
+                        {
+                            "value": "curitiba",
+                            "count": 1521
+                        },
+                        {
+                            "value": "campinas",
+                            "count": 1444
+                        },
+                        {
+                            "value": "porto alegre",
+                            "count": 1379
+                        },
+                        {
+                            "value": "salvador",
+                            "count": 1245
+                        }
+                    ]
+                },
+                {
+                    "name": "customer_state",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 27,
+                    "unique": false,
+                    "min": "AC",
+                    "max": "TO",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["SP", "RJ", "MG", "RS", "PR"],
+                    "topValues": [
+                        {
+                            "value": "SP",
+                            "count": 41746
+                        },
+                        {
+                            "value": "RJ",
+                            "count": 12852
+                        },
+                        {
+                            "value": "MG",
+                            "count": 11635
+                        },
+                        {
+                            "value": "RS",
+                            "count": 5466
+                        },
+                        {
+                            "value": "PR",
+                            "count": 5045
+                        },
+                        {
+                            "value": "SC",
+                            "count": 3637
+                        },
+                        {
+                            "value": "BA",
+                            "count": 3380
+                        },
+                        {
+                            "value": "DF",
+                            "count": 2140
+                        },
+                        {
+                            "value": "ES",
+                            "count": 2033
+                        },
+                        {
+                            "value": "GO",
+                            "count": 2020
+                        },
+                        {
+                            "value": "PE",
+                            "count": 1652
+                        },
+                        {
+                            "value": "CE",
+                            "count": 1336
+                        },
+                        {
+                            "value": "PA",
+                            "count": 975
+                        },
+                        {
+                            "value": "MT",
+                            "count": 907
+                        },
+                        {
+                            "value": "MA",
+                            "count": 747
+                        },
+                        {
+                            "value": "MS",
+                            "count": 715
+                        },
+                        {
+                            "value": "PB",
+                            "count": 536
+                        },
+                        {
+                            "value": "PI",
+                            "count": 495
+                        },
+                        {
+                            "value": "RN",
+                            "count": 485
+                        },
+                        {
+                            "value": "AL",
+                            "count": 413
+                        },
+                        {
+                            "value": "SE",
+                            "count": 350
+                        },
+                        {
+                            "value": "TO",
+                            "count": 280
+                        },
+                        {
+                            "value": "RO",
+                            "count": 253
+                        },
+                        {
+                            "value": "AM",
+                            "count": 148
+                        },
+                        {
+                            "value": "AC",
+                            "count": 81
+                        }
+                    ]
+                }
+            ],
+            "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2"
+        },
+        {
+            "fileName": "olist_geolocation_dataset.csv",
+            "recordCount": 1000163,
+            "columnCount": 5,
+            "columns": [
+                "geolocation_zip_code_prefix",
+                "geolocation_lat",
+                "geolocation_lng",
+                "geolocation_city",
+                "geolocation_state"
+            ],
+            "duplicateRowCount": 261831,
+            "columnProfiles": [
+                {
+                    "name": "geolocation_zip_code_prefix",
+                    "inferredType": "integer",
+                    "missingCount": 0,
+                    "distinctCount": 19015,
+                    "unique": false,
+                    "min": "01001",
+                    "max": "99990",
+                    "numericMin": 1001,
+                    "numericMax": 99990,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["24220", "24230", "38400", "35500", "11680"],
+                    "topValues": [
+                        {
+                            "value": "24220",
+                            "count": 1146
+                        },
+                        {
+                            "value": "24230",
+                            "count": 1102
+                        },
+                        {
+                            "value": "38400",
+                            "count": 965
+                        },
+                        {
+                            "value": "35500",
+                            "count": 907
+                        },
+                        {
+                            "value": "11680",
+                            "count": 879
+                        },
+                        {
+                            "value": "22631",
+                            "count": 832
+                        },
+                        {
+                            "value": "30140",
+                            "count": 810
+                        },
+                        {
+                            "value": "11740",
+                            "count": 788
+                        }
+                    ]
+                },
+                {
+                    "name": "geolocation_lat",
+                    "inferredType": "numeric",
+                    "missingCount": 0,
+                    "distinctCount": 717372,
+                    "unique": false,
+                    "min": "-0.00004367379244740171",
+                    "max": "45.06593318269697",
+                    "numericMin": -36.6053744107061,
+                    "numericMax": 45.06593318269697,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "-27.102098999999946",
+                        "-23.495901469908656",
+                        "-23.506049208479613",
+                        "-23.490617505282753",
+                        "-23.00551425914832"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "-27.102098999999946",
+                            "count": 314
+                        },
+                        {
+                            "value": "-23.495901469908656",
+                            "count": 190
+                        },
+                        {
+                            "value": "-23.506049208479613",
+                            "count": 141
+                        },
+                        {
+                            "value": "-23.490617505282753",
+                            "count": 127
+                        },
+                        {
+                            "value": "-23.00551425914832",
+                            "count": 102
+                        },
+                        {
+                            "value": "-23.004582245036413",
+                            "count": 89
+                        },
+                        {
+                            "value": "-22.965905556986495",
+                            "count": 89
+                        },
+                        {
+                            "value": "-15.841450954140923",
+                            "count": 85
+                        }
+                    ]
+                },
+                {
+                    "name": "geolocation_lng",
+                    "inferredType": "numeric",
+                    "missingCount": 0,
+                    "distinctCount": 717615,
+                    "unique": false,
+                    "min": "-101.46676644931476",
+                    "max": "9.341527629906514",
+                    "numericMin": -101.46676644931476,
+                    "numericMax": 121.10539381057764,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "-48.62961349999995",
+                        "-46.87468669635919",
+                        "-46.71737739541604",
+                        "-46.86900366603934",
+                        "-43.37596441256672"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "-48.62961349999995",
+                            "count": 314
+                        },
+                        {
+                            "value": "-46.87468669635919",
+                            "count": 190
+                        },
+                        {
+                            "value": "-46.71737739541604",
+                            "count": 141
+                        },
+                        {
+                            "value": "-46.86900366603934",
+                            "count": 127
+                        },
+                        {
+                            "value": "-43.37596441256672",
+                            "count": 102
+                        },
+                        {
+                            "value": "-46.54629394463038",
+                            "count": 91
+                        },
+                        {
+                            "value": "-43.319899315692446",
+                            "count": 89
+                        },
+                        {
+                            "value": "-43.38999869671641",
+                            "count": 89
+                        }
+                    ]
+                },
+                {
+                    "name": "geolocation_city",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 8011,
+                    "unique": false,
+                    "min": "* cidade",
+                    "max": "óleo",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "sao paulo",
+                        "rio de janeiro",
+                        "belo horizonte",
+                        "são paulo",
+                        "curitiba"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "sao paulo",
+                            "count": 135800
+                        },
+                        {
+                            "value": "rio de janeiro",
+                            "count": 62151
+                        },
+                        {
+                            "value": "belo horizonte",
+                            "count": 27805
+                        },
+                        {
+                            "value": "são paulo",
+                            "count": 24918
+                        },
+                        {
+                            "value": "curitiba",
+                            "count": 16593
+                        },
+                        {
+                            "value": "porto alegre",
+                            "count": 13521
+                        },
+                        {
+                            "value": "salvador",
+                            "count": 11865
+                        },
+                        {
+                            "value": "guarulhos",
+                            "count": 11340
+                        }
+                    ]
+                },
+                {
+                    "name": "geolocation_state",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 27,
+                    "unique": false,
+                    "min": "AC",
+                    "max": "TO",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["SP", "MG", "RJ", "RS", "PR"],
+                    "topValues": [
+                        {
+                            "value": "SP",
+                            "count": 404268
+                        },
+                        {
+                            "value": "MG",
+                            "count": 126336
+                        },
+                        {
+                            "value": "RJ",
+                            "count": 121169
+                        },
+                        {
+                            "value": "RS",
+                            "count": 61851
+                        },
+                        {
+                            "value": "PR",
+                            "count": 57859
+                        },
+                        {
+                            "value": "SC",
+                            "count": 38328
+                        },
+                        {
+                            "value": "BA",
+                            "count": 36045
+                        },
+                        {
+                            "value": "GO",
+                            "count": 20139
+                        },
+                        {
+                            "value": "ES",
+                            "count": 16748
+                        },
+                        {
+                            "value": "PE",
+                            "count": 16432
+                        },
+                        {
+                            "value": "DF",
+                            "count": 12986
+                        },
+                        {
+                            "value": "MT",
+                            "count": 12031
+                        },
+                        {
+                            "value": "CE",
+                            "count": 11674
+                        },
+                        {
+                            "value": "PA",
+                            "count": 10853
+                        },
+                        {
+                            "value": "MS",
+                            "count": 10431
+                        },
+                        {
+                            "value": "MA",
+                            "count": 7853
+                        },
+                        {
+                            "value": "PB",
+                            "count": 5538
+                        },
+                        {
+                            "value": "RN",
+                            "count": 5041
+                        },
+                        {
+                            "value": "PI",
+                            "count": 4549
+                        },
+                        {
+                            "value": "AL",
+                            "count": 4183
+                        },
+                        {
+                            "value": "TO",
+                            "count": 3576
+                        },
+                        {
+                            "value": "SE",
+                            "count": 3563
+                        },
+                        {
+                            "value": "RO",
+                            "count": 3478
+                        },
+                        {
+                            "value": "AM",
+                            "count": 2432
+                        },
+                        {
+                            "value": "AC",
+                            "count": 1301
+                        }
+                    ]
+                }
+            ],
+            "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6"
+        },
+        {
+            "fileName": "olist_order_items_dataset.csv",
+            "recordCount": 112650,
+            "columnCount": 7,
+            "columns": [
+                "order_id",
+                "order_item_id",
+                "product_id",
+                "seller_id",
+                "shipping_limit_date",
+                "price",
+                "freight_value"
+            ],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "order_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 98666,
+                    "unique": false,
+                    "min": "00010242fe8c5a6d1ba2dd792cb16214",
+                    "max": "fffe41c64501cc87c801fd61db3f6244",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "8272b63d03f5f79c56e9e4120aec44ef",
+                        "1b15974a0141d54e36626dca3fdc731a",
+                        "ab14fdcfbe524636d65ee38360e22ce8",
+                        "428a2f660dc84138d969ccd69a0ab6d5",
+                        "9ef13efd6949e4573a18964dd1bbe7f5"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "8272b63d03f5f79c56e9e4120aec44ef",
+                            "count": 21
+                        },
+                        {
+                            "value": "1b15974a0141d54e36626dca3fdc731a",
+                            "count": 20
+                        },
+                        {
+                            "value": "ab14fdcfbe524636d65ee38360e22ce8",
+                            "count": 20
+                        },
+                        {
+                            "value": "428a2f660dc84138d969ccd69a0ab6d5",
+                            "count": 15
+                        },
+                        {
+                            "value": "9ef13efd6949e4573a18964dd1bbe7f5",
+                            "count": 15
+                        },
+                        {
+                            "value": "73c8ab38f07dc94389065f7eba4f297a",
+                            "count": 14
+                        },
+                        {
+                            "value": "9bdc4d4c71aa1de4606060929dee888c",
+                            "count": 14
+                        },
+                        {
+                            "value": "37ee401157a3a0b28c9c6d0ed8c3b24b",
+                            "count": 13
+                        }
+                    ]
+                },
+                {
+                    "name": "order_item_id",
+                    "inferredType": "integer",
+                    "missingCount": 0,
+                    "distinctCount": 21,
+                    "unique": false,
+                    "min": "1",
+                    "max": "9",
+                    "numericMin": 1,
+                    "numericMax": 21,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["1", "2", "3", "4", "5"],
+                    "topValues": [
+                        {
+                            "value": "1",
+                            "count": 98666
+                        },
+                        {
+                            "value": "2",
+                            "count": 9803
+                        },
+                        {
+                            "value": "3",
+                            "count": 2287
+                        },
+                        {
+                            "value": "4",
+                            "count": 965
+                        },
+                        {
+                            "value": "5",
+                            "count": 460
+                        },
+                        {
+                            "value": "6",
+                            "count": 256
+                        },
+                        {
+                            "value": "7",
+                            "count": 58
+                        },
+                        {
+                            "value": "8",
+                            "count": 36
+                        },
+                        {
+                            "value": "9",
+                            "count": 28
+                        },
+                        {
+                            "value": "10",
+                            "count": 25
+                        },
+                        {
+                            "value": "11",
+                            "count": 17
+                        },
+                        {
+                            "value": "12",
+                            "count": 13
+                        },
+                        {
+                            "value": "13",
+                            "count": 8
+                        },
+                        {
+                            "value": "14",
+                            "count": 7
+                        },
+                        {
+                            "value": "15",
+                            "count": 5
+                        },
+                        {
+                            "value": "16",
+                            "count": 3
+                        },
+                        {
+                            "value": "17",
+                            "count": 3
+                        },
+                        {
+                            "value": "18",
+                            "count": 3
+                        },
+                        {
+                            "value": "19",
+                            "count": 3
+                        },
+                        {
+                            "value": "20",
+                            "count": 3
+                        },
+                        {
+                            "value": "21",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "product_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 32951,
+                    "unique": false,
+                    "min": "00066f42aeeb9f3007548bb9d3f33c38",
+                    "max": "fffe9eeff12fcbd74a2f2b007dde0c58",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "aca2eb7d00ea1a7b8ebd4e68314663af",
+                        "99a4788cb24856965c36a24e339b6058",
+                        "422879e10f46682990de24d770e7f83d",
+                        "389d119b48cf3043d311335e499d9c6b",
+                        "368c6c730842d78016ad823897a372db"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "aca2eb7d00ea1a7b8ebd4e68314663af",
+                            "count": 527
+                        },
+                        {
+                            "value": "99a4788cb24856965c36a24e339b6058",
+                            "count": 488
+                        },
+                        {
+                            "value": "422879e10f46682990de24d770e7f83d",
+                            "count": 484
+                        },
+                        {
+                            "value": "389d119b48cf3043d311335e499d9c6b",
+                            "count": 392
+                        },
+                        {
+                            "value": "368c6c730842d78016ad823897a372db",
+                            "count": 388
+                        },
+                        {
+                            "value": "53759a2ecddad2bb87a079a1f1519f73",
+                            "count": 373
+                        },
+                        {
+                            "value": "d1c427060a0f73f6b889a5c7c61f2ac4",
+                            "count": 343
+                        },
+                        {
+                            "value": "53b36df67ebb7c41585e8d54d6772e08",
+                            "count": 323
+                        }
+                    ]
+                },
+                {
+                    "name": "seller_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 3095,
+                    "unique": false,
+                    "min": "0015a82c2db000af6aaaf3ae2ecb0532",
+                    "max": "ffff564a4f9085cd26170f4732393726",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "6560211a19b47992c3666cc44a7e94c0",
+                        "4a3ca9315b744ce9f8e9374361493884",
+                        "1f50f920176fa81dab994f9023523100",
+                        "cc419e0650a3c5ba77189a1882b7556a",
+                        "da8622b14eb17ae2831f4ac5b9dab84a"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "6560211a19b47992c3666cc44a7e94c0",
+                            "count": 2033
+                        },
+                        {
+                            "value": "4a3ca9315b744ce9f8e9374361493884",
+                            "count": 1987
+                        },
+                        {
+                            "value": "1f50f920176fa81dab994f9023523100",
+                            "count": 1931
+                        },
+                        {
+                            "value": "cc419e0650a3c5ba77189a1882b7556a",
+                            "count": 1775
+                        },
+                        {
+                            "value": "da8622b14eb17ae2831f4ac5b9dab84a",
+                            "count": 1551
+                        },
+                        {
+                            "value": "955fee9216a65b617aa5c0531780ce60",
+                            "count": 1499
+                        },
+                        {
+                            "value": "1025f0e2d44d7041d6cf58b6550e0bfa",
+                            "count": 1428
+                        },
+                        {
+                            "value": "7c67e1448b00f6e969d365cea6b010ab",
+                            "count": 1364
+                        }
+                    ]
+                },
+                {
+                    "name": "shipping_limit_date",
+                    "inferredType": "timestamp",
+                    "missingCount": 0,
+                    "distinctCount": 93318,
+                    "unique": false,
+                    "min": "2016-09-19 00:15:34",
+                    "max": "2020-04-09 22:35:08",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2018-03-01 02:50:48",
+                        "2017-07-21 18:25:23",
+                        "2017-08-30 14:30:23",
+                        "2017-11-30 10:30:51",
+                        "2017-12-21 02:30:41"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2018-03-01 02:50:48",
+                            "count": 21
+                        },
+                        {
+                            "value": "2017-07-21 18:25:23",
+                            "count": 21
+                        },
+                        {
+                            "value": "2017-08-30 14:30:23",
+                            "count": 20
+                        },
+                        {
+                            "value": "2017-11-30 10:30:51",
+                            "count": 15
+                        },
+                        {
+                            "value": "2017-12-21 02:30:41",
+                            "count": 15
+                        },
+                        {
+                            "value": "2017-02-03 21:44:49",
+                            "count": 15
+                        },
+                        {
+                            "value": "2018-02-28 11:48:12",
+                            "count": 14
+                        },
+                        {
+                            "value": "2018-04-19 02:30:52",
+                            "count": 13
+                        }
+                    ]
+                },
+                {
+                    "name": "price",
+                    "inferredType": "numeric",
+                    "missingCount": 0,
+                    "distinctCount": 5968,
+                    "unique": false,
+                    "min": "0.85",
+                    "max": "999.99",
+                    "numericMin": 0.85,
+                    "numericMax": 6735,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["59.90", "69.90", "49.90", "89.90", "99.90"],
+                    "topValues": [
+                        {
+                            "value": "59.90",
+                            "count": 2481
+                        },
+                        {
+                            "value": "69.90",
+                            "count": 1987
+                        },
+                        {
+                            "value": "49.90",
+                            "count": 1953
+                        },
+                        {
+                            "value": "89.90",
+                            "count": 1548
+                        },
+                        {
+                            "value": "99.90",
+                            "count": 1432
+                        },
+                        {
+                            "value": "39.90",
+                            "count": 1339
+                        },
+                        {
+                            "value": "29.90",
+                            "count": 1318
+                        },
+                        {
+                            "value": "79.90",
+                            "count": 1214
+                        }
+                    ]
+                },
+                {
+                    "name": "freight_value",
+                    "inferredType": "numeric",
+                    "missingCount": 0,
+                    "distinctCount": 6999,
+                    "unique": false,
+                    "min": "0.00",
+                    "max": "99.97",
+                    "numericMin": 0,
+                    "numericMax": 409.68,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["15.10", "7.78", "14.10", "11.85", "18.23"],
+                    "topValues": [
+                        {
+                            "value": "15.10",
+                            "count": 3707
+                        },
+                        {
+                            "value": "7.78",
+                            "count": 2262
+                        },
+                        {
+                            "value": "14.10",
+                            "count": 1875
+                        },
+                        {
+                            "value": "11.85",
+                            "count": 1846
+                        },
+                        {
+                            "value": "18.23",
+                            "count": 1575
+                        },
+                        {
+                            "value": "7.39",
+                            "count": 1521
+                        },
+                        {
+                            "value": "16.11",
+                            "count": 1152
+                        },
+                        {
+                            "value": "15.23",
+                            "count": 1010
+                        }
+                    ]
+                }
+            ],
+            "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279"
+        },
+        {
+            "fileName": "olist_order_payments_dataset.csv",
+            "recordCount": 103886,
+            "columnCount": 5,
+            "columns": [
+                "order_id",
+                "payment_sequential",
+                "payment_type",
+                "payment_installments",
+                "payment_value"
+            ],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "order_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 99440,
+                    "unique": false,
+                    "min": "00010242fe8c5a6d1ba2dd792cb16214",
+                    "max": "fffe41c64501cc87c801fd61db3f6244",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "fa65dad1b0e818e3ccc5cb0e39231352",
+                        "ccf804e764ed5650cd8759557269dc13",
+                        "285c2e15bebd4ac83635ccc563dc71f4",
+                        "895ab968e7bb0d5659d16cd74cd1650c",
+                        "ee9ca989fc93ba09a6eddc250ce01742"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "fa65dad1b0e818e3ccc5cb0e39231352",
+                            "count": 29
+                        },
+                        {
+                            "value": "ccf804e764ed5650cd8759557269dc13",
+                            "count": 26
+                        },
+                        {
+                            "value": "285c2e15bebd4ac83635ccc563dc71f4",
+                            "count": 22
+                        },
+                        {
+                            "value": "895ab968e7bb0d5659d16cd74cd1650c",
+                            "count": 21
+                        },
+                        {
+                            "value": "ee9ca989fc93ba09a6eddc250ce01742",
+                            "count": 19
+                        },
+                        {
+                            "value": "fedcd9f7ccdc8cba3a18defedd1a5547",
+                            "count": 19
+                        },
+                        {
+                            "value": "21577126c19bf11a0b91592e5844ba78",
+                            "count": 15
+                        },
+                        {
+                            "value": "4bfcba9e084f46c8e3cb49b0fa6e6159",
+                            "count": 15
+                        }
+                    ]
+                },
+                {
+                    "name": "payment_sequential",
+                    "inferredType": "integer",
+                    "missingCount": 0,
+                    "distinctCount": 29,
+                    "unique": false,
+                    "min": "1",
+                    "max": "9",
+                    "numericMin": 1,
+                    "numericMax": 29,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["1", "2", "3", "4", "5"],
+                    "topValues": [
+                        {
+                            "value": "1",
+                            "count": 99360
+                        },
+                        {
+                            "value": "2",
+                            "count": 3039
+                        },
+                        {
+                            "value": "3",
+                            "count": 581
+                        },
+                        {
+                            "value": "4",
+                            "count": 278
+                        },
+                        {
+                            "value": "5",
+                            "count": 170
+                        },
+                        {
+                            "value": "6",
+                            "count": 118
+                        },
+                        {
+                            "value": "7",
+                            "count": 82
+                        },
+                        {
+                            "value": "8",
+                            "count": 54
+                        }
+                    ]
+                },
+                {
+                    "name": "payment_type",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 5,
+                    "unique": false,
+                    "min": "boleto",
+                    "max": "voucher",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "credit_card",
+                        "boleto",
+                        "voucher",
+                        "debit_card",
+                        "not_defined"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "credit_card",
+                            "count": 76795
+                        },
+                        {
+                            "value": "boleto",
+                            "count": 19784
+                        },
+                        {
+                            "value": "voucher",
+                            "count": 5775
+                        },
+                        {
+                            "value": "debit_card",
+                            "count": 1529
+                        },
+                        {
+                            "value": "not_defined",
+                            "count": 3
+                        }
+                    ]
+                },
+                {
+                    "name": "payment_installments",
+                    "inferredType": "integer",
+                    "missingCount": 0,
+                    "distinctCount": 24,
+                    "unique": false,
+                    "min": "0",
+                    "max": "9",
+                    "numericMin": 0,
+                    "numericMax": 24,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["1", "2", "3", "4", "10"],
+                    "topValues": [
+                        {
+                            "value": "1",
+                            "count": 52546
+                        },
+                        {
+                            "value": "2",
+                            "count": 12413
+                        },
+                        {
+                            "value": "3",
+                            "count": 10461
+                        },
+                        {
+                            "value": "4",
+                            "count": 7098
+                        },
+                        {
+                            "value": "10",
+                            "count": 5328
+                        },
+                        {
+                            "value": "5",
+                            "count": 5239
+                        },
+                        {
+                            "value": "8",
+                            "count": 4268
+                        },
+                        {
+                            "value": "6",
+                            "count": 3920
+                        },
+                        {
+                            "value": "7",
+                            "count": 1626
+                        },
+                        {
+                            "value": "9",
+                            "count": 644
+                        },
+                        {
+                            "value": "12",
+                            "count": 133
+                        },
+                        {
+                            "value": "15",
+                            "count": 74
+                        },
+                        {
+                            "value": "18",
+                            "count": 27
+                        },
+                        {
+                            "value": "11",
+                            "count": 23
+                        },
+                        {
+                            "value": "24",
+                            "count": 18
+                        },
+                        {
+                            "value": "20",
+                            "count": 17
+                        },
+                        {
+                            "value": "13",
+                            "count": 16
+                        },
+                        {
+                            "value": "14",
+                            "count": 15
+                        },
+                        {
+                            "value": "17",
+                            "count": 8
+                        },
+                        {
+                            "value": "16",
+                            "count": 5
+                        },
+                        {
+                            "value": "21",
+                            "count": 3
+                        },
+                        {
+                            "value": "0",
+                            "count": 2
+                        },
+                        {
+                            "value": "22",
+                            "count": 1
+                        },
+                        {
+                            "value": "23",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "payment_value",
+                    "inferredType": "numeric",
+                    "missingCount": 0,
+                    "distinctCount": 29077,
+                    "unique": false,
+                    "min": "0.00",
+                    "max": "999.68",
+                    "numericMin": 0,
+                    "numericMax": 13664.08,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["50.00", "20.00", "100.00", "77.57", "35.00"],
+                    "topValues": [
+                        {
+                            "value": "50.00",
+                            "count": 324
+                        },
+                        {
+                            "value": "20.00",
+                            "count": 274
+                        },
+                        {
+                            "value": "100.00",
+                            "count": 255
+                        },
+                        {
+                            "value": "77.57",
+                            "count": 250
+                        },
+                        {
+                            "value": "35.00",
+                            "count": 165
+                        },
+                        {
+                            "value": "73.34",
+                            "count": 160
+                        },
+                        {
+                            "value": "30.00",
+                            "count": 133
+                        },
+                        {
+                            "value": "116.94",
+                            "count": 131
+                        }
+                    ]
+                }
+            ],
+            "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0"
+        },
+        {
+            "fileName": "olist_order_reviews_dataset.csv",
+            "recordCount": 99224,
+            "columnCount": 7,
+            "columns": [
+                "review_id",
+                "order_id",
+                "review_score",
+                "review_comment_title",
+                "review_comment_message",
+                "review_creation_date",
+                "review_answer_timestamp"
+            ],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "review_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 98410,
+                    "unique": false,
+                    "min": "0001239bc1de2e33cb583967c2ca4c67",
+                    "max": "fffefe7a48d22f7b32046421062219d1",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "c444278834184f72b1484dfe47de7f97",
+                        "308316408775d1600dad81bd3184556d",
+                        "2d6ac45f859465b5c185274a1c929637",
+                        "3415c9f764e478409e8e0660ae816dd2",
+                        "4219a80ab469e3fc9901437b73da3f75"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "c444278834184f72b1484dfe47de7f97",
+                            "count": 3
+                        },
+                        {
+                            "value": "308316408775d1600dad81bd3184556d",
+                            "count": 3
+                        },
+                        {
+                            "value": "2d6ac45f859465b5c185274a1c929637",
+                            "count": 3
+                        },
+                        {
+                            "value": "3415c9f764e478409e8e0660ae816dd2",
+                            "count": 3
+                        },
+                        {
+                            "value": "4219a80ab469e3fc9901437b73da3f75",
+                            "count": 3
+                        },
+                        {
+                            "value": "e44840754f12fad2b8646712121b349a",
+                            "count": 3
+                        },
+                        {
+                            "value": "ddc52555ca27b0fe67d5255147682d2d",
+                            "count": 3
+                        },
+                        {
+                            "value": "7b606b0d57b078384f0b58eac1d41d78",
+                            "count": 3
+                        }
+                    ]
+                },
+                {
+                    "name": "order_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 98673,
+                    "unique": false,
+                    "min": "00010242fe8c5a6d1ba2dd792cb16214",
+                    "max": "fffe41c64501cc87c801fd61db3f6244",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "c88b1d1b157a9999ce368f218a407141",
+                        "df56136b8031ecd28e200bb18e6ddb2e",
+                        "03c939fd7fd3b38f8485a0f95798f1f6",
+                        "8e17072ec97ce29f0e1f111e598b0c85",
+                        "cf73e2cb1f4a9480ed70c154da3d954a"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "c88b1d1b157a9999ce368f218a407141",
+                            "count": 3
+                        },
+                        {
+                            "value": "df56136b8031ecd28e200bb18e6ddb2e",
+                            "count": 3
+                        },
+                        {
+                            "value": "03c939fd7fd3b38f8485a0f95798f1f6",
+                            "count": 3
+                        },
+                        {
+                            "value": "8e17072ec97ce29f0e1f111e598b0c85",
+                            "count": 3
+                        },
+                        {
+                            "value": "cf73e2cb1f4a9480ed70c154da3d954a",
+                            "count": 2
+                        },
+                        {
+                            "value": "169d7e0fd71d624d306f132acd791cbe",
+                            "count": 2
+                        },
+                        {
+                            "value": "1c308eca3f339414a92e518e2a2e5ee9",
+                            "count": 2
+                        },
+                        {
+                            "value": "2002ea16e75277eaa0b5d78632048540",
+                            "count": 2
+                        }
+                    ]
+                },
+                {
+                    "name": "review_score",
+                    "inferredType": "integer",
+                    "missingCount": 0,
+                    "distinctCount": 5,
+                    "unique": false,
+                    "min": "1",
+                    "max": "5",
+                    "numericMin": 1,
+                    "numericMax": 5,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["5", "4", "1", "3", "2"],
+                    "topValues": [
+                        {
+                            "value": "5",
+                            "count": 57328
+                        },
+                        {
+                            "value": "4",
+                            "count": 19142
+                        },
+                        {
+                            "value": "1",
+                            "count": 11424
+                        },
+                        {
+                            "value": "3",
+                            "count": 8179
+                        },
+                        {
+                            "value": "2",
+                            "count": 3151
+                        }
+                    ]
+                },
+                {
+                    "name": "review_comment_title",
+                    "inferredType": "string",
+                    "missingCount": 87658,
+                    "distinctCount": 4526,
+                    "unique": false,
+                    "min": " 10",
+                    "max": "🔟 ",
+                    "numericMin": 0,
+                    "numericMax": 10000000000000,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "Recomendo",
+                        "recomendo",
+                        "Bom",
+                        "super recomendo",
+                        "Excelente"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "Recomendo",
+                            "count": 423
+                        },
+                        {
+                            "value": "recomendo",
+                            "count": 345
+                        },
+                        {
+                            "value": "Bom",
+                            "count": 293
+                        },
+                        {
+                            "value": "super recomendo",
+                            "count": 270
+                        },
+                        {
+                            "value": "Excelente",
+                            "count": 248
+                        },
+                        {
+                            "value": "Muito bom",
+                            "count": 247
+                        },
+                        {
+                            "value": "Ótimo",
+                            "count": 240
+                        },
+                        {
+                            "value": "Super recomendo",
+                            "count": 217
+                        }
+                    ]
+                },
+                {
+                    "name": "review_comment_message",
+                    "inferredType": "string",
+                    "missingCount": 58274,
+                    "distinctCount": 36155,
+                    "unique": false,
+                    "min": "\r\n\r\n\r\nDe todo o pedido feito no site, este foi o que mais demorou para entregar!!!",
+                    "max": "😡😡😡😡😡👎👎👎👎👎\r\nEmpresa sem compromisso com o cliente",
+                    "numericMin": 0,
+                    "numericMax": 10,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["Muito bom", "Bom", "muito bom", "bom", "Recomendo"],
+                    "topValues": [
+                        {
+                            "value": "Muito bom",
+                            "count": 230
+                        },
+                        {
+                            "value": "Bom",
+                            "count": 189
+                        },
+                        {
+                            "value": "muito bom",
+                            "count": 122
+                        },
+                        {
+                            "value": "bom",
+                            "count": 107
+                        },
+                        {
+                            "value": "Recomendo",
+                            "count": 100
+                        },
+                        {
+                            "value": "Otimo",
+                            "count": 99
+                        },
+                        {
+                            "value": "otimo",
+                            "count": 96
+                        },
+                        {
+                            "value": "Ótimo",
+                            "count": 77
+                        }
+                    ]
+                },
+                {
+                    "name": "review_creation_date",
+                    "inferredType": "timestamp",
+                    "missingCount": 0,
+                    "distinctCount": 636,
+                    "unique": false,
+                    "min": "2016-10-02 00:00:00",
+                    "max": "2018-08-31 00:00:00",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2017-12-19 00:00:00",
+                        "2018-08-28 00:00:00",
+                        "2017-12-20 00:00:00",
+                        "2018-05-19 00:00:00",
+                        "2018-05-15 00:00:00"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2017-12-19 00:00:00",
+                            "count": 463
+                        },
+                        {
+                            "value": "2018-08-28 00:00:00",
+                            "count": 452
+                        },
+                        {
+                            "value": "2017-12-20 00:00:00",
+                            "count": 440
+                        },
+                        {
+                            "value": "2018-05-19 00:00:00",
+                            "count": 434
+                        },
+                        {
+                            "value": "2018-05-15 00:00:00",
+                            "count": 425
+                        },
+                        {
+                            "value": "2018-08-14 00:00:00",
+                            "count": 423
+                        },
+                        {
+                            "value": "2018-03-29 00:00:00",
+                            "count": 421
+                        },
+                        {
+                            "value": "2018-05-22 00:00:00",
+                            "count": 414
+                        }
+                    ]
+                },
+                {
+                    "name": "review_answer_timestamp",
+                    "inferredType": "timestamp",
+                    "missingCount": 0,
+                    "distinctCount": 98248,
+                    "unique": false,
+                    "min": "2016-10-07 18:32:28",
+                    "max": "2018-10-29 12:27:35",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2017-06-15 23:21:05",
+                        "2017-02-14 13:58:48",
+                        "2017-09-11 09:58:09",
+                        "2018-04-07 21:13:05",
+                        "2018-07-31 23:11:57"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2017-06-15 23:21:05",
+                            "count": 4
+                        },
+                        {
+                            "value": "2017-02-14 13:58:48",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-09-11 09:58:09",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-04-07 21:13:05",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-07-31 23:11:57",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-05-19 19:12:36",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-11-02 00:11:06",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-08-12 14:35:03",
+                            "count": 3
+                        }
+                    ]
+                }
+            ],
+            "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7"
+        },
+        {
+            "fileName": "olist_orders_dataset.csv",
+            "recordCount": 99441,
+            "columnCount": 8,
+            "columns": [
+                "order_id",
+                "customer_id",
+                "order_status",
+                "order_purchase_timestamp",
+                "order_approved_at",
+                "order_delivered_carrier_date",
+                "order_delivered_customer_date",
+                "order_estimated_delivery_date"
+            ],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "order_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 99441,
+                    "unique": true,
+                    "min": "00010242fe8c5a6d1ba2dd792cb16214",
+                    "max": "fffe41c64501cc87c801fd61db3f6244",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "e481f51cbdc54678b7cc49136f2d6af7",
+                        "53cdb2fc8bc7dce0b6741e2150273451",
+                        "47770eb9100c2d0c44946d9cf07ec65d",
+                        "949d5b44dbf5de918fe9c16f97b45f8a",
+                        "ad21c59c0840e6cb83a9ceb5573f8159"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "e481f51cbdc54678b7cc49136f2d6af7",
+                            "count": 1
+                        },
+                        {
+                            "value": "53cdb2fc8bc7dce0b6741e2150273451",
+                            "count": 1
+                        },
+                        {
+                            "value": "47770eb9100c2d0c44946d9cf07ec65d",
+                            "count": 1
+                        },
+                        {
+                            "value": "949d5b44dbf5de918fe9c16f97b45f8a",
+                            "count": 1
+                        },
+                        {
+                            "value": "ad21c59c0840e6cb83a9ceb5573f8159",
+                            "count": 1
+                        },
+                        {
+                            "value": "a4591c265e18cb1dcee52889e2d8acc3",
+                            "count": 1
+                        },
+                        {
+                            "value": "136cce7faa42fdb2cefd53fdc79a6098",
+                            "count": 1
+                        },
+                        {
+                            "value": "6514b8ad8028c9f2cc2374ded245783f",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "customer_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 99441,
+                    "unique": true,
+                    "min": "00012a2ce6f8dcda20d059ce98491703",
+                    "max": "ffffe8b65bbe3087b653a978c870db99",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "9ef432eb6251297304e76186b10a928d",
+                        "b0830fb4747a6c6d20dea0b8c802d7ef",
+                        "41ce2a54c0b03bf3443c3d931a367089",
+                        "f88197465ea7920adcdbec7375364d82",
+                        "8ab97904e6daea8866dbdbc4fb7aad2c"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "9ef432eb6251297304e76186b10a928d",
+                            "count": 1
+                        },
+                        {
+                            "value": "b0830fb4747a6c6d20dea0b8c802d7ef",
+                            "count": 1
+                        },
+                        {
+                            "value": "41ce2a54c0b03bf3443c3d931a367089",
+                            "count": 1
+                        },
+                        {
+                            "value": "f88197465ea7920adcdbec7375364d82",
+                            "count": 1
+                        },
+                        {
+                            "value": "8ab97904e6daea8866dbdbc4fb7aad2c",
+                            "count": 1
+                        },
+                        {
+                            "value": "503740e9ca751ccdda7ba28e9ab8f608",
+                            "count": 1
+                        },
+                        {
+                            "value": "ed0271e0b7da060a393796590e7b737a",
+                            "count": 1
+                        },
+                        {
+                            "value": "9bdf08b4b3b52b5526ff42d37d47f222",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "order_status",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 8,
+                    "unique": false,
+                    "min": "approved",
+                    "max": "unavailable",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["delivered", "shipped", "canceled", "unavailable", "invoiced"],
+                    "topValues": [
+                        {
+                            "value": "delivered",
+                            "count": 96478
+                        },
+                        {
+                            "value": "shipped",
+                            "count": 1107
+                        },
+                        {
+                            "value": "canceled",
+                            "count": 625
+                        },
+                        {
+                            "value": "unavailable",
+                            "count": 609
+                        },
+                        {
+                            "value": "invoiced",
+                            "count": 314
+                        },
+                        {
+                            "value": "processing",
+                            "count": 301
+                        },
+                        {
+                            "value": "created",
+                            "count": 5
+                        },
+                        {
+                            "value": "approved",
+                            "count": 2
+                        }
+                    ]
+                },
+                {
+                    "name": "order_purchase_timestamp",
+                    "inferredType": "timestamp",
+                    "missingCount": 0,
+                    "distinctCount": 98875,
+                    "unique": false,
+                    "min": "2016-09-04 21:15:19",
+                    "max": "2018-10-17 17:30:18",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2018-03-31 15:08:21",
+                        "2017-11-20 10:59:08",
+                        "2018-08-02 12:06:09",
+                        "2018-08-02 12:05:26",
+                        "2018-02-19 15:37:47"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2018-03-31 15:08:21",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-11-20 10:59:08",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-08-02 12:06:09",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-08-02 12:05:26",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-02-19 15:37:47",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-04-11 10:48:14",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-11-20 11:46:30",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-07-28 13:11:22",
+                            "count": 3
+                        }
+                    ]
+                },
+                {
+                    "name": "order_approved_at",
+                    "inferredType": "timestamp",
+                    "missingCount": 160,
+                    "distinctCount": 90733,
+                    "unique": false,
+                    "min": "2016-09-15 12:16:38",
+                    "max": "2018-09-03 17:40:06",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2018-02-27 04:31:10",
+                        "2017-11-07 07:30:38",
+                        "2018-02-06 05:31:52",
+                        "2018-07-05 16:33:01",
+                        "2017-11-07 07:30:29"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2018-02-27 04:31:10",
+                            "count": 9
+                        },
+                        {
+                            "value": "2017-11-07 07:30:38",
+                            "count": 7
+                        },
+                        {
+                            "value": "2018-02-06 05:31:52",
+                            "count": 7
+                        },
+                        {
+                            "value": "2018-07-05 16:33:01",
+                            "count": 7
+                        },
+                        {
+                            "value": "2017-11-07 07:30:29",
+                            "count": 7
+                        },
+                        {
+                            "value": "2018-01-10 10:32:03",
+                            "count": 7
+                        },
+                        {
+                            "value": "2017-12-05 10:30:42",
+                            "count": 7
+                        },
+                        {
+                            "value": "2018-02-27 04:31:01",
+                            "count": 7
+                        }
+                    ]
+                },
+                {
+                    "name": "order_delivered_carrier_date",
+                    "inferredType": "timestamp",
+                    "missingCount": 1783,
+                    "distinctCount": 81018,
+                    "unique": false,
+                    "min": "2016-10-08 10:34:01",
+                    "max": "2018-09-11 19:48:28",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2018-05-09 15:48:00",
+                        "2018-05-10 18:29:00",
+                        "2018-05-07 12:31:00",
+                        "2018-07-24 16:07:00",
+                        "2018-05-02 15:15:00"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2018-05-09 15:48:00",
+                            "count": 47
+                        },
+                        {
+                            "value": "2018-05-10 18:29:00",
+                            "count": 32
+                        },
+                        {
+                            "value": "2018-05-07 12:31:00",
+                            "count": 21
+                        },
+                        {
+                            "value": "2018-07-24 16:07:00",
+                            "count": 16
+                        },
+                        {
+                            "value": "2018-05-02 15:15:00",
+                            "count": 16
+                        },
+                        {
+                            "value": "2018-08-08 15:01:00",
+                            "count": 15
+                        },
+                        {
+                            "value": "2018-05-16 13:44:00",
+                            "count": 15
+                        },
+                        {
+                            "value": "2018-08-03 15:10:00",
+                            "count": 15
+                        }
+                    ]
+                },
+                {
+                    "name": "order_delivered_customer_date",
+                    "inferredType": "timestamp",
+                    "missingCount": 2965,
+                    "distinctCount": 95664,
+                    "unique": false,
+                    "min": "2016-10-11 13:46:32",
+                    "max": "2018-10-17 13:22:46",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2018-05-14 20:02:44",
+                        "2016-10-27 17:32:07",
+                        "2018-05-08 23:38:46",
+                        "2018-07-24 21:36:42",
+                        "2017-12-02 00:26:45"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2018-05-14 20:02:44",
+                            "count": 3
+                        },
+                        {
+                            "value": "2016-10-27 17:32:07",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-05-08 23:38:46",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-07-24 21:36:42",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-12-02 00:26:45",
+                            "count": 3
+                        },
+                        {
+                            "value": "2017-06-19 18:47:51",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-05-08 19:36:48",
+                            "count": 3
+                        },
+                        {
+                            "value": "2018-02-14 21:09:19",
+                            "count": 3
+                        }
+                    ]
+                },
+                {
+                    "name": "order_estimated_delivery_date",
+                    "inferredType": "timestamp",
+                    "missingCount": 0,
+                    "distinctCount": 459,
+                    "unique": false,
+                    "min": "2016-09-30 00:00:00",
+                    "max": "2018-11-12 00:00:00",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "2017-12-20 00:00:00",
+                        "2018-03-12 00:00:00",
+                        "2018-03-13 00:00:00",
+                        "2018-05-29 00:00:00",
+                        "2018-02-14 00:00:00"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "2017-12-20 00:00:00",
+                            "count": 522
+                        },
+                        {
+                            "value": "2018-03-12 00:00:00",
+                            "count": 516
+                        },
+                        {
+                            "value": "2018-03-13 00:00:00",
+                            "count": 513
+                        },
+                        {
+                            "value": "2018-05-29 00:00:00",
+                            "count": 513
+                        },
+                        {
+                            "value": "2018-02-14 00:00:00",
+                            "count": 507
+                        },
+                        {
+                            "value": "2017-12-18 00:00:00",
+                            "count": 493
+                        },
+                        {
+                            "value": "2018-03-06 00:00:00",
+                            "count": 492
+                        },
+                        {
+                            "value": "2018-05-28 00:00:00",
+                            "count": 492
+                        }
+                    ]
+                }
+            ],
+            "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"
+        },
+        {
+            "fileName": "olist_products_dataset.csv",
+            "recordCount": 32951,
+            "columnCount": 9,
+            "columns": [
+                "product_id",
+                "product_category_name",
+                "product_name_lenght",
+                "product_description_lenght",
+                "product_photos_qty",
+                "product_weight_g",
+                "product_length_cm",
+                "product_height_cm",
+                "product_width_cm"
+            ],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "product_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 32951,
+                    "unique": true,
+                    "min": "00066f42aeeb9f3007548bb9d3f33c38",
+                    "max": "fffe9eeff12fcbd74a2f2b007dde0c58",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "1e9e8ef04dbcff4541ed26657ea517e5",
+                        "3aa071139cb16b67ca9e5dea641aaa2f",
+                        "96bd76ec8810374ed1b65e291975717f",
+                        "cef67bcfe19066a932b7673e239eb23d",
+                        "9dc1a7de274444849c219cff195d0b71"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "1e9e8ef04dbcff4541ed26657ea517e5",
+                            "count": 1
+                        },
+                        {
+                            "value": "3aa071139cb16b67ca9e5dea641aaa2f",
+                            "count": 1
+                        },
+                        {
+                            "value": "96bd76ec8810374ed1b65e291975717f",
+                            "count": 1
+                        },
+                        {
+                            "value": "cef67bcfe19066a932b7673e239eb23d",
+                            "count": 1
+                        },
+                        {
+                            "value": "9dc1a7de274444849c219cff195d0b71",
+                            "count": 1
+                        },
+                        {
+                            "value": "41d3672d4792049fa1779bb35283ed13",
+                            "count": 1
+                        },
+                        {
+                            "value": "732bd381ad09e530fe0a5f457d81becb",
+                            "count": 1
+                        },
+                        {
+                            "value": "2548af3e6e77a690cf3eb6368e9ab61e",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "product_category_name",
+                    "inferredType": "string",
+                    "missingCount": 610,
+                    "distinctCount": 73,
+                    "unique": false,
+                    "min": "agro_industria_e_comercio",
+                    "max": "utilidades_domesticas",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "cama_mesa_banho",
+                        "esporte_lazer",
+                        "moveis_decoracao",
+                        "beleza_saude",
+                        "utilidades_domesticas"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "cama_mesa_banho",
+                            "count": 3029
+                        },
+                        {
+                            "value": "esporte_lazer",
+                            "count": 2867
+                        },
+                        {
+                            "value": "moveis_decoracao",
+                            "count": 2657
+                        },
+                        {
+                            "value": "beleza_saude",
+                            "count": 2444
+                        },
+                        {
+                            "value": "utilidades_domesticas",
+                            "count": 2335
+                        },
+                        {
+                            "value": "automotivo",
+                            "count": 1900
+                        },
+                        {
+                            "value": "informatica_acessorios",
+                            "count": 1639
+                        },
+                        {
+                            "value": "brinquedos",
+                            "count": 1411
+                        }
+                    ]
+                },
+                {
+                    "name": "product_name_lenght",
+                    "inferredType": "integer",
+                    "missingCount": 610,
+                    "distinctCount": 66,
+                    "unique": false,
+                    "min": "10",
+                    "max": "9",
+                    "numericMin": 5,
+                    "numericMax": 76,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["60", "59", "58", "57", "55"],
+                    "topValues": [
+                        {
+                            "value": "60",
+                            "count": 2182
+                        },
+                        {
+                            "value": "59",
+                            "count": 2025
+                        },
+                        {
+                            "value": "58",
+                            "count": 1887
+                        },
+                        {
+                            "value": "57",
+                            "count": 1719
+                        },
+                        {
+                            "value": "55",
+                            "count": 1683
+                        },
+                        {
+                            "value": "56",
+                            "count": 1675
+                        },
+                        {
+                            "value": "54",
+                            "count": 1439
+                        },
+                        {
+                            "value": "53",
+                            "count": 1330
+                        }
+                    ]
+                },
+                {
+                    "name": "product_description_lenght",
+                    "inferredType": "integer",
+                    "missingCount": 610,
+                    "distinctCount": 2960,
+                    "unique": false,
+                    "min": "100",
+                    "max": "999",
+                    "numericMin": 4,
+                    "numericMax": 3992,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["404", "729", "703", "651", "184"],
+                    "topValues": [
+                        {
+                            "value": "404",
+                            "count": 94
+                        },
+                        {
+                            "value": "729",
+                            "count": 86
+                        },
+                        {
+                            "value": "703",
+                            "count": 66
+                        },
+                        {
+                            "value": "651",
+                            "count": 66
+                        },
+                        {
+                            "value": "184",
+                            "count": 65
+                        },
+                        {
+                            "value": "236",
+                            "count": 65
+                        },
+                        {
+                            "value": "303",
+                            "count": 63
+                        },
+                        {
+                            "value": "352",
+                            "count": 62
+                        }
+                    ]
+                },
+                {
+                    "name": "product_photos_qty",
+                    "inferredType": "integer",
+                    "missingCount": 610,
+                    "distinctCount": 19,
+                    "unique": false,
+                    "min": "1",
+                    "max": "9",
+                    "numericMin": 1,
+                    "numericMax": 20,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["1", "2", "3", "4", "5"],
+                    "topValues": [
+                        {
+                            "value": "1",
+                            "count": 16489
+                        },
+                        {
+                            "value": "2",
+                            "count": 6263
+                        },
+                        {
+                            "value": "3",
+                            "count": 3860
+                        },
+                        {
+                            "value": "4",
+                            "count": 2428
+                        },
+                        {
+                            "value": "5",
+                            "count": 1484
+                        },
+                        {
+                            "value": "6",
+                            "count": 968
+                        },
+                        {
+                            "value": "7",
+                            "count": 343
+                        },
+                        {
+                            "value": "8",
+                            "count": 192
+                        },
+                        {
+                            "value": "9",
+                            "count": 105
+                        },
+                        {
+                            "value": "10",
+                            "count": 95
+                        },
+                        {
+                            "value": "11",
+                            "count": 46
+                        },
+                        {
+                            "value": "12",
+                            "count": 35
+                        },
+                        {
+                            "value": "13",
+                            "count": 9
+                        },
+                        {
+                            "value": "15",
+                            "count": 8
+                        },
+                        {
+                            "value": "17",
+                            "count": 7
+                        },
+                        {
+                            "value": "14",
+                            "count": 5
+                        },
+                        {
+                            "value": "18",
+                            "count": 2
+                        },
+                        {
+                            "value": "20",
+                            "count": 1
+                        },
+                        {
+                            "value": "19",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "product_weight_g",
+                    "inferredType": "integer",
+                    "missingCount": 2,
+                    "distinctCount": 2204,
+                    "unique": false,
+                    "min": "0",
+                    "max": "998",
+                    "numericMin": 0,
+                    "numericMax": 40425,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["200", "300", "150", "400", "100"],
+                    "topValues": [
+                        {
+                            "value": "200",
+                            "count": 2084
+                        },
+                        {
+                            "value": "300",
+                            "count": 1561
+                        },
+                        {
+                            "value": "150",
+                            "count": 1259
+                        },
+                        {
+                            "value": "400",
+                            "count": 1206
+                        },
+                        {
+                            "value": "100",
+                            "count": 1188
+                        },
+                        {
+                            "value": "500",
+                            "count": 1112
+                        },
+                        {
+                            "value": "250",
+                            "count": 1001
+                        },
+                        {
+                            "value": "600",
+                            "count": 957
+                        }
+                    ]
+                },
+                {
+                    "name": "product_length_cm",
+                    "inferredType": "integer",
+                    "missingCount": 2,
+                    "distinctCount": 99,
+                    "unique": false,
+                    "min": "10",
+                    "max": "99",
+                    "numericMin": 7,
+                    "numericMax": 105,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["16", "20", "30", "18", "25"],
+                    "topValues": [
+                        {
+                            "value": "16",
+                            "count": 5520
+                        },
+                        {
+                            "value": "20",
+                            "count": 2816
+                        },
+                        {
+                            "value": "30",
+                            "count": 2029
+                        },
+                        {
+                            "value": "18",
+                            "count": 1502
+                        },
+                        {
+                            "value": "25",
+                            "count": 1387
+                        },
+                        {
+                            "value": "17",
+                            "count": 1310
+                        },
+                        {
+                            "value": "19",
+                            "count": 1270
+                        },
+                        {
+                            "value": "40",
+                            "count": 1224
+                        }
+                    ]
+                },
+                {
+                    "name": "product_height_cm",
+                    "inferredType": "integer",
+                    "missingCount": 2,
+                    "distinctCount": 102,
+                    "unique": false,
+                    "min": "10",
+                    "max": "99",
+                    "numericMin": 2,
+                    "numericMax": 105,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["10", "15", "20", "16", "11"],
+                    "topValues": [
+                        {
+                            "value": "10",
+                            "count": 2548
+                        },
+                        {
+                            "value": "15",
+                            "count": 2022
+                        },
+                        {
+                            "value": "20",
+                            "count": 1991
+                        },
+                        {
+                            "value": "16",
+                            "count": 1595
+                        },
+                        {
+                            "value": "11",
+                            "count": 1551
+                        },
+                        {
+                            "value": "5",
+                            "count": 1529
+                        },
+                        {
+                            "value": "12",
+                            "count": 1522
+                        },
+                        {
+                            "value": "8",
+                            "count": 1467
+                        }
+                    ]
+                },
+                {
+                    "name": "product_width_cm",
+                    "inferredType": "integer",
+                    "missingCount": 2,
+                    "distinctCount": 95,
+                    "unique": false,
+                    "min": "10",
+                    "max": "98",
+                    "numericMin": 6,
+                    "numericMax": 118,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["11", "20", "16", "15", "30"],
+                    "topValues": [
+                        {
+                            "value": "11",
+                            "count": 3718
+                        },
+                        {
+                            "value": "20",
+                            "count": 3053
+                        },
+                        {
+                            "value": "16",
+                            "count": 2808
+                        },
+                        {
+                            "value": "15",
+                            "count": 2393
+                        },
+                        {
+                            "value": "30",
+                            "count": 1786
+                        },
+                        {
+                            "value": "12",
+                            "count": 1536
+                        },
+                        {
+                            "value": "25",
+                            "count": 1329
+                        },
+                        {
+                            "value": "14",
+                            "count": 1264
+                        }
+                    ]
+                }
+            ],
+            "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+        },
+        {
+            "fileName": "olist_sellers_dataset.csv",
+            "recordCount": 3095,
+            "columnCount": 4,
+            "columns": ["seller_id", "seller_zip_code_prefix", "seller_city", "seller_state"],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "seller_id",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 3095,
+                    "unique": true,
+                    "min": "0015a82c2db000af6aaaf3ae2ecb0532",
+                    "max": "ffff564a4f9085cd26170f4732393726",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "3442f8959a84dea7ee197c632cb2df15",
+                        "d1b65fc7debc3361ea86b5f14c68d2e2",
+                        "ce3ad9de960102d0677a81f5d0bb7b2d",
+                        "c0f3eea2e14555b6faeea3dd58c1b1c3",
+                        "51a04a8a6bdcb23deccc82b0b80742cf"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "3442f8959a84dea7ee197c632cb2df15",
+                            "count": 1
+                        },
+                        {
+                            "value": "d1b65fc7debc3361ea86b5f14c68d2e2",
+                            "count": 1
+                        },
+                        {
+                            "value": "ce3ad9de960102d0677a81f5d0bb7b2d",
+                            "count": 1
+                        },
+                        {
+                            "value": "c0f3eea2e14555b6faeea3dd58c1b1c3",
+                            "count": 1
+                        },
+                        {
+                            "value": "51a04a8a6bdcb23deccc82b0b80742cf",
+                            "count": 1
+                        },
+                        {
+                            "value": "c240c4061717ac1806ae6ee72be3533b",
+                            "count": 1
+                        },
+                        {
+                            "value": "e49c26c3edfa46d227d5121a6b6e4d37",
+                            "count": 1
+                        },
+                        {
+                            "value": "1b938a7ec6ac5061a66a3766e0e75f90",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "seller_zip_code_prefix",
+                    "inferredType": "integer",
+                    "missingCount": 0,
+                    "distinctCount": 2246,
+                    "unique": false,
+                    "min": "01001",
+                    "max": "99730",
+                    "numericMin": 1001,
+                    "numericMax": 99730,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["14940", "13660", "16200", "13920", "14020"],
+                    "topValues": [
+                        {
+                            "value": "14940",
+                            "count": 49
+                        },
+                        {
+                            "value": "13660",
+                            "count": 10
+                        },
+                        {
+                            "value": "16200",
+                            "count": 9
+                        },
+                        {
+                            "value": "13920",
+                            "count": 9
+                        },
+                        {
+                            "value": "14020",
+                            "count": 8
+                        },
+                        {
+                            "value": "01026",
+                            "count": 8
+                        },
+                        {
+                            "value": "87050",
+                            "count": 8
+                        },
+                        {
+                            "value": "13481",
+                            "count": 7
+                        }
+                    ]
+                },
+                {
+                    "name": "seller_city",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 611,
+                    "unique": false,
+                    "min": "04482255",
+                    "max": "xaxim",
+                    "numericMin": 4482255,
+                    "numericMax": 4482255,
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "sao paulo",
+                        "curitiba",
+                        "rio de janeiro",
+                        "belo horizonte",
+                        "ribeirao preto"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "sao paulo",
+                            "count": 694
+                        },
+                        {
+                            "value": "curitiba",
+                            "count": 127
+                        },
+                        {
+                            "value": "rio de janeiro",
+                            "count": 96
+                        },
+                        {
+                            "value": "belo horizonte",
+                            "count": 68
+                        },
+                        {
+                            "value": "ribeirao preto",
+                            "count": 52
+                        },
+                        {
+                            "value": "guarulhos",
+                            "count": 50
+                        },
+                        {
+                            "value": "ibitinga",
+                            "count": 49
+                        },
+                        {
+                            "value": "santo andre",
+                            "count": 45
+                        }
+                    ]
+                },
+                {
+                    "name": "seller_state",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 23,
+                    "unique": false,
+                    "min": "AC",
+                    "max": "SP",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": ["SP", "PR", "MG", "SC", "RJ"],
+                    "topValues": [
+                        {
+                            "value": "SP",
+                            "count": 1849
+                        },
+                        {
+                            "value": "PR",
+                            "count": 349
+                        },
+                        {
+                            "value": "MG",
+                            "count": 244
+                        },
+                        {
+                            "value": "SC",
+                            "count": 190
+                        },
+                        {
+                            "value": "RJ",
+                            "count": 171
+                        },
+                        {
+                            "value": "RS",
+                            "count": 129
+                        },
+                        {
+                            "value": "GO",
+                            "count": 40
+                        },
+                        {
+                            "value": "DF",
+                            "count": 30
+                        },
+                        {
+                            "value": "ES",
+                            "count": 23
+                        },
+                        {
+                            "value": "BA",
+                            "count": 19
+                        },
+                        {
+                            "value": "CE",
+                            "count": 13
+                        },
+                        {
+                            "value": "PE",
+                            "count": 9
+                        },
+                        {
+                            "value": "PB",
+                            "count": 6
+                        },
+                        {
+                            "value": "RN",
+                            "count": 5
+                        },
+                        {
+                            "value": "MS",
+                            "count": 5
+                        },
+                        {
+                            "value": "MT",
+                            "count": 4
+                        },
+                        {
+                            "value": "RO",
+                            "count": 2
+                        },
+                        {
+                            "value": "SE",
+                            "count": 2
+                        },
+                        {
+                            "value": "AC",
+                            "count": 1
+                        },
+                        {
+                            "value": "PI",
+                            "count": 1
+                        },
+                        {
+                            "value": "MA",
+                            "count": 1
+                        },
+                        {
+                            "value": "AM",
+                            "count": 1
+                        },
+                        {
+                            "value": "PA",
+                            "count": 1
+                        }
+                    ]
+                }
+            ],
+            "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+        },
+        {
+            "fileName": "product_category_name_translation.csv",
+            "recordCount": 71,
+            "columnCount": 2,
+            "columns": ["product_category_name", "product_category_name_english"],
+            "duplicateRowCount": 0,
+            "columnProfiles": [
+                {
+                    "name": "product_category_name",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 71,
+                    "unique": true,
+                    "min": "agro_industria_e_comercio",
+                    "max": "utilidades_domesticas",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "beleza_saude",
+                        "informatica_acessorios",
+                        "automotivo",
+                        "cama_mesa_banho",
+                        "moveis_decoracao"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "beleza_saude",
+                            "count": 1
+                        },
+                        {
+                            "value": "informatica_acessorios",
+                            "count": 1
+                        },
+                        {
+                            "value": "automotivo",
+                            "count": 1
+                        },
+                        {
+                            "value": "cama_mesa_banho",
+                            "count": 1
+                        },
+                        {
+                            "value": "moveis_decoracao",
+                            "count": 1
+                        },
+                        {
+                            "value": "esporte_lazer",
+                            "count": 1
+                        },
+                        {
+                            "value": "perfumaria",
+                            "count": 1
+                        },
+                        {
+                            "value": "utilidades_domesticas",
+                            "count": 1
+                        }
+                    ]
+                },
+                {
+                    "name": "product_category_name_english",
+                    "inferredType": "string",
+                    "missingCount": 0,
+                    "distinctCount": 71,
+                    "unique": true,
+                    "min": "agro_industry_and_commerce",
+                    "max": "watches_gifts",
+                    "invalidTimestampCount": 0,
+                    "sampleValues": [
+                        "health_beauty",
+                        "computers_accessories",
+                        "auto",
+                        "bed_bath_table",
+                        "furniture_decor"
+                    ],
+                    "topValues": [
+                        {
+                            "value": "health_beauty",
+                            "count": 1
+                        },
+                        {
+                            "value": "computers_accessories",
+                            "count": 1
+                        },
+                        {
+                            "value": "auto",
+                            "count": 1
+                        },
+                        {
+                            "value": "bed_bath_table",
+                            "count": 1
+                        },
+                        {
+                            "value": "furniture_decor",
+                            "count": 1
+                        },
+                        {
+                            "value": "sports_leisure",
+                            "count": 1
+                        },
+                        {
+                            "value": "perfumery",
+                            "count": 1
+                        },
+                        {
+                            "value": "housewares",
+                            "count": 1
+                        }
+                    ]
+                }
+            ],
+            "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+        }
+    ],
+    "relationships": {
+        "keyChecks": {
+            "customers": {
+                "rows": 99441,
+                "distinctCustomerId": 99441,
+                "duplicateCustomerId": 0,
+                "distinctCustomerUniqueId": 96096,
+                "customerUniqueIdDuplicates": 2997
+            },
+            "sellers": {
+                "distinctSellerId": 3095,
+                "duplicateSellerId": 0
+            },
+            "products": {
+                "distinctProductId": 32951,
+                "duplicateProductId": 0,
+                "missingCategory": 610
+            },
+            "orders": {
+                "distinctOrderId": 99441,
+                "duplicateOrderId": 0,
+                "distinctCustomerId": 99441,
+                "duplicateCustomerId": 0,
+                "statusCounts": {
+                    "delivered": 96478,
+                    "invoiced": 314,
+                    "shipped": 1107,
+                    "processing": 301,
+                    "unavailable": 609,
+                    "canceled": 625,
+                    "created": 5,
+                    "approved": 2
+                }
+            },
+            "orderItems": {
+                "distinctOrderId": 98666,
+                "duplicateCompositeKey": 0,
+                "negativePrice": 0,
+                "zeroPrice": 0,
+                "negativeFreight": 0,
+                "itemPriceSum": 13591643.7,
+                "itemFreightSum": 2251909.54
+            },
+            "payments": {
+                "distinctOrderId": 99440,
+                "duplicateCompositeKey": 0,
+                "paymentTypes": {
+                    "credit_card": 76795,
+                    "boleto": 19784,
+                    "voucher": 5775,
+                    "debit_card": 1529,
+                    "not_defined": 3
+                },
+                "paymentValueSum": 16008872.12,
+                "negativePayment": 0,
+                "zeroPayment": 9,
+                "zeroInstallments": 2
+            },
+            "reviews": {
+                "distinctReviewId": 98410,
+                "duplicateReviewId": 789,
+                "distinctOrderId": 98673,
+                "duplicateCompositeKey": 0,
+                "scoreCounts": {
+                    "1": 11424,
+                    "2": 3151,
+                    "3": 8179,
+                    "4": 19142,
+                    "5": 57328
+                },
+                "missingTitle": 87658,
+                "missingMessage": 58274,
+                "invalidReviewScore": 0
+            },
+            "geolocation": {
+                "distinctZip": 19015,
+                "duplicateZipPrefixes": 17972,
+                "zipsWithMultipleCityState": 8559
+            },
+            "translation": {
+                "distinctCategory": 71,
+                "duplicateCategory": 0
+            }
+        },
+        "findings": [
+            {
+                "name": "orders.customer_id -> customers.customer_id",
+                "left": "olist_orders_dataset.customer_id",
+                "right": "olist_customers_dataset.customer_id",
+                "leftDistinct": 99441,
+                "rightDistinct": 99441,
+                "matchedLeft": 99441,
+                "unmatchedLeft": 0,
+                "unmatchedRight": 0,
+                "notes": [
+                    "customers.customer_id is unique in the inspected file.",
+                    "orders.customer_id is unique in the inspected file, so each order maps to one customer row."
+                ]
+            },
+            {
+                "name": "order_items.order_id -> orders.order_id",
+                "left": "olist_order_items_dataset.order_id",
+                "right": "olist_orders_dataset.order_id",
+                "leftDistinct": 98666,
+                "rightDistinct": 99441,
+                "matchedLeft": 98666,
+                "unmatchedLeft": 0,
+                "unmatchedRight": 775,
+                "notes": ["One order can have many items."]
+            },
+            {
+                "name": "order_payments.order_id -> orders.order_id",
+                "left": "olist_order_payments_dataset.order_id",
+                "right": "olist_orders_dataset.order_id",
+                "leftDistinct": 99440,
+                "rightDistinct": 99441,
+                "matchedLeft": 99440,
+                "unmatchedLeft": 0,
+                "unmatchedRight": 1,
+                "notes": ["One order can have many payment rows."]
+            },
+            {
+                "name": "order_reviews.order_id -> orders.order_id",
+                "left": "olist_order_reviews_dataset.order_id",
+                "right": "olist_orders_dataset.order_id",
+                "leftDistinct": 98673,
+                "rightDistinct": 99441,
+                "matchedLeft": 98673,
+                "unmatchedLeft": 0,
+                "unmatchedRight": 768,
+                "notes": [
+                    "Review-to-order cardinality must be checked before averaging scores at order level."
+                ]
+            },
+            {
+                "name": "order_items.product_id -> products.product_id",
+                "left": "olist_order_items_dataset.product_id",
+                "right": "olist_products_dataset.product_id",
+                "leftDistinct": 32951,
+                "rightDistinct": 32951,
+                "matchedLeft": 32951,
+                "unmatchedLeft": 0,
+                "unmatchedRight": 0,
+                "notes": [
+                    "Products with no sales are unused catalogue rows, not necessarily orphans."
+                ]
+            },
+            {
+                "name": "order_items.seller_id -> sellers.seller_id",
+                "left": "olist_order_items_dataset.seller_id",
+                "right": "olist_sellers_dataset.seller_id",
+                "leftDistinct": 3095,
+                "rightDistinct": 3095,
+                "matchedLeft": 3095,
+                "unmatchedLeft": 0,
+                "unmatchedRight": 0,
+                "notes": [
+                    "Seller performance must be calculated from order items, not from orders alone."
+                ]
+            },
+            {
+                "name": "products.product_category_name -> translation.product_category_name",
+                "left": "olist_products_dataset.product_category_name",
+                "right": "product_category_name_translation.product_category_name",
+                "leftDistinct": 73,
+                "rightDistinct": 71,
+                "matchedLeft": 71,
+                "unmatchedLeft": 2,
+                "unmatchedRight": 0,
+                "notes": [
+                    "Products missing category: 610.",
+                    "Untranslated category names: pc_gamer, portateis_cozinha_e_preparadores_de_alimentos."
+                ]
+            },
+            {
+                "name": "customers.customer_zip_code_prefix -> geolocation.geolocation_zip_code_prefix",
+                "left": "olist_customers_dataset.customer_zip_code_prefix",
+                "right": "olist_geolocation_dataset.geolocation_zip_code_prefix",
+                "leftDistinct": 14994,
+                "rightDistinct": 19015,
+                "matchedLeft": 14837,
+                "unmatchedLeft": 157,
+                "unmatchedRight": 0,
+                "notes": [
+                    "Geolocation is not unique by zip prefix.",
+                    "Zip prefixes with more than one city/state pair: 8559."
+                ]
+            },
+            {
+                "name": "sellers.seller_zip_code_prefix -> geolocation.geolocation_zip_code_prefix",
+                "left": "olist_sellers_dataset.seller_zip_code_prefix",
+                "right": "olist_geolocation_dataset.geolocation_zip_code_prefix",
+                "leftDistinct": 2246,
+                "rightDistinct": 19015,
+                "matchedLeft": 2239,
+                "unmatchedLeft": 7,
+                "unmatchedRight": 0,
+                "notes": [
+                    "Seller geolocation joins have the same zip-prefix grain problem as customers."
+                ]
+            }
+        ],
+        "joinRisk": {
+            "ordersWithMultipleItems": 9803,
+            "maxItemsPerOrder": 21,
+            "ordersWithMultiplePayments": 2961,
+            "maxPaymentsPerOrder": 29,
+            "ordersWithMultipleReviews": 547,
+            "maxReviewsPerOrder": 3,
+            "ordersWithMultipleSellers": 1278,
+            "warning": "Joining items, payments and reviews in one query multiplies rows and duplicates totals unless each grain is aggregated first."
+        },
+        "kpiSupport": {
+            "totalOrders": 99441,
+            "deliveredOrders": 96478,
+            "cancelledOrders": 625,
+            "orderStatusCounts": {
+                "delivered": 96478,
+                "invoiced": 314,
+                "shipped": 1107,
+                "processing": 301,
+                "unavailable": 609,
+                "canceled": 625,
+                "created": 5,
+                "approved": 2
+            },
+            "deliveredMissingCustomerDate": 8,
+            "deliveredMissingCarrierDate": 2,
+            "deliveredWithPurchaseDeliveryAndEstimate": 96470,
+            "deliveredAfterEstimate": 7826,
+            "deliveredOnOrBeforeEstimate": 88644,
+            "deliveredBeforePurchase": 0,
+            "approvedBeforePurchase": 0,
+            "missingApproved": 160,
+            "missingEstimated": 0,
+            "itemPriceSum": 13591643.7,
+            "itemFreightSum": 2251909.54,
+            "paymentValueSum": 16008872.12
+        }
+    },
+    "sqlAudit": {
+        "rowCounts": [
+            {
+                "table_name": "category_translation",
+                "row_count": 71
+            },
+            {
+                "table_name": "customers",
+                "row_count": 99441
+            },
+            {
+                "table_name": "geolocation",
+                "row_count": 1000163
+            },
+            {
+                "table_name": "order_items",
+                "row_count": 112650
+            },
+            {
+                "table_name": "order_payments",
+                "row_count": 103886
+            },
+            {
+                "table_name": "order_reviews",
+                "row_count": 99224
+            },
+            {
+                "table_name": "orders",
+                "row_count": 99441
+            },
+            {
+                "table_name": "products",
+                "row_count": 32951
+            },
+            {
+                "table_name": "sellers",
+                "row_count": 3095
+            }
+        ],
+        "ordersMissingCustomer": [
+            {
+                "unmatched": 0
+            }
+        ],
+        "itemsMissingOrder": [
+            {
+                "unmatched": 0
+            }
+        ],
+        "paymentsMissingOrder": [
+            {
+                "unmatched": 0
+            }
+        ],
+        "reviewsMissingOrder": [
+            {
+                "unmatched": 0
+            }
+        ],
+        "itemsMissingProduct": [
+            {
+                "unmatched": 0
+            }
+        ],
+        "itemsMissingSeller": [
+            {
+                "unmatched": 0
+            }
+        ],
+        "naiveJoinExplosion": [
+            {
+                "joined_rows": 117329,
+                "distinct_orders": 97916
+            }
+        ],
+        "paymentVsItemTotals": [
+            {
+                "orders_compared": 98665,
+                "orders_with_total_mismatch": 260
+            }
+        ]
+    }
+}

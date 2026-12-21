@@ -4,7 +4,15 @@ PostgreSQL is the primary relational database. Local development uses Docker Com
 
 ## Current status
 
-Prisma is configured, but the schema contains no business models. The final tables and relationships will be designed only after the Olist CSV files have been profiled.
+Prisma is configured, but the schema contains no business models. The Olist files have been profiled. The audit outputs are:
+
+- `docs/database/dataset-audit.md`
+- `docs/database/data-dictionary.md`
+- `docs/database/relationship-analysis.md`
+- `docs/database/kpi-definitions.md`
+- `docs/database/profiling-summary.json`
+
+The final tables and relationships will be designed from this audit. The temporary `olist_audit` schema used during profiling is not the production model.
 
 ## Local connection
 
@@ -15,4 +23,4 @@ Prisma is configured, but the schema contains no business models. The final tabl
 
 The Compose service publishes PostgreSQL on host port `5433` by default. This avoids colliding with a local PostgreSQL installation that already uses `5432`.
 
-Do not create speculative tables, seed data or KPI queries at this stage.
+Do not create the production schema until the audit findings have been reviewed. Re-run the audit with `pnpm profile:olist`.

@@ -31,11 +31,17 @@
         "prisma:generate": "pnpm --filter @commerceiq/api prisma:generate",
         "prisma:migrate": "pnpm --filter @commerceiq/api prisma:migrate",
         "prisma:studio": "pnpm --filter @commerceiq/api prisma:studio",
-        "prisma:format": "pnpm --filter @commerceiq/api prisma:format"
+        "prisma:format": "pnpm --filter @commerceiq/api prisma:format",
+        "profile:olist": "tsx scripts/data/profile/run.ts"
     },
     "devDependencies": {
         "@playwright/test": "^1.66.1",
+        "@types/pg": "^8.23.1",
+        "csv-parse": "^7.0.3",
+        "dotenv": "^18.0.10",
+        "pg": "^8.23.1",
         "prettier": "^3.10.3",
+        "tsx": "^4.23.16",
         "typescript": "^6.0.3"
     }
 }
