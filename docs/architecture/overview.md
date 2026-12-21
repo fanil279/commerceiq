@@ -30,4 +30,4 @@ CommerceIQ is a pnpm monorepo with independently deployable applications.
 
 ## Current stage
 
-The technical foundation, dataset audit and system design are documented. Business modules, the production schema, ingestion and dashboards will be implemented from this design.
+The technical foundation, dataset audit, system design, production schema and CSV import pipeline are in place. Dashboard and KPI modules will be implemented from this design.

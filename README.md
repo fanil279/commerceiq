@@ -12,17 +12,18 @@ The application is intended for e-commerce operations managers and marketplace s
 
 ## Current stage
 
-This repository contains the technical foundation, the Olist dataset audit and the system design documents:
+This repository contains the technical foundation, the Olist dataset audit, the system design, the production database schema and the CSV import pipeline:
 
 - Next.js frontend
 - NestJS REST API
 - PostgreSQL via Docker Compose
-- Prisma configuration without business models
+- Prisma schema and migrations for the Olist operational model
 - Shared TypeScript package
 - Dataset directories and project documentation
 - Requirements, architecture, process, use-case and ERD design
+- Server-side CSV import with validation and summaries
 
-Dashboards, KPI calculations, CSV ingestion and the production database schema are specified in the design documents and will be implemented in later stages. Authentication remains outside the agreed prototype scope.
+Dashboards and KPI screens will be implemented in later stages. Authentication remains outside the agreed prototype scope.
 
 ## Architecture
 
@@ -51,6 +52,7 @@ copy apps\api\.env.example apps\api\.env
 copy apps\web\.env.example apps\web\.env.local
 pnpm db:up
 pnpm prisma:generate
+pnpm --filter @commerceiq/api exec prisma migrate deploy
 ```
 
 On Unix shells, use `cp` instead of `copy`.
@@ -70,13 +72,15 @@ Replace the placeholder password in the copied environment files before sharing 
 
 ### API (`apps/api/.env`)
 
-| Variable       | Purpose                                        |
-| -------------- | ---------------------------------------------- |
-| `DATABASE_URL` | Prisma and NestJS PostgreSQL connection string |
-| `API_PORT`     | NestJS listen port                             |
-| `API_HOST`     | NestJS listen host                             |
-| `CORS_ORIGIN`  | Allowed frontend origin                        |
-| `NODE_ENV`     | Runtime environment                            |
+| Variable          | Purpose                                                 |
+| ----------------- | ------------------------------------------------------- |
+| `DATABASE_URL`    | Prisma and NestJS PostgreSQL connection string          |
+| `API_PORT`        | NestJS listen port                                      |
+| `API_HOST`        | NestJS listen host                                      |
+| `CORS_ORIGIN`     | Allowed frontend origin                                 |
+| `NODE_ENV`        | Runtime environment                                     |
+| `OLIST_DATA_DIR`  | Local Olist CSV directory used by `POST /imports/local` |
+| `IMPORT_WORK_DIR` | Working directory for uploaded import files             |
 
 ### Web (`apps/web/.env.local`)
 
@@ -90,27 +94,28 @@ Database credentials must stay in the API environment. They must not be added to
 
 Run these from the repository root:
 
-| Command                | Purpose                                                         |
-| ---------------------- | --------------------------------------------------------------- |
-| `pnpm install`         | Install workspace dependencies                                  |
-| `pnpm dev`             | Build the shared package and run web, API and shared watch mode |
-| `pnpm dev:web`         | Run the Next.js frontend                                        |
-| `pnpm dev:api`         | Run the NestJS API                                              |
-| `pnpm build`           | Build shared, API and web                                       |
-| `pnpm build:web`       | Build the frontend only                                         |
-| `pnpm build:api`       | Build the API only                                              |
-| `pnpm lint`            | Lint all workspaces                                             |
-| `pnpm typecheck`       | Type-check all workspaces                                       |
-| `pnpm test`            | Run backend Jest tests                                          |
-| `pnpm test:e2e`        | Run backend Jest end-to-end tests                               |
-| `pnpm test:e2e:web`    | Run Playwright tests                                            |
-| `pnpm format`          | Format the repository with Prettier                             |
-| `pnpm format:check`    | Check Prettier formatting                                       |
-| `pnpm db:up`           | Start PostgreSQL                                                |
-| `pnpm db:down`         | Stop PostgreSQL                                                 |
-| `pnpm prisma:generate` | Generate the Prisma client                                      |
-| `pnpm prisma:migrate`  | Create and apply Prisma migrations                              |
-| `pnpm prisma:studio`   | Open Prisma Studio                                              |
+| Command                                                    | Purpose                                                         |
+| ---------------------------------------------------------- | --------------------------------------------------------------- |
+| `pnpm install`                                             | Install workspace dependencies                                  |
+| `pnpm dev`                                                 | Build the shared package and run web, API and shared watch mode |
+| `pnpm dev:web`                                             | Run the Next.js frontend                                        |
+| `pnpm dev:api`                                             | Run the NestJS API                                              |
+| `pnpm build`                                               | Build shared, API and web                                       |
+| `pnpm build:web`                                           | Build the frontend only                                         |
+| `pnpm build:api`                                           | Build the API only                                              |
+| `pnpm lint`                                                | Lint all workspaces                                             |
+| `pnpm typecheck`                                           | Type-check all workspaces                                       |
+| `pnpm test`                                                | Run backend Jest tests                                          |
+| `pnpm test:e2e`                                            | Run backend Jest end-to-end tests                               |
+| `pnpm test:e2e:web`                                        | Run Playwright tests                                            |
+| `pnpm format`                                              | Format the repository with Prettier                             |
+| `pnpm format:check`                                        | Check Prettier formatting                                       |
+| `pnpm db:up`                                               | Start PostgreSQL                                                |
+| `pnpm db:down`                                             | Stop PostgreSQL                                                 |
+| `pnpm prisma:generate`                                     | Generate the Prisma client                                      |
+| `pnpm prisma:migrate`                                      | Create and apply Prisma migrations                              |
+| `pnpm --filter @commerceiq/api exec prisma migrate deploy` | Apply existing Prisma migrations                                |
+| `pnpm prisma:studio`                                       | Open Prisma Studio                                              |
 
 ## Local URLs
 
@@ -123,6 +128,8 @@ Swagger is enabled so later REST endpoints can be documented. No business endpoi
 ## Dataset
 
 Extract the original Olist CSV files into `data/raw/olist/`. Keep those files unchanged and out of Git. See `data/raw/olist/README.md`.
+
+After the API is running, import those files with `POST /imports/local`. Details are in `docs/database/import-pipeline.md`.
 
 ## Independent deployment
 

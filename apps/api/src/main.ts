@@ -16,7 +16,7 @@ async function bootstrap(): Promise<void> {
     const swaggerConfig = new DocumentBuilder()
         .setTitle(`${APP_NAME} API`)
         .setDescription(
-            'REST API for CommerceIQ operational intelligence and decision support. Business endpoints will be added after dataset profiling.',
+            'REST API for CommerceIQ operational intelligence and decision support. Import endpoints load the Olist CSV files into PostgreSQL.',
         )
         .setVersion('0.1.0')
         .build();

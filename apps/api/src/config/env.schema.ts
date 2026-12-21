@@ -6,6 +6,8 @@ export const envSchema = z.object({
     API_PORT: z.coerce.number().int().positive().default(3001),
     API_HOST: z.string().min(1).default('0.0.0.0'),
     CORS_ORIGIN: z.string().min(1).default('http://localhost:3000'),
+    OLIST_DATA_DIR: z.string().min(1).default('../../data/raw/olist'),
+    IMPORT_WORK_DIR: z.string().min(1).default('../../data/processed/imports'),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
