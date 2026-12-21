@@ -2,7 +2,7 @@ import { ApiError } from '@/lib/api-error';
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL;
 
-type QueryValue = string | number | boolean | undefined | null;
+export type QueryValue = string | number | boolean | undefined | null;
 
 export function getApiBaseUrl(): string {
     if (!apiBaseUrl) {

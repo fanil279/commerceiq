@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { validateEnv } from './config/env.schema';
 import { DatabaseModule } from './database/database.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 import { ImportsModule } from './imports/imports.module';
 
 @Module({
@@ -13,6 +14,7 @@ import { ImportsModule } from './imports/imports.module';
         }),
         DatabaseModule,
         ImportsModule,
+        AnalyticsModule,
     ],
 })
 export class AppModule {}
