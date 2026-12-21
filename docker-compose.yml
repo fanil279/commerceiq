@@ -1,0 +1,25 @@
+services:
+    postgres:
+        image: postgres:17-alpine
+        container_name: commerceiq-postgres
+        restart: unless-stopped
+        ports:
+            - '${POSTGRES_PORT:-5433}:5432'
+        environment:
+            POSTGRES_USER: ${POSTGRES_USER:-commerceiq}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+            POSTGRES_DB: ${POSTGRES_DB:-commerceiq}
+        volumes:
+            - commerceiq_pgdata:/var/lib/postgresql/data
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'pg_isready -U ${POSTGRES_USER:-commerceiq} -d ${POSTGRES_DB:-commerceiq}',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+volumes:
+    commerceiq_pgdata:

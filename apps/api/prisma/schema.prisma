@@ -1,0 +1,13 @@
+// CommerceIQ Prisma schema.
+// Business models will be added only after the Olist CSV files have been inspected.
+// Do not invent tables, relationships or seed data at this stage.
+
+generator client {
+    provider     = "prisma-client"
+    output       = "../src/generated/prisma"
+    moduleFormat = "cjs"
+}
+
+datasource db {
+    provider = "postgresql"
+}

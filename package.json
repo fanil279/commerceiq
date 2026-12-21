@@ -1,0 +1,41 @@
+{
+    "name": "commerceiq",
+    "version": "0.1.0",
+    "private": true,
+    "description": "CommerceIQ monorepo for e-commerce operations intelligence and decision support.",
+    "packageManager": "pnpm@10.15.0",
+    "engines": {
+        "node": ">=26.15.1",
+        "pnpm": ">=10.15.0"
+    },
+    "scripts": {
+        "install:all": "pnpm install",
+        "dev": "pnpm --filter @commerceiq/shared build && pnpm --parallel --filter @commerceiq/shared --filter @commerceiq/api --filter @commerceiq/web dev",
+        "dev:web": "pnpm --filter @commerceiq/shared build && pnpm --filter @commerceiq/web dev",
+        "dev:api": "pnpm --filter @commerceiq/shared build && pnpm --filter @commerceiq/api dev",
+        "build": "pnpm --filter @commerceiq/shared build && pnpm --filter @commerceiq/api build && pnpm --filter @commerceiq/web build",
+        "build:web": "pnpm --filter @commerceiq/shared build && pnpm --filter @commerceiq/web build",
+        "build:api": "pnpm --filter @commerceiq/shared build && pnpm --filter @commerceiq/api build",
+        "start:web": "pnpm --filter @commerceiq/web start",
+        "start:api": "pnpm --filter @commerceiq/api start:prod",
+        "lint": "pnpm --filter @commerceiq/shared lint && pnpm --filter @commerceiq/api lint && pnpm --filter @commerceiq/web lint",
+        "typecheck": "pnpm --filter @commerceiq/shared build && pnpm --filter @commerceiq/shared typecheck && pnpm --filter @commerceiq/api typecheck && pnpm --filter @commerceiq/web typecheck",
+        "test": "pnpm --filter @commerceiq/api test",
+        "test:e2e": "pnpm --filter @commerceiq/api test:e2e",
+        "test:e2e:web": "playwright test --pass-with-no-tests",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "db:up": "docker compose up -d postgres",
+        "db:down": "docker compose stop postgres",
+        "db:logs": "docker compose logs -f postgres",
+        "prisma:generate": "pnpm --filter @commerceiq/api prisma:generate",
+        "prisma:migrate": "pnpm --filter @commerceiq/api prisma:migrate",
+        "prisma:studio": "pnpm --filter @commerceiq/api prisma:studio",
+        "prisma:format": "pnpm --filter @commerceiq/api prisma:format"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "prettier": "^3.10.3",
+        "typescript": "^6.0.3"
+    }
+}
