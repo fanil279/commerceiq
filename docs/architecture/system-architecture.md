@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This document specifies the CommerceIQ architecture selected for implementation. It matches the current repository and the approved analytical scope.
+This document describes the CommerceIQ architecture implemented in the repository. It matches the current application and the agreed analytical scope.
 
 CommerceIQ is a web-based operations intelligence and decision-support prototype. It is not a transaction platform and not an implementation for an external client.
 
@@ -16,7 +16,7 @@ CommerceIQ is a web-based operations intelligence and decision-support prototype
 | Shared contracts | TypeScript types and Zod schemas  | `packages/shared`                                                                   |
 | Data processing  | csv-parse, TypeScript and SQL     | `apps/api` for production import; `scripts/data/profile` remains the audit profiler |
 
-The PID allowed the final stack to be confirmed during design. The repository already implements this stack as the technical foundation. Python is not part of the selected processing path. Independent KPI verification will use SQL.
+The PID allowed the final stack to be confirmed during design. The repository implements this stack for import, storage, dashboard and analysis. Python is not part of the selected processing path. Independent KPI verification uses SQL.
 
 Local ports:
 
@@ -83,21 +83,16 @@ Responsibilities:
 - KPI queries and filter handling
 - Environment validation, CORS and Swagger documentation
 
-Planned modules, to be added during implementation:
+Implemented modules:
 
-| Module       | Responsibility                              |
-| ------------ | ------------------------------------------- |
-| `imports`    | Upload, parse, validate, load and summarise |
-| `dashboard`  | Marketplace KPI queries                     |
-| `orders`     | Order analysis                              |
-| `delivery`   | Delivery analysis                           |
-| `sellers`    | Seller comparison and seller restriction    |
-| `categories` | Category summaries                          |
-| `reviews`    | Review analysis                             |
-| `reports`    | Decision-support summaries                  |
-| `health`     | Local readiness checks                      |
+| Module            | Responsibility                                                                 |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `ConfigModule`    | Environment validation and configuration                                       |
+| `DatabaseModule`  | Prisma connection                                                              |
+| `ImportsModule`   | Upload, local import, parse, validate, load and summarise                      |
+| `AnalyticsModule` | Filters, dashboard, orders, delivery, sellers, categories, reviews, reports and exceptions |
 
-`AppModule` currently loads configuration and `DatabaseModule` only. That matches the foundation stage.
+`AppModule` loads configuration, `DatabaseModule`, `ImportsModule` and `AnalyticsModule`. Dashboard, order, delivery, seller, category, review, report and exception queries are served by `AnalyticsModule` rather than by separate NestJS modules.
 
 ### 4.3 Shared package — `packages/shared`
 
@@ -127,7 +122,7 @@ The temporary `olist_audit` schema is an audit artefact. It is not the productio
 
 ### 4.5 Data processing
 
-Production import will use:
+Production import uses:
 
 1. csv-parse for streaming reads
 2. TypeScript validation against shared schemas and audit rules
@@ -140,37 +135,40 @@ The existing `pnpm profile:olist` scripts remain a read-only audit tool. They do
 
 The frontend communicates with the backend over REST.
 
-| Planned endpoint          | Method | Purpose                                      |
-| ------------------------- | ------ | -------------------------------------------- |
-| `/imports`                | `POST` | Upload CSV files or start a local import     |
-| `/imports/latest`         | `GET`  | Return the latest import summary             |
-| `/imports/:id`            | `GET`  | Return one import summary and issue sample   |
-| `/filters`                | `GET`  | Return analytical filter options             |
-| `/dashboard`              | `GET`  | Return dashboard KPIs for the active filters |
-| `/dashboard/overview`     | `GET`  | Return dashboard overview KPIs               |
-| `/dashboard/order-trends` | `GET`  | Return monthly order activity                |
-| `/orders`                 | `GET`  | Return order analysis                        |
-| `/analytics/orders`       | `GET`  | Alias for order analysis                     |
-| `/delivery`               | `GET`  | Return delivery analysis                     |
-| `/analytics/delivery`     | `GET`  | Alias for delivery analysis                  |
-| `/sellers`                | `GET`  | Return seller comparison                     |
-| `/analytics/sellers`      | `GET`  | Alias for seller comparison                  |
-| `/categories`             | `GET`  | Return category analysis                     |
-| `/analytics/products`     | `GET`  | Return product and category analysis         |
-| `/reviews`                | `GET`  | Return review analysis                       |
-| `/reports/:reportKey`     | `GET`  | Return a named decision-support report       |
-| `/exceptions`             | `GET`  | Return data-quality exception counts         |
+| Endpoint                  | Method | Purpose                                            |
+| ------------------------- | ------ | -------------------------------------------------- |
+| `/imports`                | `POST` | Upload CSV files and start an import               |
+| `/imports/local`          | `POST` | Start a local-directory import                     |
+| `/imports/latest`         | `GET`  | Return the latest import summary                   |
+| `/imports/:id`            | `GET`  | Return one import summary and issue sample         |
+| `/imports/:id/issues`     | `GET`  | Return paginated stored errors and warning samples |
+| `/filters`                | `GET`  | Return analytical filter options                   |
+| `/dashboard`              | `GET`  | Return dashboard KPIs for the active filters       |
+| `/dashboard/overview`     | `GET`  | Return dashboard overview KPIs                     |
+| `/dashboard/order-trends` | `GET`  | Return monthly order activity                      |
+| `/orders`                 | `GET`  | Return order analysis                              |
+| `/analytics/orders`       | `GET`  | Alias for order analysis                           |
+| `/delivery`               | `GET`  | Return delivery analysis                           |
+| `/analytics/delivery`     | `GET`  | Alias for delivery analysis                        |
+| `/sellers`                | `GET`  | Return seller comparison                           |
+| `/analytics/sellers`      | `GET`  | Alias for seller comparison                        |
+| `/categories`             | `GET`  | Return category analysis                           |
+| `/analytics/products`     | `GET`  | Return product and category analysis               |
+| `/reviews`                | `GET`  | Return review analysis                             |
+| `/exceptions`             | `GET`  | Return data-quality exception counts               |
+| `/exceptions/records`     | `GET`  | Return paginated data-quality exception records    |
+| `/reports/:reportKey`     | `GET`  | Return a named decision-support report             |
 
 Analytical `GET` requests accept query parameters for purchase-date range, status, customer state, seller identifier, seller state and category, according to the view.
 
-Successful analytical responses return JSON. Failed requests return a structured error with a stable code and a readable message.
+Successful analytical responses return JSON. Failed requests return a structured error with a readable message.
 
-The existing browser helper in `apps/web/src/lib/api.ts` already prefixes `NEXT_PUBLIC_API_URL`. Implementation will extend that helper for query strings and upload requests.
+The browser helper in `apps/web/src/lib/api.ts` prefixes `NEXT_PUBLIC_API_URL` and supports query strings and multipart upload.
 
 ## 6. Data flow
 
 1. The user selects CSV files in the frontend, or starts a local import.
-2. The frontend sends the files to `POST /imports`.
+2. The frontend sends uploaded files to `POST /imports`, or starts a local import with `POST /imports/local`.
 3. The API parses and validates the files.
 4. If blocking errors exist, the API stores the failed import summary and leaves the active dataset unchanged.
 5. If validation succeeds, the API transforms rows and loads PostgreSQL in foreign-key order.
@@ -207,13 +205,14 @@ Browser checks improve usability. The API remains the authoritative validator.
 
 ## 9. Error handling
 
-| Error class                         | API behaviour                                      | Frontend behaviour                                |
-| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------- |
-| Invalid upload or query             | 400 with structured message                        | Show the message beside the form or filters       |
-| Import blocking error               | 422 or 400 with import identifier and error sample | Open the import summary and keep previous results |
-| No active dataset                   | 409 or a dedicated empty payload                   | Show the import empty state                       |
-| Unexpected server or database error | 500 without stack traces or secrets                | Show a retryable error                            |
-| Missing analytical rows             | 200 with empty collections                         | Show the empty-result state                       |
+| Error class                         | API behaviour                                                                 | Frontend behaviour                                |
+| ----------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------- |
+| Invalid query                       | 400 with structured message                                                   | Show the message beside the form or filters       |
+| Invalid upload, missing files, replacement without confirmation, or import already running | 409 with structured message                                      | Show the message on the import screen             |
+| Import blocking error               | Import batch status `failed`; previous successful dataset remains active      | Open the import summary and keep previous results |
+| No import or no active dataset      | 404                                                                           | Show the import empty state                       |
+| Unexpected server or database error | 500 without stack traces or secrets                                           | Show a retryable error                            |
+| Missing analytical rows             | 200 with empty collections                                                    | Show the empty-result state                       |
 
 Import warnings are not request failures. They appear in the successful summary.
 
@@ -241,7 +240,7 @@ Prototype controls:
 - Secrets in untracked environment files
 - No authentication module, because the agreed prototype has no user directory or live confidential dataset
 
-## 12. Planned frontend routes
+## 12. Frontend routes
 
 | Route         | View                                     |
 | ------------- | ---------------------------------------- |
@@ -254,8 +253,9 @@ Prototype controls:
 | `/categories` | Category analysis                        |
 | `/reviews`    | Review analysis                          |
 | `/reports`    | Decision-support reports                 |
+| `/exceptions` | Data-quality exception counts and records |
 
-These routes are design targets for implementation. They are not present in the current foundation pages.
+These routes are implemented in the current application.
 
 ## 13. Consistency with the repository
 
@@ -267,5 +267,5 @@ These routes are design targets for implementation. They are not present in the 
 | `packages/shared` exports types, schemas and constants | Shared contract layer                                   |
 | Docker Compose runs PostgreSQL 17 on host port 5433    | Database deployment                                     |
 | Frontend helper calls `NEXT_PUBLIC_API_URL`            | REST boundary                                           |
-| Prisma schema currently has no business models         | Schema will be added from the ERD during implementation |
+| Prisma schema contains the production business models  | Schema matches the ERD, including import tables         |
 | Audit profiler lives in `scripts/data/profile`         | Remains separate from the application import pipeline   |

@@ -12,7 +12,7 @@ The import pipeline loads the nine Olist CSV files into the production PostgreSQ
 | `ImportValidationService`  | `apps/api/src/imports/validation/`               | Headers, types, keys, relationships and warnings           |
 | `ImportPersistenceService` | `apps/api/src/imports/persistence/`              | Transactional load in foreign-key order                    |
 
-The frontend is not required for this stage. Local import reads `data/raw/olist/` and does not modify those files.
+The import page in `apps/web` can start an upload or a local-directory import. Local import can also be started from the API. Local import reads `data/raw/olist/` and does not modify those files.
 
 ## Endpoints
 
@@ -37,9 +37,11 @@ If a dataset is already active, replacement requires `confirmReplace=true`. A fa
 5. If any blocking error exists, stop before changing analytical tables.
 6. If validation succeeds, replace analytical tables inside one database transaction.
 7. Insert parents before children: translations, customers, sellers, products, orders, items, payments, reviews, geolocation.
-8. Store file counts, duration, errors and warning samples on the import batch.
+8. Store file counts, duration, errors, warning samples and complete warning totals by type on the import batch.
 
 Invalid records are not silently discarded. A blocking invalid record fails the import and remains available through the issues endpoint.
+
+Warning samples in `import_issues` are capped at 20 rows per rule. Complete type totals are stored in `import_warning_counts` and returned as `warningCountsByType`. The overall `warningCount` equals the sum of those type totals. The import summary also returns a bounded issue sample.
 
 ## Local execution
 

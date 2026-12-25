@@ -12,7 +12,7 @@ The application is intended for e-commerce operations managers and marketplace s
 
 ## Current stage
 
-This repository contains the technical foundation, the Olist dataset audit, the system design, the production database schema and the CSV import pipeline:
+This repository contains the implemented CommerceIQ prototype:
 
 - Next.js frontend
 - NestJS REST API
@@ -22,8 +22,9 @@ This repository contains the technical foundation, the Olist dataset audit, the 
 - Dataset directories and project documentation
 - Requirements, architecture, process, use-case and ERD design
 - Server-side CSV import with validation and summaries
+- Dashboard, order, delivery, seller, category, review, report and exception views
 
-Dashboards and KPI screens will be implemented in later stages. Authentication remains outside the agreed prototype scope.
+Configurable import mapping and CSV export remain Could items and are not implemented. Authentication remains outside the agreed prototype scope.
 
 ## Architecture
 
@@ -123,13 +124,13 @@ Run these from the repository root:
 - API: [http://localhost:3001](http://localhost:3001)
 - API documentation: [http://localhost:3001/docs](http://localhost:3001/docs)
 
-Swagger is enabled so later REST endpoints can be documented. No business endpoints are defined yet.
+Swagger documents the import and analytical REST endpoints.
 
 ## Dataset
 
 Extract the original Olist CSV files into `data/raw/olist/`. Keep those files unchanged and out of Git. See `data/raw/olist/README.md`.
 
-After the API is running, import those files with `POST /imports/local`. Details are in `docs/database/import-pipeline.md`.
+After the API is running, import those files from the `/import` page or with `POST /imports/local`. Details are in `docs/database/import-pipeline.md`.
 
 ## Independent deployment
 

@@ -11,7 +11,7 @@ flowchart LR
 
     user --> browser
     browser --> web
-    web -->|HTTPS JSON and multipart upload| api
+    web -->|HTTP JSON and multipart upload| api
     web --> shared
     api --> shared
     api --> prisma

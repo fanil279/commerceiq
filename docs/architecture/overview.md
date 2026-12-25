@@ -5,7 +5,7 @@ CommerceIQ is a pnpm monorepo with independently deployable applications.
 ## Applications
 
 - `apps/web`: Next.js App Router frontend. It renders the user interface and calls the backend through REST.
-- `apps/api`: NestJS REST API. It owns configuration, validation, database access and later analytical queries.
+- `apps/api`: NestJS REST API. It owns configuration, validation, database access, CSV import and analytical queries.
 - `packages/shared`: Shared TypeScript constants, types and Zod schemas.
 
 ## Data stores and files
@@ -30,4 +30,4 @@ CommerceIQ is a pnpm monorepo with independently deployable applications.
 
 ## Current stage
 
-The technical foundation, dataset audit, system design, production schema and CSV import pipeline are in place. Dashboard and KPI modules will be implemented from this design.
+The technical foundation, dataset audit, system design, production schema, CSV import pipeline, dashboard, analysis views, filters, reports and exceptions view are in place. Configurable import mapping and CSV export remain Could items and are not implemented.

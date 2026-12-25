@@ -66,6 +66,7 @@ erDiagram
     product_category_translations |o--o{ products : product_category_name
     import_batches ||--o{ import_file_results : import_batch_id
     import_batches ||--o{ import_issues : import_batch_id
+    import_batches ||--o{ import_warning_counts : import_batch_id
 ```
 
 Geolocation observations are stored and are omitted from the enforced-relationship diagram because zip-prefix joins are many-to-many and are not used as foreign keys.
@@ -220,27 +221,32 @@ These tables support import summaries. They are not Olist source entities.
 
 Primary key: `import_batch_id` uuid
 
-| Column            | Type      | Purpose                                      |
-| ----------------- | --------- | -------------------------------------------- |
-| `import_batch_id` | uuid      | Batch identifier                             |
-| `status`          | text      | `running`, `succeeded` or `failed`           |
-| `source_mode`     | text      | `upload` or `local_directory`                |
-| `started_at`      | timestamp | Start time                                   |
-| `finished_at`     | timestamp | Finish time                                  |
-| `is_active`       | boolean   | Marks the dataset currently used by analysis |
-| `elapsed_ms`      | integer   | Import duration                              |
+| Column             | Type      | Purpose                                      |
+| ------------------ | --------- | -------------------------------------------- |
+| `import_batch_id`  | uuid      | Batch identifier                             |
+| `status`           | text      | `running`, `succeeded` or `failed`           |
+| `source_mode`      | text      | `upload` or `local_directory`                |
+| `started_at`       | timestamp | Start time                                   |
+| `finished_at`      | timestamp | Finish time                                  |
+| `is_active`        | boolean   | Marks the dataset currently used by analysis |
+| `elapsed_ms`       | integer   | Import duration                              |
+| `error_count`      | integer   | Blocking error total                         |
+| `warning_count`    | integer   | Overall warning total                        |
+| `current_step`     | text      | Current import step                          |
+| `progress_percent` | integer   | Import progress                              |
 
 #### `import_file_results`
 
 Primary key: `import_file_result_id` uuid  
 Foreign key: `import_batch_id` → `import_batches.import_batch_id`
 
-| Column          | Type    | Purpose       |
-| --------------- | ------- | ------------- |
-| `file_name`     | text    | Source file   |
-| `rows_read`     | integer | Parsed rows   |
-| `rows_stored`   | integer | Rows written  |
-| `rows_rejected` | integer | Rows rejected |
+| Column          | Type    | Purpose              |
+| --------------- | ------- | -------------------- |
+| `file_name`     | text    | Source file          |
+| `rows_read`     | integer | Parsed rows          |
+| `rows_stored`   | integer | Rows written         |
+| `rows_rejected` | integer | Rows rejected        |
+| `warning_count` | integer | File-level warnings  |
 
 #### `import_issues`
 
@@ -255,6 +261,21 @@ Foreign key: `import_batch_id` → `import_batches.import_batch_id`
 | `severity`          | text    | `error` or `warning`    |
 | `rule_code`         | text    | Stable rule identifier  |
 | `message`           | text    | Readable explanation    |
+
+Warning samples stored in `import_issues` are capped at 20 rows per rule. Complete type totals are stored separately so that capped samples do not under-count warnings.
+
+#### `import_warning_counts`
+
+Primary key: `import_warning_count_id` uuid  
+Foreign key: `import_batch_id` → `import_batches.import_batch_id`  
+Unique: `(import_batch_id, rule_code)`
+
+| Column                    | Type    | Purpose                          |
+| ------------------------- | ------- | -------------------------------- |
+| `import_warning_count_id` | uuid    | Warning-count row identifier     |
+| `import_batch_id`         | uuid    | Import batch                     |
+| `rule_code`               | text    | Stable warning rule identifier   |
+| `warning_count`           | integer | Complete count for that rule     |
 
 ## 5. Cardinalities
 
@@ -271,6 +292,7 @@ Foreign key: `import_batch_id` → `import_batches.import_batch_id`
 | Zip prefix to geolocation observations | many to many | Many observations per zip; some customer and seller zips have no observation      |
 | Import batch to file results           | 1 to many    | Derived                                                                           |
 | Import batch to issues                 | 1 to many    | Derived                                                                           |
+| Import batch to warning counts         | 1 to many    | Derived; one row per warning rule on the batch                                    |
 
 Optional children are stored as absence of rows. The model does not invent placeholder item, payment or review records.
 
@@ -310,7 +332,7 @@ The source files are already close to third normal form. The production model ke
 | Do not copy payment totals onto item rows                              | That would mix grains                                              |
 | Use query-time aggregation or SQL views for order-level measures       | Views can expose derived order value without changing source grain |
 
-SQL views planned for implementation, all derived:
+SQL views implemented for analysis, all derived:
 
 - `order_merchandise`: one row per order with `SUM(price)` and `SUM(freight_value)`
 - `order_payment_totals`: one row per order with `SUM(payment_value)`

@@ -18,11 +18,14 @@ The production schema is defined in `apps/api/prisma/schema.prisma` and applied 
 
 ## Derived application tables
 
-- `import_batches`
-- `import_file_results`
-- `import_issues`
+| Prisma model          | Table                    | Primary key                          |
+| --------------------- | ------------------------ | ------------------------------------ |
+| `ImportBatch`         | `import_batches`         | `import_batch_id`                    |
+| `ImportFileResult`    | `import_file_results`    | `import_file_result_id`              |
+| `ImportIssue`         | `import_issues`          | `import_issue_id`                    |
+| `ImportWarningCount`  | `import_warning_counts`  | `import_warning_count_id`; unique `(import_batch_id, rule_code)` |
 
-`error_count`, `warning_count`, `current_step`, `progress_percent` and file-level `warning_count` support import reporting. They are application fields, not Olist source columns.
+`error_count`, `warning_count`, `current_step`, `progress_percent` and file-level `warning_count` support import reporting. They are application fields, not Olist source columns. Warning samples in `import_issues` are capped at 20 rows per rule. Complete type totals are stored in `import_warning_counts`.
 
 ## Types and constraints
 

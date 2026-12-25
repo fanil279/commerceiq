@@ -99,6 +99,10 @@ entity "import_batches" as batches {
   started_at : timestamp
   finished_at : timestamp
   is_active : boolean
+  error_count : integer
+  warning_count : integer
+  current_step : text
+  progress_percent : integer
 }
 
 entity "import_file_results" as files {
@@ -109,6 +113,7 @@ entity "import_file_results" as files {
   rows_read : integer
   rows_stored : integer
   rows_rejected : integer
+  warning_count : integer
 }
 
 entity "import_issues" as issues {
@@ -122,6 +127,14 @@ entity "import_issues" as issues {
   message : text
 }
 
+entity "import_warning_counts" as warning_counts {
+  * import_warning_count_id : uuid <<PK, derived>>
+  --
+  * import_batch_id : uuid <<FK>>
+  * rule_code : text
+  warning_count : integer
+}
+
 customers ||--|| orders
 orders ||--o{ order_items
 orders ||--o{ order_payments
@@ -131,4 +144,5 @@ sellers ||--o{ order_items
 translations |o--o{ products
 batches ||--o{ files
 batches ||--o{ issues
+batches ||--o{ warning_counts
 @enduml
